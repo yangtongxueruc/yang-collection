@@ -1,0 +1,698 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>特斯拉的 Robotaxi 真的「无人」吗？Brad Templeton：真正的里程碑不是把人从车里拿掉，是不再需要人盯着 · 逐字稿</title><meta name='description' content='Brad Templeton 把被行业搅浑的「无人」拆成三层：远程监督（全时盯＋急停，每家都走过、然后静默退出）、远程协助（事件触发，永久存在）、远程驾驶（罕见，特斯拉是西部少数具备者）。核心判断是：可见的里程碑是「车里没人」，真正的里程碑是「不再需要人盯着」；而所有严肃运营商完成这件事时都不发新闻稿，特斯拉则连「我们没在测试自动驾驶车」这种话都还在用——所以判断它到底走到哪一步，唯一剩下的办法是让它公布数据。'><meta property='og:title' content='特斯拉的 Robotaxi 真的「无人」吗？Brad Templeton：真正的里程碑不是把人从车里拿掉，是不再需要人盯着 · 逐字稿'><meta property='og:description' content='Brad Templeton 把被行业搅浑的「无人」拆成三层：远程监督（全时盯＋急停，每家都走过、然后静默退出）、远程协助（事件触发，永久存在）、远程驾驶（罕见，特斯拉是西部少数具备者）。核心判断是：可见的里程碑是「车里没人」，真正的里程碑是「不再需要人盯着」；而所有严肃运营商完成这件事时都不发新闻稿，特斯拉则连「我们没在测试自动驾驶车」这种话都还在用——所以判断它到底走到哪一步，唯一剩下的办法是让它公布数据。'><meta property='og:type' content='website'><meta property='og:image' content='https://yangtongxueruc.github.io/yang-collection/ep/tesla-robotaxi-unsupervised-templeton/cover.jpg'><meta name='twitter:card' content='summary_large_image'><link rel='canonical' href='https://yangtongxueruc.github.io/yang-collection'><link rel='preconnect' href='https://fonts.googleapis.cn' crossorigin><link href='https://fonts.googleapis.cn/css2?family=Ubuntu:wght@400;500;700;800&display=swap' rel='stylesheet'><style>
+:root{
+  --bg:#f4f3f0; --surface:#ffffff; --surface-2:#f1f3f6;
+  --ink:#16181d; --ink-2:#3a3e47; --muted:#6b7280;
+  --line:#e5e8ec; --line-soft:#eef0f3;
+  --accent:#2f5fff; --accent-ink:#ffffff; --accent-soft:rgba(47,95,255,.10);
+  --teal:#0e9f9a; --amber:#b4730a;
+  --mark:#ffe08a; --mark-ink:#3a2c00;
+  --shadow-sm:0 1px 2px rgba(22,24,29,.05);
+  --shadow:0 1px 2px rgba(22,24,29,.04),0 12px 30px rgba(22,24,29,.07);
+  --shadow-lg:0 20px 50px rgba(22,24,29,.12);
+  --radius:18px; --radius-sm:12px;
+  --serif:"Iowan Old Style","Palatino Linotype",Georgia,"Songti SC","SimSun",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Helvetica,Arial,sans-serif;
+  --mono:"SFMono-Regular",ui-monospace,Menlo,Consolas,monospace;
+  --maxw:1200px;
+  --title-font:"Ubuntu",var(--sans);
+  --ease:cubic-bezier(.2,.7,.3,1);
+}
+[data-theme="dark"]{
+  --bg:#0b0e14; --surface:#12151b; --surface-2:#161a21;
+  --ink:#eceef2; --ink-2:#c8ccd4; --muted:#9aa3b2;
+  --line:#232833; --line-soft:#1c2029;
+  --accent:#6f8dff; --accent-ink:#0c0d10; --accent-soft:rgba(111,141,255,.16);
+  --teal:#34d6c8; --amber:#e0a64b;
+  --mark:#7a5b12; --mark-ink:#ffe9b0;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 30px rgba(0,0,0,.4);
+  --shadow-lg:0 20px 50px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:16.5px;line-height:1.8;-webkit-font-smoothing:antialiased;
+  transition:background .3s ease,color .3s ease}
+img{max-width:100%}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.ecard:focus-visible{outline-offset:3px}
+
+#wbProgress{position:fixed;top:0;left:0;height:3px;width:0;z-index:50;
+  background:linear-gradient(90deg,var(--accent),var(--teal));transition:width .1s linear}
+
+.topnav{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;
+  padding:12px 26px;background:color-mix(in srgb,var(--surface) 82%,transparent);
+  backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);
+  border-bottom:1px solid var(--line)}
+.topnav .brand{display:flex;align-items:center;gap:9px;color:var(--ink);font-weight:700;font-size:15px;text-decoration:none}
+.topnav .brand .mark{width:22px;height:22px;border-radius:7px;
+  background:linear-gradient(135deg,var(--accent),var(--teal));box-shadow:var(--shadow-sm)}
+.topnav .grow{flex:1}
+.topnav a.navlink{color:var(--ink-2);font-weight:600;font-size:14px;padding:6px 4px}
+.topnav a.navlink:hover{color:var(--accent);text-decoration:none}
+.topnav .breadcrumb{display:flex;align-items:center;gap:8px;font-size:13.5px;min-width:0;margin-left:4px}
+.topnav .breadcrumb .sep{color:var(--muted);opacity:.55;font-weight:400;flex:0 0 auto}
+.topnav .breadcrumb a{color:var(--ink-2);font-weight:600;text-decoration:none;white-space:nowrap;flex:0 0 auto}
+.topnav .breadcrumb a:hover{color:var(--accent);text-decoration:none}
+.topnav .breadcrumb .cur{color:var(--accent);font-weight:700;white-space:nowrap;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{flex:0 0 auto;height:38px;padding:0 13px;border-radius:11px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);cursor:pointer;font-size:13.5px;font-weight:600;line-height:1;
+  display:inline-flex;align-items:center;gap:6px;transition:.2s}
+.icon-btn:hover{border-color:var(--accent);transform:translateY(-1px);box-shadow:var(--shadow-sm);color:var(--accent)}
+.theme-btn{width:38px;padding:0;justify-content:center;font-size:16px}
+.etab{font-size:13.5px;font-weight:660;padding:7px 15px;border-radius:11px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink-2);text-decoration:none;transition:.18s;display:inline-flex;align-items:center;gap:6px}
+.etab:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.etab.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:40px 24px 90px}
+
+.cover{position:relative;overflow:hidden;border-radius:24px;padding:40px;margin-bottom:30px;
+  color:#fff;background:linear-gradient(135deg,#0b1220 0%,#1b2c5e 55%,#0b3b3a 100%);box-shadow:var(--shadow-lg);
+  display:flex;gap:34px;align-items:center}
+[data-theme="dark"] .cover{background:linear-gradient(135deg,#070b14 0%,#142246 55%,#082b2a 100%)}
+.cover::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(120% 120% at 85% -10%,rgba(52,214,200,.22),transparent 55%),
+             radial-gradient(90% 90% at 0% 120%,rgba(111,141,255,.20),transparent 50%);pointer-events:none}
+.cover>*{position:relative;z-index:1}
+.cover .cover-text{flex:1;min-width:0}
+.cover .cover-media{flex:0 0 36%;max-width:360px}
+.cover .cover-media img{width:100%;height:auto;border-radius:14px;display:block;
+  box-shadow:0 14px 40px rgba(0,0,0,.45);background:#0b1220}
+.cover .kicker{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:rgba(255,255,255,.72);margin-bottom:14px}
+.cover .kicker::before{content:"";width:22px;height:2px;background:var(--teal);display:inline-block}
+.cover h1{margin:0 0 10px;font-size:clamp(27px,4.4vw,42px);line-height:1.22;font-weight:780;letter-spacing:-.01em}
+.cover .sub{margin:0;font-size:clamp(15px,2vw,19px);color:rgba(255,255,255,.86);font-family:var(--serif);font-style:italic}
+.cover .tags{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.22);color:#fff;padding:5px 12px;border-radius:999px;font-size:13px;backdrop-filter:blur(4px)}
+.cover .etabs{margin-top:18px;display:flex;gap:9px;flex-wrap:wrap}
+.cover .etab{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff}
+.cover .etab:hover{border-color:var(--teal);color:#fff;text-decoration:none}
+.cover .etab.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+.layout{display:flex;gap:34px;align-items:flex-start}
+nav.toc{position:sticky;top:78px;flex:0 0 244px;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--radius-sm);padding:18px 16px;
+  max-height:calc(100vh - 100px);overflow:auto;box-shadow:var(--shadow-sm);
+  scrollbar-width:thin;scrollbar-color:var(--accent-soft) transparent}
+nav.toc h4{margin:0 0 12px;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+nav.toc a{display:block;color:var(--ink-2);text-decoration:none;padding:7px 10px;border-radius:9px;
+  font-size:13.5px;line-height:1.5;border-left:2px solid transparent;transition:.18s}
+nav.toc a:hover{background:var(--accent-soft);color:var(--accent);border-left-color:var(--accent);text-decoration:none}
+nav.toc a.active{background:var(--accent-soft);color:var(--accent);border-left-color:var(--accent);font-weight:700}
+main.content{flex:1;min-width:0;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:30px 34px;box-shadow:var(--shadow)}
+
+/* 滚动条美化（全局：适用于章节列表、逐字稿区、整页等所有滚动区域） */
+html{scrollbar-width:thin;scrollbar-color:rgba(125,150,170,.45) transparent}
+[data-theme="dark"] html{scrollbar-color:rgba(180,200,215,.28) transparent}
+html{overflow-y:scroll}
+html::-webkit-scrollbar{width:10px;height:10px}
+html::-webkit-scrollbar-track{background:transparent}
+html::-webkit-scrollbar-thumb{background:rgba(125,150,170,.35);border-radius:999px;
+  border:2px solid transparent;background-clip:content-box;transition:background .2s}
+html::-webkit-scrollbar-thumb:hover{background:rgba(52,214,200,.55);background-clip:content-box}
+[data-theme="dark"] html::-webkit-scrollbar-thumb{background:rgba(180,200,215,.22);background-clip:content-box}
+[data-theme="dark"] html::-webkit-scrollbar-thumb:hover{background:rgba(52,214,200,.55);background-clip:content-box}
+html::-webkit-scrollbar-corner{background:transparent}
+nav.toc::-webkit-scrollbar{width:8px;height:8px}
+nav.toc::-webkit-scrollbar-track{background:transparent}
+nav.toc::-webkit-scrollbar-thumb{background:rgba(125,150,170,.35);border-radius:999px;
+  border:2px solid transparent;background-clip:content-box;transition:background .2s}
+nav.toc::-webkit-scrollbar-thumb:hover{background:rgba(52,214,200,.60);background-clip:content-box}
+[data-theme="dark"] nav.toc::-webkit-scrollbar-thumb{background:rgba(180,200,215,.22);background-clip:content-box}
+[data-theme="dark"] nav.toc::-webkit-scrollbar-thumb:hover{background:rgba(52,214,200,.55);background-clip:content-box}
+
+.content h1{font-size:clamp(22px,2.4vw,27px);margin:0 0 14px;color:var(--ink);line-height:1.3}
+.content h2{font-size:clamp(20px,2.2vw,24px);margin:32px 0 12px;color:var(--ink);font-weight:720;
+  padding-left:14px;border-left:4px solid var(--accent);scroll-margin-top:84px;line-height:1.4}
+.content h3{font-size:clamp(16px,1.7vw,19px);margin:22px 0 8px;color:var(--accent);scroll-margin-top:84px}
+.content p{margin:12px 0;color:var(--ink-2)}
+.content strong{color:var(--ink);font-weight:700}
+.content code{font-family:var(--mono);font-size:.9em;background:var(--surface-2);
+  border:1px solid var(--line);padding:1px 6px;border-radius:6px;color:var(--accent)}
+.content blockquote{margin:16px 0;padding:12px 18px;border-left:4px solid var(--teal);
+  background:var(--surface-2);border-radius:0 12px 12px 0;color:var(--muted);font-style:italic}
+.content blockquote p{margin:0;color:var(--muted)}
+.content ul{margin:12px 0;padding-left:22px;color:var(--ink-2)}
+.content ol{margin:12px 0;padding-left:26px;color:var(--ink-2)}
+.content ol li{margin:11px 0;line-height:1.8}
+.content li{margin:6px 0}
+.content hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+.content table{border-collapse:collapse;width:100%;margin:18px 0;font-size:14.5px;overflow:hidden;border-radius:12px;box-shadow:var(--shadow-sm)}
+.content th,.content td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}
+.content th{background:var(--surface-2);color:var(--ink);font-weight:680}
+.content tr:nth-child(even) td{background:var(--surface-2)}
+
+.seg{display:grid;grid-template-columns:96px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line-soft);scroll-margin-top:84px}
+.seg.no-ts{grid-template-columns:1fr}
+.seg .ts{font-variant-numeric:tabular-nums;font-size:12.5px;font-weight:700;color:var(--accent);padding-top:3px;letter-spacing:.01em}
+.seg .ts[data-slide]{cursor:pointer;text-decoration:none;border-bottom:1px dashed var(--accent)}
+.seg .ts[data-slide]:hover{color:var(--teal);border-bottom-color:var(--teal)}
+.seg-body{display:flex;flex-direction:column;gap:8px;min-width:0}
+.seg .en{margin:0;font-size:14.5px;line-height:1.7;color:var(--muted)}
+.seg .zh{margin:0;font-size:16.5px;line-height:1.9;color:var(--ink)}
+mark.kw{background:var(--mark);color:var(--mark-ink);padding:0 3px;border-radius:4px;font-weight:600;box-shadow:0 0 0 1px rgba(0,0,0,.04)}
+body.no-kw mark.kw{background:transparent;color:inherit;box-shadow:none;padding:0}
+body.lang-zh .seg .en{display:none}
+body.lang-en .seg .zh{display:none}
+
+.video-wrap{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:16px;
+  margin:0 0 26px;box-shadow:var(--shadow);background:#000;border:1px solid var(--line)}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.watchbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--accent);color:var(--accent-ink);
+  padding:12px 22px;border-radius:12px;font-weight:700;font-size:15px;box-shadow:var(--shadow);text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+.watchbtn:hover{text-decoration:none;opacity:.92}
+.slidecard{margin:20px 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface-2);box-shadow:var(--shadow-sm);scroll-margin-top:84px}
+.slidecard img{display:block;width:100%;height:auto;background:#0b1220}
+.slidecap{padding:10px 16px 14px}
+.slidecap .en{margin:0;font-size:13px;color:var(--muted);font-style:italic}
+.slidecap .zh{margin:3px 0 0;font-size:15px;line-height:1.7;color:var(--ink-2)}
+
+.secnotecard{margin:22px 0;padding:18px 20px 16px;border:1px solid var(--line);border-left:4px solid var(--accent);
+  border-radius:12px;background:linear-gradient(180deg,var(--surface-2),var(--surface));box-shadow:var(--shadow-sm)}
+.secnote-title{font-weight:700;font-size:13.5px;letter-spacing:.5px;color:var(--accent);
+  text-transform:uppercase;margin-bottom:10px}
+.secnotecard ul{margin:0;padding-left:22px}
+.secnotecard ul li{margin:6px 0;line-height:1.75;font-size:15.2px;color:var(--ink-2)}
+.secnotecard ul li::marker{color:var(--accent)}
+
+.pagelinks{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);
+  text-decoration:none;padding:11px 18px;border-radius:12px;font-weight:680;font-size:14.5px;box-shadow:var(--shadow-sm);transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow);text-decoration:none;opacity:1}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.btn.ghost:hover{background:var(--accent-soft)}
+
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:50px 44px;margin-bottom:22px;color:#fff;
+  background:linear-gradient(135deg,#0b1220 0%,#1b2c5e 55%,#0b3b3a 100%);box-shadow:var(--shadow-lg)}
+[data-theme="dark"] .hero{background:linear-gradient(135deg,#070b14 0%,#142246 55%,#082b2a 100%)}
+.hero::before{content:"";position:absolute;inset:0;z-index:0;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.4px);background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(120deg,transparent,#000 40%,#000 70%,transparent);
+  mask-image:linear-gradient(120deg,transparent,#000 40%,#000 70%,transparent)}
+.hero::after{content:"";position:absolute;inset:0;z-index:0;
+  background:radial-gradient(120% 140% at 88% -20%,rgba(52,214,200,.30),transparent 55%),
+             radial-gradient(90% 120% at 0% 130%,rgba(111,141,255,.28),transparent 52%)}
+.hero>*{position:relative;z-index:1}
+.hero .hero-top{display:flex;align-items:center;gap:13px;margin-bottom:18px}
+.hero .hero-glyph{width:46px;height:46px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;
+  font-size:23px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.30);box-shadow:var(--shadow-sm);backdrop-filter:blur(4px)}
+.hero .kicker{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.78);margin-bottom:0}
+.hero h1{margin:0;font-size:clamp(30px,5vw,48px);line-height:1.12;font-weight:800;letter-spacing:-.015em;font-family:var(--title-font)}
+.hero p{margin:14px 0 0;font-size:clamp(15px,2vw,19px);color:rgba(255,255,255,.88);max-width:680px;font-family:var(--title-font)}
+.hero-stats{display:flex;gap:30px;margin-top:28px;flex-wrap:wrap}
+.hero-stat{display:flex;flex-direction:column;gap:3px}
+.hero-stat b{font-size:23px;font-weight:800;font-family:var(--title-font);letter-spacing:-.01em;color:#fff;line-height:1.1}
+.hero-stat span{font-size:12.5px;color:rgba(255,255,255,.72);letter-spacing:.04em}
+.hero-stat+.hero-stat{padding-left:30px;border-left:1px solid rgba(255,255,255,.18)}
+
+.searchbar{display:flex;align-items:center;gap:10px;margin:0 0 26px}
+.searchbar .field{position:relative;flex:1;max-width:520px}
+.searchbar input{width:100%;height:46px;border-radius:13px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);font-size:15px;padding:0 16px 0 44px;outline:none;transition:.2s;font-family:var(--sans)}
+.searchbar input:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.searchbar .ico{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:16px;pointer-events:none}
+.searchbar .count{font-size:13px;color:var(--muted);white-space:nowrap}
+.searchbar .count b{color:var(--accent)}
+
+.tagfilter{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 20px;align-items:center}
+.tagfilter .lab{font-size:13px;color:var(--muted);font-weight:600;margin-right:2px}
+.tchip{font-size:13px;font-weight:600;padding:7px 16px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink-2);cursor:pointer;transition:.18s}
+.tchip:hover{border-color:var(--accent);color:var(--accent)}
+.tchip.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.ecard .tags{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}
+.ecard .tags .tagpill{margin:0;align-self:auto}
+.ecard .timepill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;
+  color:var(--muted);background:var(--surface-2);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+.ecard .tagpill{display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:700;
+  color:var(--teal);background:var(--accent-soft);padding:4px 12px;border-radius:999px;margin:0 0 10px;align-self:flex-start;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.ecard{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);
+  border-radius:20px;overflow:hidden;color:var(--ink);box-shadow:var(--shadow-sm);
+  transition:transform .22s var(--ease),box-shadow .22s var(--ease),border-color .22s var(--ease)}
+.ecard:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));text-decoration:none}
+.ecard.hidden{display:none}
+.ecard .thumbwrap{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000;
+  border-left:3px solid hsl(var(--cat,210) 60% 52% / .9)}
+.ecard .thumb{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.ecard:hover .thumb{transform:scale(1.045)}
+.ecard .thumbwrap::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.45))}
+.ecard .durbadge{position:absolute;top:10px;right:10px;z-index:2;background:rgba(8,10,16,.62);color:#fff;
+  font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;backdrop-filter:blur(3px);letter-spacing:.02em;
+  font-variant-numeric:tabular-nums;pointer-events:none}
+.ecard .tagpill .catdot{width:8px;height:8px;border-radius:50%;background:hsl(var(--cat,210) 65% 48%);display:inline-block;margin-right:6px;vertical-align:middle}
+.ecard .tagpill .catdot+.txt{margin-left:0}
+.ecard .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;
+  background:rgba(255,255,255,.92);box-shadow:0 6px 20px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font-size:19px;color:#0b1220;transition:.22s}
+.ecard:hover .play{background:var(--accent);color:#fff}
+.ecard .body{padding:18px 20px 22px;background:linear-gradient(180deg,var(--surface),var(--surface-2));flex:1;display:flex;flex-direction:column}
+.ecard .src{font-size:12px;letter-spacing:.04em;color:var(--teal);font-weight:700;text-transform:uppercase}
+.ecard h3{margin:8px 0 4px;font-size:18.5px;color:var(--ink);line-height:1.35}
+.ecard .en{margin:0;font-size:13.5px;color:var(--muted);font-style:italic;font-family:var(--serif)}
+.ecard .meta{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+.ecard .one{margin:10px 0 14px;font-size:14px;color:var(--ink-2);line-height:1.65}
+.ecard .cta{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:680;color:var(--accent);margin-top:auto;padding-top:6px}
+.noresult{display:none;text-align:center;color:var(--muted);padding:48px 0 36px}
+.noresult.show{display:flex;flex-direction:column;align-items:center;gap:14px}
+.noresult .nr-ico{width:64px;height:64px;color:var(--muted);opacity:.8}
+.noresult .nr-title{font-size:17px;font-weight:700;color:var(--ink);margin:0}
+.noresult .nr-sub{font-size:14px;color:var(--muted);margin:0;max-width:420px;line-height:1.7}
+.noresult .nr-btn{margin-top:4px;border:1px solid var(--line);background:var(--surface);color:var(--accent);
+  font-weight:650;font-size:13.5px;padding:9px 18px;border-radius:11px;cursor:pointer;transition:.18s}
+.noresult .nr-btn:hover{border-color:var(--accent);background:var(--accent-soft)}
+
+.relwrap{margin:30px 0 0}
+.relwrap h2{font-size:19px;margin:0 0 14px;color:var(--ink);padding-left:14px;border-left:4px solid var(--teal)}
+.relgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.relcard{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  color:var(--ink);box-shadow:var(--shadow-sm);transition:.2s}
+.relcard:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--accent) 40%,var(--line));text-decoration:none}
+.relcard .rw{aspect-ratio:16/9;overflow:hidden;background:#000}
+.relcard .rw img{width:100%;height:100%;object-fit:cover;display:block}
+.relcard .rb{padding:11px 13px 14px}
+.relcard .rs{font-size:11px;color:var(--teal);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.relcard .rt{font-size:14.5px;color:var(--ink);line-height:1.35;margin:4px 0 0;font-weight:600}
+
+.kwbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 22px;
+  background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.kwbar .lead{font-size:13px;color:var(--muted);font-weight:600}
+.kwbar .chip{font-size:12.5px;padding:4px 11px;border-radius:999px;background:var(--surface);
+  border:1px solid var(--line);color:var(--ink-2);cursor:pointer;transition:.15s}
+.kwbar .chip:hover{border-color:var(--accent);color:var(--accent)}
+.kwbar .toggle{margin-left:auto}
+
+.tbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 22px}
+.tbar .field{position:relative;flex:1;min-width:220px;max-width:460px}
+.tbar input{width:100%;height:44px;border-radius:12px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);font-size:14.5px;padding:0 14px 0 42px;outline:none;transition:.2s;font-family:var(--sans)}
+.tbar input:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.tbar .ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px;pointer-events:none}
+.seg-toggle{display:inline-flex;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg-toggle .tbtn{border:0;background:transparent;color:var(--ink-2);font-size:13px;font-weight:600;
+  padding:9px 15px;cursor:pointer;transition:.15s;font-family:var(--sans)}
+.seg-toggle .tbtn:hover{color:var(--accent)}
+.seg-toggle .tbtn.active{background:var(--accent);color:var(--accent-ink)}
+.tbar .count{font-size:13px;color:var(--muted);white-space:nowrap}
+.tbar .count b{color:var(--accent)}
+
+.fabwrap{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;align-items:center;gap:10px;
+  opacity:0;pointer-events:none;transform:translateY(8px);transition:.25s}
+.fabwrap.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.fab{height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);cursor:pointer;font-size:13.5px;font-weight:600;line-height:1;
+  display:inline-flex;align-items:center;gap:6px;box-shadow:var(--shadow);text-decoration:none;transition:.2s}
+.fab:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.fab:active{transform:translateY(-1px)}
+
+footer{color:var(--muted);font-size:13px;text-align:center;margin-top:40px;line-height:1.7}
+
+#wbToast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);
+  background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:12px;font-size:14px;font-weight:600;
+  box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:.25s;z-index:80}
+#wbToast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (prefers-reduced-motion: no-preference){
+  .ecard{opacity:0;transform:translateY(14px);animation:wbCardIn .55s var(--ease) both}
+  .ecard:nth-child(1){animation-delay:.04s}
+  .ecard:nth-child(2){animation-delay:.09s}
+  .ecard:nth-child(3){animation-delay:.14s}
+  .ecard:nth-child(4){animation-delay:.19s}
+  .ecard:nth-child(5){animation-delay:.24s}
+  .ecard:nth-child(6){animation-delay:.29s}
+  .ecard:nth-child(7){animation-delay:.34s}
+  .ecard:nth-child(8){animation-delay:.39s}
+  .ecard:nth-child(9){animation-delay:.44s}
+  .ecard:nth-child(10){animation-delay:.49s}
+  .ecard:nth-child(11){animation-delay:.54s}
+  .ecard:nth-child(12){animation-delay:.59s}
+  .ecard:nth-child(13){animation-delay:.64s}
+  .ecard:nth-child(14){animation-delay:.69s}
+  .ecard:nth-child(15){animation-delay:.74s}
+  .ecard:nth-child(16){animation-delay:.79s}
+  .ecard:nth-child(17){animation-delay:.84s}
+  .ecard:nth-child(18){animation-delay:.89s}
+}
+@keyframes wbCardIn{to{opacity:1;transform:none}}
+@media (max-width:860px){
+  .layout{flex-direction:column}
+  nav.toc{position:static;flex:none;width:100%;max-height:none}
+  .seg{grid-template-columns:74px 1fr;gap:12px}
+  .seg.no-ts{grid-template-columns:1fr}
+  main.content{padding:22px 18px}
+  .cover,.hero{padding:34px 24px}
+  .cover{flex-direction:column;align-items:stretch}
+  .cover .cover-media{flex:none;max-width:none;margin-top:18px}
+  .wrap{padding:26px 16px 70px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr}
+}
+</style><script>(function(){try{var t=localStorage.getItem('wb_theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script></head><body><div id="wbProgress"></div><div class="topnav"><a class="brand" href="../../index.html"><span class="mark"></span>🐑的收藏库</a><nav class="breadcrumb" aria-label="页面切换"><span class="sep">›</span><a href="index.html">总结分析</a><span class="sep dot">·</span><span class="cur">逐字稿</span></nav><span class="grow"></span><a class="navlink" href="https://avmarketstrategist.substack.com/p/is-teslas-robotaxi-really-unsupervised" target="_blank" rel="noopener">原文 ↗</a><button class="icon-btn" onclick="wbCopyLink()" aria-label="复制本页链接">🔗 复制链接</button><button id="wbThemeBtn" class="icon-btn theme-btn" onclick="wbToggleTheme()" aria-label="切换深浅色主题"></button></div><div class='wrap'><header class="cover"><div class="cover-text"><div class="kicker">Autonomy Insiders · The AV Market Strategist（Substack，主持人 Daniel Abreu Marques）</div><h1>特斯拉的 Robotaxi 真的「无人」吗？Brad Templeton：真正的里程碑不是把人从车里拿掉，是不再需要人盯着</h1><p class="sub">中英对照逐字稿 · Is Tesla&#x27;s Robotaxi Really Unsupervised?</p><div class="tags"><span class="tag">⏱ 53:52</span><span class="tag">Brad Templeton（2007 年起撰写自动驾驶；1989 年创办 ClariNet，2000–2010 年任电子前哨基金会 EFF 主席，奇点大学计算学创始主席；2010 年起为 Google 自动驾驶团队——即后来的 Waymo——提供战略与技术顾问；持有 21 项自动驾驶与电信专利；现为 Forbes 撰稿人，为车企与投资人提供咨询，日常使用特斯拉 FSD）；主持人 Daniel Abreu Marques</span></div><div class="etabs"><a class="etab" href="index.html">📊 总结分析</a><a class="etab active" href="transcript.html">📝 逐字稿</a></div></div><div class="cover-media"><img src="cover.jpg" alt="cover"></div></header><div class="kwbar"><span class="lead">关键词高亮</span><span class="chip" onclick="wbJumpKw(this)">特斯拉</span><span class="chip" onclick="wbJumpKw(this)">Tesla</span><span class="chip" onclick="wbJumpKw(this)">Robotaxi</span><span class="chip" onclick="wbJumpKw(this)">无人驾驶</span><span class="chip" onclick="wbJumpKw(this)">unsupervised</span><span class="chip" onclick="wbJumpKw(this)">远程监督</span><span class="chip" onclick="wbJumpKw(this)">remote supervision</span><span class="chip" onclick="wbJumpKw(this)">远程协助</span><span class="chip" onclick="wbJumpKw(this)">remote assistance</span><span class="chip" onclick="wbJumpKw(this)">远程驾驶</span><span class="chip" onclick="wbJumpKw(this)">remote driving</span><span class="chip" onclick="wbJumpKw(this)">Brad Templeton</span><span class="chip" onclick="wbJumpKw(this)">Waymo</span><span class="chip" onclick="wbJumpKw(this)">Zoox</span><span class="chip" onclick="wbJumpKw(this)">Aurora</span><span class="chip" onclick="wbJumpKw(this)">Cruise</span><span class="chip" onclick="wbJumpKw(this)">Uber ATG</span><span class="chip" onclick="wbJumpKw(this)">安全论证</span><span class="chip" onclick="wbJumpKw(this)">safety case</span><span class="chip" onclick="wbJumpKw(this)">旧金山停电</span><span class="chip" onclick="wbJumpKw(this)">chase car</span><span class="chip" onclick="wbJumpKw(this)">Cybercab</span><span class="chip" onclick="wbJumpKw(this)">FSD</span><span class="chip" onclick="wbJumpKw(this)">奥斯汀</span><span class="chip" onclick="wbJumpKw(this)">车祸报告</span><span class="chip" onclick="wbJumpKw(this)">单位经济</span><span class="chip" onclick="wbJumpKw(this)">远程人力比例</span><span class="chip" onclick="wbJumpKw(this)">菲律宾</span><span class="chip" onclick="wbJumpKw(this)">马斯克</span><span class="chip" onclick="wbJumpKw(this)">Elon Musk</span><span class="chip" onclick="wbJumpKw(this)">Autonomy Insiders</span><span class="chip" onclick="wbJumpKw(this)">AV Market Strategist</span><button class="icon-btn toggle" onclick="wbToggleKw()">隐藏高亮</button></div><div class="tbar"><div class="field"><span class="ico">⌕</span><input id="wbTSearch" type="search" placeholder="在逐字稿中搜索关键词…" oninput="wbTFilter()" autocomplete="off"></div><div class="seg-toggle"><button class="tbtn active" data-lang="all" onclick="wbLang('all')">全部</button><button class="tbtn" data-lang="zh" onclick="wbLang('zh')">仅中文</button><button class="tbtn" data-lang="en" onclick="wbLang('en')">仅英文</button></div><span class="count"><b id="wbTCount"></b></span></div><div class="layout"><nav class="toc"><h4>章节</h4><a href="#s0">开场：一个词，三种含义</a><a href="#s1">一、从 DARPA 挑战赛到 Google 自驾团队</a><a href="#s2">二、为什么「停止远程监督」没有新闻稿</a><a href="#s3">三、真正的里程碑，与安全论证的诞生</a><a href="#s4">四、这个行业的监管就是「死刑」</a><a href="#s5">五、三层远程人力：监督、协助、驾驶</a><a href="#s6">六、远程驾驶：特斯拉的长处，与它的代价</a><a href="#s7">七、旧金山停电：单点故障是人</a><a href="#s8">八、安全论证到底写给谁看</a><a href="#s9">九、特斯拉现在走到哪一步</a><a href="#s10">十、那份车祸报告该怎么读</a><a href="#s11">十一、远程人力比例与单位经济</a><a href="#s12">十二、比例能不能当成熟度指标</a><a href="#s13">十三、时间表、「狼来了」与 Cybercab</a><a href="#s14">十四、如果只能问马斯克一个问题</a></nav><main class="content"><h2 id="s0">开场：一个词，三种含义</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>冷开场立论：最大的里程碑不是「车里没人」，而是「不再需要人全职盯着」</li><li>嘉宾 Brad Templeton：2007 年起写自动驾驶，2010 年起任 Google 自驾团队（→Waymo）顾问</li><li>主持人 Daniel Abreu Marques（Autonomy Insiders / The AV Market Strategist）</li></ul></div>
+<div class="seg" id="seg-1"><span class="ts">[00:00 – 00:47]</span><div class="seg-body">
+<p class="en">Welcome to Autonomy Insider, the show where global industry leaders in autonomous driving impact their real world insights. I think the biggest milestone of all, not the only milestone, but the biggest one of all is no longer needing a human to watch you full time. But the most visible milestone is taking the person out. But every company, any sane human being, frankly, when they take that person out, they don&#x27;t say, okay, car, goodbye, go out and drive around, I hope you come back. No, they don&#x27;t do that. They watch it. They watch it remotely over the data networks, and so everyone says, well, is there any regulation in this space? If they do something bad, yeah, the death penalty.</p>
+<p class="zh">欢迎来到 Autonomy Insider——一档让全球自动驾驶领域的行业领袖分享一线洞察的节目。我认为最大的里程碑——不是唯一的里程碑，但它是最大的那个——是不再需要有人全职盯着车。而最显眼的里程碑，是把人从车里拿掉。可每一家公司、任何一个理性的人，在把人拿掉的时候都不会说：好，车，再见，你自己出去转一圈，希望你能回来。不会的。他们会盯着它——通过数据网络远程盯着它。所以大家都会问：这个领域到底有没有监管？如果它做了坏事呢？有啊，死刑。</p></div></div>
+<div class="seg" id="seg-2"><span class="ts">[00:47 – 01:28]</span><div class="seg-body">
+<p class="en">That&#x27;s the regulation that we have in this space. You make a serious mistake, you get the death penalty. That&#x27;s pretty strong regulation, I think. And everyone is justifiably very afraid. Nobody knows the year that we could be possible. And there&#x27;s one person who definitely doesn&#x27;t know the year that we&#x27;re possible, and that&#x27;s E1 Musk. And there is a Greek fable called the boy who cried wolf. But that&#x27;s what he is now, because he has cried self-driving so many times that even if he has done it now, nobody should believe him. Welcome back to Autonomy Insiders, I&#x27;m your host Daniel. And in January 2026, Tesla started giving robotaxi right in Austin with nobody in the</p>
+<p class="zh">这就是我们这个领域的监管：你犯一个严重的错误，就是死刑。我认为这是相当强的监管。所有人都对此有理由地极度恐惧。也没人知道哪一年它才真正可行。而绝对不知道哪一年会可行的人里，有一个就是马斯克。希腊有个寓言叫「喊狼来了的孩子」。他现在的处境正是如此：他喊了太多次自动驾驶，即使他这次真的做成了，也不该有人相信他。欢迎回到 Autonomy Insiders，我是主持人 Daniel。2026 年 1 月，特斯拉开始在奥斯汀提供 Robotaxi 服务，车里没有人，公司把它称作「无人监督（unsupervised）」。</p></div></div>
+<div class="seg" id="seg-3"><span class="ts">[01:28 – 02:09]</span><div class="seg-body">
+<p class="en">car and the company called it unsupervised. Today&#x27;s guest thinks the word is doing a lot of work, not because Tesla is doing something wrong, but because every serious robot taxi company has done exactly the same thing at this stage. And the question is not whether a human is in the car, it&#x27;s whether a human is watching anywhere. Brad Tambelton has been writing about self-driving cars since 2007. That is longer than most companies in this industry have existed. And Brad founded Clarinet in 1989. He chaired the Electronic Frontier Foundation from 2000 to 2010. He was founding chair of computing at Singularity University. And from 2010, he advised Google self-driving car team on strategy</p>
+<p class="zh">今天的嘉宾认为，这个词承担了太多它不该承担的重量——不是因为特斯拉做错了什么，而是因为每一家严肃的 Robotaxi 公司在这个阶段都做过一模一样的事。问题从来不在于车里有没有人，而在于是否有人在某个地方看着。Brad Templeton 从 2007 年起写自动驾驶，比这个行业里大多数公司存在的时间都长。他 1989 年创办 ClariNet，2000 到 2010 年任电子前哨基金会（EFF）主席，是奇点大学计算学的创始主席；从 2010 年起，他为 Google 自动驾驶汽车团队提供战略……</p></div></div>
+<h2 id="s1">一、从 DARPA 挑战赛到 Google 自驾团队</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>2007 年 DARPA 挑战赛把「科幻概念」变成「可能有原型」</li><li>他关心的是「如果成真」背后的数字规模，由此入行</li><li>自我定位：技术拥护者 + 企业宣称的怀疑论者（「我希望人们说真话」）</li></ul></div>
+<div class="seg" id="seg-4"><span class="ts">[02:09 – 02:47]</span><div class="seg-body">
+<p class="en">and technology, the project that became Waymo. And he holds 21 patents in self-driving cars and telephony. And today he writes about the industry for Forbes and consults for automakers and investors. So Brad knows how these companies run operations from the inside and he has spent decades as a professional skeptic of corporate claims. So Brett, welcome to the show. So happy to have you on today. Thanks. I, well, everyone should be a skeptic of claims. I am generally a booster of the technology. I would like actually everyone to succeed and you know, get this technology out on the roads, get it changing the world, get it saving lives. But I want it to be done well and I want people to tell the truth.</p>
+<p class="zh">——与技术顾问——也就是后来成为 Waymo 的那个项目。他持有 21 项自动驾驶与电信专利。如今他为 Forbes 撰写行业文章，也为车企和投资人做咨询。所以 Brad 知道这些公司内部是怎么运作的，而且他用几十年时间做了一名职业的企业宣称怀疑论者。Brad，欢迎来到节目，很高兴你今天能来。谢谢。呃，其实每个人都该对宣称保持怀疑。我总体上是这项技术的拥护者——我真心希望所有人都成功，希望这项技术上路、改变世界、拯救生命。但我希望它被做好，也希望人们说真话。</p></div></div>
+<div class="seg" id="seg-5"><span class="ts">[02:49 – 03:26]</span><div class="seg-body">
+<p class="en">You got into self-driving in 2007 when it was still a Darpa challenge curiosity, let&#x27;s say. So what did you see then that most people missed? And also what has surprised you the most in the nearly 20 years since? Since really the almost the dawn of the car, but certainly the middle of the 20th century, people talked about cars that might eventually drive themselves. And it was this science fiction concept. And the DARPA challenges changed that because they said, Wait a minute, this could actually be real. This is something that people have at least made some prototypes of. They&#x27;re obviously not very good. So I started just looking into the numbers behind what happens if it becomes real and was</p>
+<p class="zh">你 2007 年进入自动驾驶时，它还只是 DARPA 挑战赛带来的一个 curiosities。当时你看到了什么，是大多数人忽略的？这近二十年里，什么最让你意外？其实从汽车诞生之初、至少是 20 世纪中叶开始，人们就在谈「车或许能自己开」，那是个科幻概念。DARPA 挑战赛改变了这一点，因为它说：等一下，这真的可能是真的——已经有人做出了原型，显然还不太好。于是我开始去看「如果它成真」背后的数字，然后……</p></div></div>
+<div class="seg" id="seg-6"><span class="ts">[03:26 – 04:01]</span><div class="seg-body">
+<p class="en">astonished by just how big they are, some of the biggest numbers in the world, really. And so that immediately got me interested because one of those computer nerds who says, well, what&#x27;s the big thing? What&#x27;s going to be the thing that changes the world and then hopefully positively, although not always a hundred percent. And I guess if you were asking that question today, you&#x27;d be looking at AI. Everyone is looking at AI. And of course, self-driving cars involve a lot of that AI technology. But anyway, so those numbers got me excited. I met Sebastian Thrun, who had won the second DARPA grant challenge and was running the Stanford AI Lab. And he showed me what they were doing.</p>
+<p class="zh">——被它们的规模惊到了——真的是世界上最大的那些数字之一。这立刻让我产生兴趣，因为我是那种会问「最大的事是什么、什么会改变世界」的电脑宅，而且希望是正向的改变，虽然不总是百分之百。如果今天问这个问题，你大概会看 AI——所有人都在看 AI，而自动驾驶当然涉及大量 AI 技术。总之，那些数字让我兴奋。我遇到了 Sebastian Thrun，他赢了第二届 DARPA 挑战赛，当时在管斯坦福 AI 实验室，他给我看了他们在做的事。</p></div></div>
+<div class="seg" id="seg-7"><span class="ts">[04:01 – 04:34]</span><div class="seg-body">
+<p class="en">And I thought, this is really cool. Started writing about it. And ever since, I&#x27;ve been trying to help companies or sometimes observing from a distance and still convinced that that initial intuition was right that we&#x27;re going to see really big changes from the world, mostly positive from this technology. And you also advised Google&#x27;s car teams or Waymo in his early years. So what did you learn on the inside about how these programs are actually run and that outsiders probably get wrong today? Boy, that&#x27;s a big, long list. So I&#x27;m not going to be able to give you a short summary of it. I&#x27;ve, at several times, and actually I&#x27;ve kind of updated, I&#x27;ve published</p>
+<p class="zh">我觉得这太酷了，就开始写它。从那以后，我一直试着帮助企业，有时只是远远观察，并始终相信最初那个直觉是对的：这项技术会给世界带来很大的变化，而且大多是正面的。你早期也为 Google 的自动驾驶团队、为 Waymo 做过顾问。你在内部学到了什么，是今天局外人容易搞错的？</p></div></div>
+<div class="seg" id="seg-8"><span class="ts">[04:34 – 05:09]</span><div class="seg-body">
+<p class="en">lists of, you know, just the myths that people have, sometimes the myths are even held by people who work in the field that people don&#x27;t understand about, you know, their role, how they&#x27;ll mesh with cities and infrastructure. How do you solve this? I mean, this is something no one&#x27;s ever done before. Well, okay, now people have done it. Now a few companies have put cars on the road, but this is actually one of the grandest software projects in history to make something like this happen, make something happen that so many people said was impossible. So we&#x27;ll get into some of the answers to that question over time, but it&#x27;s not a question with a simple answer.</p>
+<p class="zh">天啊，那是一张很长很长的清单，我没法给你一个简短总结。我几次整理、也更新过一些清单，就是人们常有的误解——有时甚至是业内人自己持有的误解：关于自己的角色、关于它们会如何与城市和基础设施咬合。这件事怎么解决？这是从没人做过的事。好，现在有人做到了，有几家公司真的把车放上了路。但这实际上是历史上最宏大的软件工程之一——做出这么多人都说不可能的东西。所以这个问题的答案我们后面会一点点谈到，但它没有简单答案。</p></div></div>
+<h2 id="s2">二、为什么「停止远程监督」没有新闻稿</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>Waymo / Zoox / Aurora 高管私下确认已停止全时远程监督，但无人发新闻稿</li><li>「停止盯车」等于承认「之前一直在盯」，所以退出是静默的</li><li>特斯拉语汇史：连续十年「明年就完全自驾」；加州要求披露接管率，回应是「我们没在测试自动驾驶」</li></ul></div>
+<div class="seg" id="seg-9"><span class="ts">[05:09 – 05:49]</span><div class="seg-body">
+<p class="en">And you wrote recently a piece about Tesla and the topic of remote supervision, which I really liked and I want to talk about today. And also in that piece in Forbes, you wrote that executives from, for example, Waymo, Zooks and Aurora confirmed to you directly that they stopped full-time remote supervision. None of them put that really in a press release. So why do they tell you and what does it say about how this industry is communicating? Yeah, well, every company is guilty of trying to look a little better than they are, a little more autonomous. I understand their motive because, of course, the public is quite skeptical of this technology. And so, and investors are skeptical of the technology.</p>
+<p class="zh">你最近写了一篇关于特斯拉和远程监督的文章，我很喜欢，今天就想聊它。在那篇 Forbes 文章里你写到，Waymo、Zoox 和 Aurora 的高管都直接向你确认，他们已经停止了全职远程监督。但没有一家把这件事真正放进新闻稿。他们为什么愿意告诉你？这说明这个行业是怎么沟通的？</p></div></div>
+<div class="seg" id="seg-10"><span class="ts">[05:49 – 06:24]</span><div class="seg-body">
+<p class="en">And so, everyone wants to, you know, pump themselves up a little bit. However, some pump more than others. Now, people say, you&#x27;ve got to bias around Waymo because I worked with them. But I would rate them as better than average, but not perfect on this. But everywhere you go, you see announcements of, oh, hey, we&#x27;re autonomous now. And then you learn there&#x27;s still a safety driver in the vehicle, which doesn&#x27;t fit what I would call autonomous, or we&#x27;re only doing just as one little route or we&#x27;re stopping only at certain shuttle stops and things like that. So it&#x27;s still, you say, oh, it looks like we&#x27;ve achieved something, but there&#x27;s still a long distance to go. And so everyone is guilty of that.</p>
+<p class="zh">所以每个人都想把自己吹高一点。不过有些人吹得比别人多。有人说你对 Waymo 有偏见，因为你跟他们合作过。我给他们打的分是好于平均，但在这件事上不完美。但你走到哪里都能看到公告：哦，我们现在是自动驾驶了。然后你了解到车里还坐着安全员——这不符合我对自动驾驶的定义；或者我们只跑一条小线路、只在某些固定接驳点停靠。</p></div></div>
+<div class="seg" id="seg-11"><span class="ts">[06:24 – 06:58]</span><div class="seg-body">
+<p class="en">And unfortunately, Tesla is the most guilty. They have a long history of making wheel on Musk in particular, of making predictions. You know, I&#x27;m certain this vehicle is going to be completely self-driving next year. And he said that for literally 10 years in a row, finally admitted that he&#x27;s not really been good at judging the long tail and made mistakes about those predictions. There&#x27;s a requirement in California where they were originally headquartered and based that you report how often your safety drivers have to intervene in operating the car, and you legally have to report that to the government, and it&#x27;s published.</p>
+<p class="zh">不幸的是，特斯拉是罪最重的那个。他们有很长的历史——尤其马斯克——做各种预测：我确信明年这辆车就会完全自动驾驶。他连着说了十年，最后才承认自己不擅长判断长尾，那些预测都错了。加州有一条要求：他们原本总部在那里，你必须报告安全员多频繁地介入驾驶，你必须依法上报政府，而且会被公开。</p></div></div>
+<div class="seg" id="seg-12"><span class="ts">[06:58 – 07:34]</span><div class="seg-body">
+<p class="en">And Tesla just said, and still says to this day, by the way, oh, we&#x27;re not testing any self-driving cars. So we don&#x27;t have to report that. So many patterns of doing that, and so everybody does sort of see the removal of a human being from the vehicle as, you know, one of the big steps. And there are many steps along this road, and I&#x27;ve outlined what I think the key milestones are. I think the biggest milestone of all, not the only milestone, but the biggest one of all is no longer needing a human to watch you full-time. time. However, people get that a little bit confused with the human being in the car and</p>
+<p class="zh">而特斯拉当时就说——到今天还在说——哦，我们并没有在测试任何自动驾驶汽车，所以不必报告。这类操作模式太多了。所以大家确实都把「把人从车里拿掉」看作一大步。这条路上有很多步，我梳理过我认为关键的里程碑。我认为最大的里程碑——不是唯一，但是最大的——是不再需要有人全职盯着你。然而人们常把这个和「车里有没有人」搞混……</p></div></div>
+<h2 id="s3">三、真正的里程碑，与安全论证的诞生</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>每车时都付一小时人力，就永远不是那个能规模化的东西</li><li>把人拿掉后先远程盯：不是省钱问题，是「要不要继续」的判断问题</li><li>安全论证 = 数百万英里真实数据 + 遥测 + 一场类似火箭发射的 go/no-go 会</li></ul></div>
+<div class="seg" id="seg-13"><span class="ts">[07:34 – 08:07]</span><div class="seg-body">
+<p class="en">not being in the car. Now, when you&#x27;re trying to build this vehicle and your goal, of course, is to have the human being not be involved full-time, because that&#x27;s the only thing that would scale, right? Obviously, if you have to have a full hour of human labor for every hour of the car moves, it&#x27;s not unuseful to do that, but it&#x27;s not the brass ring. It&#x27;s not that thing that finally can scale and where human labor is not involved. Human labor is still involved. We&#x27;ve got people who occasionally assist the cars. You&#x27;ve got people who plug in the cars and clean them and all those things, but not human labor all the time. And that&#x27;s</p>
+<p class="zh">——「车里有没有人」。当你在造这辆车时，目标当然是让人不再全职参与，因为那是唯一能规模化的方式。如果你每让车跑一小时就要付一小时人力，那也不是没用，但不是那个金戒指，不是那个终于能规模化、人力不再参与的东西。人力当然还在参与：有人偶尔协助车辆，有人插枪充电、清洁，各种杂事，只是不再全时。那才是……</p></div></div>
+<div class="seg" id="seg-14"><span class="ts">[08:07 – 08:46]</span><div class="seg-body">
+<p class="en">the real milestone. But the most visible milestone is taking the person out. But every company, any sane human being, frankly, when they take that person out, they don&#x27;t say, okay, car, goodbye, go out and drive around. I hope you come back. No, they don&#x27;t do that. they watch it. They watch it remotely over the data networks. It&#x27;s not that expensive. It&#x27;s actually even not as bad a connection as you would think. We&#x27;re having a video call right now ourselves, and everything is perfect, and I&#x27;m seeing you with good latency, and you&#x27;re seeing me. It might go poo for a little bit, but it is doable, and so everyone watches. They gather a</p>
+<p class="zh">——真正的里程碑。但最显眼的里程碑是「把人拿掉」。可每家公司、任何理性的人，在把人拿掉时都不会说：好，车，再见，你自己出去转，希望你能回来。不会的。他们会盯着它——通过数据网络远程盯着。这并不贵，连接也没你想的那么差；我们现在就在视频通话，一切都很好，延迟也不错。可能偶尔会崩一下，但可行。所以所有人都在盯，都在收集……</p></div></div>
+<div class="seg" id="seg-15"><span class="ts">[08:46 – 09:19]</span><div class="seg-body">
+<p class="en">lot of data about, okay, now we actually have a carbonobium in it. It&#x27;s the real thing, very close to the real thing, the person watching is not doing anything ideally. That&#x27;s the goal, is that you can decide you don&#x27;t need them anymore. And so they finally gather a lot of data, typically millions of miles of data, and they build the safety case. And there&#x27;s a meeting, and they present to the lawyers, and they present to the board, and they present to the executives, and the safety engineers, and everyone else. And everyone has to, it&#x27;s like a rocket launch, which Elon Musk knows a little bit about. Where everyone says, are you go for this? Go,</p>
+<p class="zh">——大量数据：好，现在车里真的没人了，是真实场景、非常接近真实场景，而盯着的人最好什么都不用做——这就是目标，直到你能判断不再需要他们。于是他们最终积累了海量数据，通常是数百万英里，然后构建安全论证（safety case）。接着有一场会议：向律师、向董事会、向高管、向安全工程师、向所有人汇报。就像一次火箭发射——马斯克对这个略知一二——每个人都要回答：你同意发射吗？</p></div></div>
+<h2 id="s4">四、这个行业的监管就是「死刑」</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>Cruise 拖行行人、Uber ATG 撞死行人，两起事故直接终结两家公司</li><li>「做错一件大事 = 公司死亡」本身就是最强监管</li><li>马斯克把特斯拉押在自动驾驶与 Optimus 上，因此更不敢冒这个风险</li></ul></div>
+<div class="seg" id="seg-16"><span class="ts">[09:19 – 10:01]</span><div class="seg-body">
+<p class="en">go, go, go, go, go. And finally, they decide, okay, we can do it. We can wave goodbye to it and hope it comes back. But that happens after they&#x27;ve done that for a while. But you obviously want to do that, so you do this for enough time to be sure you&#x27;re safe. Now, as Elon Musk has said, and everyone else would agree, that you are under a lot of pressure to do this well. And everyone knows the story of two companies, Cruise, a unit of General Motors, and Uber ATG, the original self-driving project from Uber back in the prior decade, not the efforts that Uber has now. And both of those companies had serious incidents with pedestrians. In the case of Uber, they killed a pedestrian.</p>
+<p class="zh">go、go、go。最后他们决定：好，我们可以了，可以对它挥手再见、希望它能回来。但那是在盯了一段时间之后。你当然想这么做，所以要做够久，直到确定自己安全。如马斯克所说、其他人也会同意：你承受着把这件事做好的巨大压力。所有人都知道两家公司的故事——通用旗下的 Cruise，和上个十年 Uber 最初的自动驾驶项目 Uber ATG（不是 Uber 现在做的那些）。这两家都和行人发生过严重事故。Uber 那起撞死了行人。</p></div></div>
+<div class="seg" id="seg-17"><span class="ts">[10:01 – 10:35]</span><div class="seg-body">
+<p class="en">In the case of Cruise, they dragged a woman, didn&#x27;t kill her. And these incidents meant the death of those two companies. So everyone says, well, is there any regulation in this space? If they do something bad, you gather death penalty. That&#x27;s the regulation that we have in this space. if you make a serious mistake, you get the death penalty. That&#x27;s pretty strong regulation, I think. And everyone is justifiably very afraid. And Elon Musk has said he has that exact fear. He knows that if he does something really bad out there, it could mean the end of this project. And that&#x27;s no small thing for him because he has said many times, this is what he&#x27;s betting Tesla on.</p>
+<p class="zh">Cruise 那起拖行了一位女性、没有致死。这些事故意味着两家公司的死亡。所以大家会问：这个领域到底有没有监管？如果做了坏事，你就……死刑。这就是我们这个领域的监管。你犯一个严重错误，就是死刑。我认为这是相当强的监管。所有人都对此有理由地非常害怕。马斯克说过他也有完全一样的恐惧：他知道如果他在外面做了什么非常糟糕的事，可能意味着这个项目的终结。这对他来说不是小事，因为他多次说过，这就是他押上特斯拉的东西。</p></div></div>
+<div class="seg" id="seg-18"><span class="ts">[10:35 – 11:13]</span><div class="seg-body">
+<p class="en">He&#x27;s betting Tesla on the self-driving system and he&#x27;s betting it on the Optimus robot. And forget about it being a car company. And it&#x27;s definitely valued in the stock market as much more than a car company. You know, Tesla&#x27;s market value is more than everybody else combined, even though the big established companies like Mercedes and BMW and everyone else, Tesla, doing better than them as far as stock investors are concerned. So they don&#x27;t want that death penalty. And so you wouldn&#x27;t take that risk if you didn&#x27;t have to. So you watch. And the watcher is not actually going to drive the car. Well, actually, in Tesla, they do have a steering wheel.</p>
+<p class="zh">他押在自动驾驶系统上，也押在 Optimus 机器人上——别再把它当汽车公司看。而它在股市上的估值确实远超一家汽车公司：特斯拉的市值超过其他所有人加起来，尽管奔驰、宝马这些老牌公司……就股票投资人而言，特斯拉做得比它们好。所以他们不想要那个死刑。不是必须，你就不会冒这个风险。所以你会盯。而盯着的人其实并不开车——不过特斯拉确实有方向盘。</p></div></div>
+<div class="seg" id="seg-19"><span class="ts">[11:13 – 11:46]</span><div class="seg-body">
+<p class="en">They have built consoles where they have remote steering wheels. But mainly, they&#x27;re supposed to be the human eye that watches the situation and says, oh, this looks like it&#x27;s getting dangerous, and pushes that emergency stop button. So that&#x27;s typically what you&#x27;ll do. But no, you don&#x27;t make a big fanfare about the day you stop it, because it seemed like the exciting part was the earlier part. In fact, as you mentioned, I had to actually bug these people and say, you know, okay, So you&#x27;ve been out there for a few months and so on, and is anybody still watching the car all the time? And they won&#x27;t answer at first, and finally they say no.</p>
+<p class="zh">他们造了带远程方向盘的操控台。但主要来说，他们的角色是当那只人眼：看着情况说「哦，这看起来变危险了」，然后按下急停按钮。通常就是这样。但你不会为「停止盯车」的那天大张旗鼓，因为看起来激动人心的部分是更早那一段。事实上，正如你提到的，我得去缠着这些人问：你们已经跑出去几个月了，现在还有人在全时盯着车吗？他们一开始不回答，最后说：没有了。</p></div></div>
+<h2 id="s5">五、三层远程人力：监督、协助、驾驶</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>三层：远程监督（全时盯＋急停）/ 远程协助（事件触发）/ 远程驾驶（真接管）</li><li>特斯拉有远程方向盘操控台，参议院作证称不用于 10 mph 以上</li><li>真话分级：宣誓作证 &gt; 财报电话会 &gt; 新闻稿 &gt; 推特预测</li></ul></div>
+<div class="seg" id="seg-20"><span class="ts">[11:46 – 12:26]</span><div class="seg-body">
+<p class="en">Now, actually, in one case, I wrote something where I assumed that Zoox, which is not in Europe yet, but there are a number of cities in the United States, that Zoox was still watching, and the CTO of Zoox, who I&#x27;ve known since the beginning, came in and said, no, no, no, we actually, we did announce that. And so I didn&#x27;t catch that announcement when they did it, because they didn&#x27;t make a a big deal of it. And in Garpisi also clustered the term remote supervision, which is used a lot of times in different contexts into three different layers. So more like remote supervision, remote assist, and then remote driving. And everyone has a different kind of involvement of a human actually doing the job.</p>
+<p class="zh">有一个案例，我在文章里假定 Zoox（还没进欧洲，但在美国好几个城市）还在盯，结果 Zoox 的 CTO——我从一开始就认识他——跑来纠正：不不不，我们其实公告过。所以是我漏掉了那份公告，因为他们并没有大做文章。而我在文章里也把「远程监督」这个被各种语境滥用的词拆成了三层：远程监督、远程协助、远程驾驶。每一层里，人实际参与的程度都不同。</p></div></div>
+<div class="seg" id="seg-21"><span class="ts">[12:26 – 13:02]</span><div class="seg-body">
+<p class="en">Could you also shortly explain for the listeners, what is the difference between your three categories? Right. Well, actually I don&#x27;t see people use the term remote supervision that much, certainly not in the business, because it is, as we were just saying, this is this thing that people don&#x27;t make a big announcement about. They even are quite shy in talking about their remote assistance, although every company has remote assistance and every company plans to do it for the indefinite future. It&#x27;s not something they think they&#x27;re going to end anytime soon, absent a super intelligent AI overlords that can do the job for us. So they all have the word remote in them, but they&#x27;re actually pretty different.</p>
+<p class="zh">能不能也为听众简单解释一下你分这三类的区别？好。其实我不太看到有人用「远程监督」这个说法，业内尤其少见，因为正如我们刚说的，这是一件没人会大张旗鼓宣布的事。他们连谈自己的远程协助都很害羞，尽管每家公司都有远程协助，而且都计划无限期地做下去——除非出现超级智能的 AI 霸主替我们干这活，否则他们不认为这件事很快会结束。它们都带「远程」二字，但其实相当不同。</p></div></div>
+<div class="seg" id="seg-22"><span class="ts">[13:02 – 13:41]</span><div class="seg-body">
+<p class="en">But they do all, yes, involve a remote human. So the one that everyone talks about the most is remote assistance, and that&#x27;s the idea. It&#x27;s event-based, which is to say the car encounters something which confuses it. The system&#x27;s inside. The car decides, okay, I&#x27;m not sure I&#x27;m fully safe to handle this. And so a human is brought in who wasn&#x27;t watching before, typically, and the human is typically given some choices. Should I go left? Should I go right? Should I back up and turn around? These sort of things. Most of the time when this happened, the human just clicks the first one, the one the car thought was the best. The car was right, just wasn&#x27;t sure.</p>
+<p class="zh">但它们确实都涉及一个远程的人。被谈得最多的是远程协助：它是事件驱动的——车遇到了让它困惑的东西，系统自己判断「我不确定我能安全处理」，于是把一个之前通常并没有在盯的人拉进来，并给他几个选项：往左？往右？倒回去调头？这类选择。大多数时候，人只是点第一个，也就是车自己认为最好的那个。车是对的，只是不确定。</p></div></div>
+<div class="seg" id="seg-23"><span class="ts">[13:41 – 14:13]</span><div class="seg-body">
+<p class="en">Sometimes the human even, however, says, no, I don&#x27;t like any of your choices. And the human will give it some, you know, way points and just say, okay, drive here and then turn. And then the third thing that they might do, at least to Tesla, not mostly other companies don&#x27;t have this level of function, is that the human has a video game steering wheel pedals and screens and so on. And can actually, usually the car has stopped by the way at this point, and then the human will drive it out of there. And Waymo has a system to do that as well. It&#x27;s not with a steering wheel, that&#x27;s just with the keyboard, and it only works at super low</p>
+<p class="zh">但有时候人甚至会说：不，你给的选项我都不喜欢。然后人会给几个途经点：开到这里，然后转弯。第三种——至少特斯拉有，其他公司大多没有这个级别的能力——是人有一套电子游戏式的方向盘、踏板和屏幕，能真的把车开出去；通常这时车已经停了。Waymo 也有做这件事的系统，但不是方向盘，而是键盘，只在极低……</p></div></div>
+<div class="seg" id="seg-24"><span class="ts">[14:13 – 14:48]</span><div class="seg-body">
+<p class="en">speed. And it&#x27;s there for something like a car that&#x27;s in really bad shape and they need to get it off the highway, pull off, get on the shoulder, that sort of thing. And companies also don&#x27;t talk a lot about this. They had to be asked in the American Senate questions about this before they would come forward and give us details what was going on. Tesla admitted to the American senators that they did have these remote steering wheels, said they didn&#x27;t use them above 10 miles an hour, you know, about 16 kilometers an hour. And so other people who&#x27;ve ridden in Teslas think they might be lying about that. Although, by the way, there are levels of truth. One of the places that you, you know,</p>
+<p class="zh">——速度下工作。它的用途是：车况很差时把车从高速上挪下来、停到路肩这类情况。公司也不怎么谈这个。他们是在美国参议院被问了，才肯出来给细节。特斯拉向参议员承认他们确实有这些远程方向盘，并说不用于 10 英里/小时（约 16 公里/小时）以上。而坐过特斯拉的人觉得他们可能在这点上没说真话。不过顺带说，真话是分等级的——</p></div></div>
+<h2 id="s6">六、远程驾驶：特斯拉的长处，与它的代价</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>Vay 走「老派远程驾驶」；特斯拉是「车决策 + 人给策略」</li><li>远程驾驶的真正价值：消防车挡路这类「非碰撞但属安全」的场景</li><li>代价同样真实：特斯拉公开的车祸报告里已有 4 起归因于远程驾驶员</li></ul></div>
+<div class="seg" id="seg-25"><span class="ts">[14:48 – 15:26]</span><div class="seg-body">
+<p class="en">testifying under oath is a bad place to not say the truth, so you&#x27;re more likely to believe people in that situation. The other one is in an earnings call for a public company. You typically are bound pretty strongly to tell the truth there. And in a press release, there&#x27;s a little less requirement, and in an Elon Musk prediction on Twitter, the standards for truth are not there yet. And you gave Tesla credit for being one of the only Western robotaxi companies, you know, with a true remote driving system. So why is that a strength in your opinion? And also where does it become kind of a risk given that Tesla&#x27;s own crash reports also had attributed some crashes to the remote drivers already?</p>
+<p class="zh">——宣誓作证是一个不适合不说真话的场合，所以你更该相信那种场合里的人。另一种是上市公司财报电话会，通常也受很强的约束。新闻稿的要求就弱一些。而马斯克在推特上的预测，真相标准目前还没有。你给特斯拉记了一笔功劳：它是西方少数拥有真正远程驾驶系统的 Robotaxi 公司。为什么你认为这是优势？它又在哪里会变成风险——毕竟特斯拉自己的车祸报告里已经有几起被归因于远程驾驶员了？</p></div></div>
+<div class="seg" id="seg-26"><span class="ts">[15:26 – 16:00]</span><div class="seg-body">
+<p class="en">And that&#x27;s the reason that most of the others don&#x27;t do it. They are a little scared of exactly that situation. Well, it depends what kind of remote driving you have. So there&#x27;s a German company called Vey, which remote drives cars in Las Vegas, and I think in some European locations. And they do, you know, old school remote driving, which is with almost all the intelligence in the human being that&#x27;s behind these. And they&#x27;re going at faster speeds. They so far seem to, I haven&#x27;t heard of them crashing. So, you know, I can&#x27;t say that they&#x27;ve done anything wrong, because there&#x27;s certainly not been too much evidence about it. There&#x27;s a level of remote driving, which I think is closer to</p>
+<p class="zh">这正是大多数公司不做这件事的原因——他们对那种情况有点害怕。这取决于你有哪种远程驾驶。德国有家公司叫 Vay，在拉斯维加斯、我记得也在欧洲一些地方做远程驾驶，做的是老派方式：几乎全部智能都在人这一侧，速度也更快。到目前为止我没听说他们撞过，所以我不能说他们做错了什么，因为确实没什么证据。还有一种层次的远程驾驶，我认为更接近……</p></div></div>
+<div class="seg" id="seg-27"><span class="ts">[16:00 – 16:30]</span><div class="seg-body">
+<p class="en">Tesla, which is a, where they, the car is still making a lot of the decisions, but the human being is giving the strategy through the steering wheel. Although when you&#x27;re stuck, that&#x27;s usually more the type that Bay&#x27;s doing. But anyway, why is it a good idea that Tesla did that? Because one of the things that was discovered, I said, there&#x27;s a difference between having a human safety driver in the car and remotely watching them. And of course having nobody watching. And one of those differences was a surprise to every company that went out there, which is they went out there and they said, okay, we think we&#x27;re ready to take the person out.</p>
+<p class="zh">特斯拉：车仍然在做大量决策，但人通过方向盘给出「策略」。不过当车卡住时，那通常更像 Vay 那种做法。为什么特斯拉这么做是好主意？因为人们发现：车里坐安全员、远程盯着、以及完全没人看，是有区别的。其中一个差别让每一家走出去的公司都感到意外——他们出去说：好，我们觉得可以把人拿掉了。</p></div></div>
+<div class="seg" id="seg-28"><span class="ts">[16:30 – 16:59]</span><div class="seg-body">
+<p class="en">So that&#x27;s a big, big move and they have big meetings, as I said, to decide they&#x27;re ready to do that. And then they got out and they were still getting in all sorts of trouble that they didn&#x27;t get into before. They didn&#x27;t get in when they had a human being in there. And that&#x27;s because the human being was solving too many problems. So let&#x27;s say a car got stuck and it was facing a fire truck that was coming down the road. And the human being would immediately say, oh, my God, fire truck, I don&#x27;t want to block a fire truck, get out of there, right? And what they learned after they took that human being out was they were getting stuck</p>
+<p class="zh">这是很大的一步，为此开了很大的会来确认自己准备好了。然后他们出去，却仍然陷进以前不会陷进的麻烦——以前车里有人的时候不会。因为那个人一直在替他们解决太多问题。比如车卡住了，对面有一辆消防车正开过来，人会立刻说：天啊，消防车，我不能挡住消防车，赶紧出去。而把人拿掉之后他们发现，车会卡在……</p></div></div>
+<div class="seg" id="seg-29"><span class="ts">[16:59 – 17:30]</span><div class="seg-body">
+<p class="en">in front of fire trucks for long periods of time, and they&#x27;d never really gone through that because the human being was there to rescue them. And so they got stuck, they caused traffic jams. It&#x27;s not safety, like they weren&#x27;t hitting anything, because you&#x27;ve definitely got to get to the point where you don&#x27;t think you&#x27;re going to hit anything before you&#x27;re ready to take that human out. But they were causing a lot of problems. We got a lot of grief from the cities and the emergency departments about this, and that is a safety thing. I mean, if you block a fire truck and it can&#x27;t get to the fire, obviously it&#x27;s not a car</p>
+<p class="zh">——消防车前面很久，而这种事它们以前从没真正经历过，因为有人在那里救它。于是它们卡住、造成堵塞。这不是碰撞意义上的安全——它们并没有撞到东西，因为在你准备把人拿掉之前，你肯定得先做到「你认为自己不会撞到任何东西」。但它们造成了很多问题。城市和应急部门给了很多抱怨，而这也是安全问题：挡住消防车、让它到不了火场，显然不是车辆……</p></div></div>
+<div class="seg" id="seg-30"><span class="ts">[17:30 – 18:08]</span><div class="seg-body">
+<p class="en">safety thing, but it could, you know, obviously a fire can do a lot in just a few minutes. And so this is something that burned Waymo that they didn&#x27;t have the remote driving ability, even though, again, as Tesla&#x27;s result, so that you have a significant chance that the remote driver could make a mistake. beings, this is why we&#x27;re doing this, is because we know the human drivers, they make these mistakes. So I think it&#x27;s a good idea to have the remote driver just for those situations where, although you&#x27;ve got to learn what happens when there&#x27;s nobody, because it&#x27;s your goal to have nobody. So you can&#x27;t let the remote driver do too much. That&#x27;s another reason people have not been too keen to</p>
+<p class="zh">——安全问题，但几分钟里火就能烧掉很多。这件事让 Waymo 吃过亏，因为他们没有远程驾驶能力。虽然——按特斯拉的结果看——远程驾驶员也有相当大的概率犯错。我们做这件事，正是因为知道人类司机会犯这些错。所以我认为，为了那些情况配备远程驾驶员是好主意；但你必须学习「没人的时候会发生什么」，因为你的目标是没人，所以不能让远程驾驶员做得太多。这也是别人不太愿意做这件事的另一个原因。</p></div></div>
+<h2 id="s7">七、旧金山停电：单点故障是人</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>Waymo 车队排队等远程协助，越堆越堵</li><li>Brad 的推断：不是车处理不了信号灯失效，是「人类疯了」导致全城同时求助</li><li>规模化之后，远程人力池本身就是单点故障</li></ul></div>
+<div class="seg" id="seg-31"><span class="ts">[18:08 – 18:43]</span><div class="seg-body">
+<p class="en">do it. But Tesla realized, I think correctly, that there would be situations where they would need to get the vehicle out of here quickly. And that remote driver would be the way to do that. And another incident was during the San Francisco power outage where Waymo cars waited in a queue for the remote assist so that the level where they can get hints from the supervisor, as you put it, so what did that event reveal about also the remote assist as a single point of failure, so to speak, once it gets really big? Obviously they didn&#x27;t anticipate that. Uh, and that&#x27;s a fault on their part, which they admit, because you</p>
+<p class="zh">而特斯拉意识到（我认为这是对的）：会有一些情况需要把车尽快弄出去，远程驾驶就是那种方式。另一个事件是旧金山停电，Waymo 的车排着队等远程协助——也就是你所说的、能从监督者那里拿到提示的那个层级。这件事揭示了当规模真的很大时，远程协助本身也是一个单点故障，对吗？显然他们没预料到。这是他们的失误，他们也承认，因为……</p></div></div>
+<div class="seg" id="seg-32"><span class="ts">[18:43 – 19:22]</span><div class="seg-body">
+<p class="en">You should always, when you&#x27;re building a system like this, you should have a team analyze and say, what are the single points of failure? What could go wrong? Typically, they do a lot of simulation, and maybe they&#x27;re not doing enough of, but they also do simulation of the whole fleet to try and look for these sort of things. They&#x27;re problems you only discover when you hit the road. There&#x27;s a famous, I think it was a German general who said that no battle plan survives contact with the enemy. Well, same for robot plan, doesn&#x27;t survive contract with the real streets. And so they had not done enough of that simulation or certainly hadn&#x27;t simulated this. It was a bit of an unusual situation.</p>
+<p class="zh">——你在造这种系统时，本该有一个团队去分析：什么是单点故障？什么会出错？通常他们会做大量仿真，也许做得还不够，他们还会对整个车队做仿真来找出这类问题。但有些问题只有上路才会发现。我记得一位德国将军说过：没有一份作战计划能在接触敌人后存活。robotaxi 的计划也一样，活不过真实街道。所以他们的仿真做得不够，或者至少没有仿真到这个场景。这是个有点特殊的情况。</p></div></div>
+<div class="seg" id="seg-33"><span class="ts">[19:22 – 19:59]</span><div class="seg-body">
+<p class="en">My theory about this, this is not something that&#x27;s been officially confirmed, but I&#x27;ve sort of had it unofficially confirmed, is that everyone thought, oh, it&#x27;s they couldn&#x27;t handle that the traffic lights were no longer working. No, no, that they obviously knew happened and they had tested that and simulated that. cars could handle a broken signal. It was the humans who couldn&#x27;t handle the broken traffic signal. So with all the traffic lights out, humans started acting completely erratically, right? They&#x27;d be just driving through the lights. So it&#x27;s supposed to be like a stop sign when they go out. Human beings and robots are supposed to sort of stop, four-way stop, look around, go</p>
+<p class="zh">我的推测是——这没被官方确认，但我得到过非官方确认——大家以为是车处理不了红绿灯失效。不是的。那件事他们显然知道会发生，也测过、仿过，车能处理信号灯故障。处理不了的是人类。当所有红绿灯都灭了，人类开始完全失常，就那么直接开过去。按理说这时应该像停车标志一样：四向停车、看看四周、轮到你再走……</p></div></div>
+<div class="seg" id="seg-34"><span class="ts">[19:59 – 20:31]</span><div class="seg-body">
+<p class="en">when it&#x27;s your turn. So the robots knew to do that, but the humans didn&#x27;t. And so the humans were acting very erratically. And so this is exactly when you would say to the car, I don&#x27;t understand what&#x27;s going on. All the humans suddenly went crazy. So I better ask for some human help to figure out what to do when all the humans are crazy. And they had not planned that every car in town would suddenly be saying, all the humans have gone crazy, please give me some advice. And so they did that and they ran out of humans to give that advice. And so they were sort of waiting, listening, your calls, very important to us. Our menus may have changed.</p>
+<p class="zh">——机器人知道该这么做，人类不知道。所以人类的行为非常混乱。而这正是你会对车说「我不明白发生了什么，所有人类突然都疯了，我最好请求人类帮助，来判断当所有人都疯了时该怎么办」的时刻。他们没有预料到：全城的车会同时说「所有人类都疯了，请给我建议」。于是它们一起呼叫，然后没有足够的人来给建议。它们就在那儿等着，听到的是「您的来电对我们非常重要，菜单可能已更改」。</p></div></div>
+<div class="seg" id="seg-35"><span class="ts">[20:31 – 21:04]</span><div class="seg-body">
+<p class="en">Well, they don&#x27;t have that, but it was like that experience that we get. And this then jammed up the city even more, because there were a whole bunch of them stuck. Well, anyway, they say, and I believe them, that they&#x27;ve now thought about this. And so it won&#x27;t happen again. You can&#x27;t guarantee that there isn&#x27;t something they haven&#x27;t thought of. There&#x27;s always going to be something they haven&#x27;t thought of forever. All you care about is, are they making it better? Are they improving? They&#x27;ve reached a level now, at least where they have data, which makes the case that they are driving more safely than humans are. was claiming that too, by the way.</p>
+<p class="zh">——他们没有这个，但就是那种体验。这让城市更堵，因为一大堆车卡在那里。总之他们说——我也相信——他们现在想过这个问题了，所以不会再发生。但你无法保证没有他们没想到的事，永远都会有他们没想到的事。你唯一在乎的是：他们在变好吗？在进步吗？他们现在已经到了至少有数据可以论证「比人类开得更安全」的水平。顺便说，Waymo 也在这么宣称。</p></div></div>
+<div class="seg" id="seg-36"><span class="ts">[21:05 – 21:10]</span><div class="seg-body">
+<p class="en">But that doesn&#x27;t mean they&#x27;re perfect and they won&#x27;t ever be perfect, but they will improve if things are going right.</p>
+<p class="zh">但这不意味着他们完美、永远不会完美。只要事情走在正轨上，他们会改进。我们大致说了：远程协助是永久的；远程驾驶相对罕见；而远程监督是每家公司都会经历、然后悄悄离开的阶段。那么，一家公司在关掉远程监督之前，应该有什么样的证据？行业有经验法则吗？</p></div></div>
+<h2 id="s8">八、安全论证到底写给谁看</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>没有行业统一门槛，这是每家公司内部决定</li><li>真实受众是董事会和律师——不是监管</li><li>欧洲困在型式认证；美国宽松；中国把「人车比」写进许可但不公开</li></ul></div>
+<div class="seg" id="seg-37"><span class="ts">[21:13 – 21:55]</span><div class="seg-body">
+<p class="en">Now we mentioned more or less remote assist is something that is forever. Then remote driving is relatively rare and remote supervision is the phase every company goes through and then quietly leaves. So what evidence should the company have before it switches this remote supervision off? So is there an industry rule of thumb up? No, it&#x27;s every company internally. Some people externally, some companies actually publish a formal safety case, which is a detailed document outlining data, outlining procedures and protocols. There are like standards within the automotive industry. The older standards aren&#x27;t as well adapted. There&#x27;s, there&#x27;s standards like ISO 26262, functional safety</p>
+<p class="zh">没有，这是每家公司内部的事——有些公司会对外。有些公司确实会发布正式的安全论证，一份详细文件，列出数据、流程与协议。汽车业有些标准，但旧标准适配性不好，比如 ISO 26262 功能安全……</p></div></div>
+<div class="seg" id="seg-38"><span class="ts">[21:55 – 22:31]</span><div class="seg-body">
+<p class="en">standards, the safety of intended function. So, but the goal is you&#x27;re making a case. And the only people you&#x27;re really making a case to is your own board and your lawyers, because you&#x27;re going to be bedding the farm on releasing these vehicles with nobody in them, Meg. This is going to be a very risk- we&#x27;ve seen the death penalty if you make a mistake. And sadly, in the case of Uber, the death penalty for a human. So you&#x27;ve got to convince your lawyers that you&#x27;re not going to suddenly create a giant liability for the company, and the board, they&#x27;re going to sign off, and everyone in the company is going to sign off. And so you put this case together, and one of the big elements of that case is data.</p>
+<p class="zh">——以及预期功能安全（SOTIF）。但目标是：你要做一份论证。而你真正要说服的人，只有你自己的董事会和律师，因为你是拿整个农场去赌「这些车里没人就上路」。这是非常高风险的事——我们见过「死刑」，Uber 那起甚至是对一个人的死刑。所以你必须说服律师：你不会突然为公司制造一个巨大的责任；也要说服董事会签字，公司里每个人都要签字。于是你把这些材料拼起来，其中一大块是数据。</p></div></div>
+<div class="seg" id="seg-39"><span class="ts">[22:31 – 23:08]</span><div class="seg-body">
+<p class="en">They&#x27;d say, you know, we put the car out, we had nobody in it, we had our remote people watching to make sure that it didn&#x27;t do anything really bad. But the remote people, I&#x27;d legally say, look, hey, the remote guy has never pushed the emergency stop button for months now. So that&#x27;s part of the safety case, to say that you&#x27;ve reached that level of quality in the real world. I mean, before any of this, you did it in simulator, you drove billions of miles in the simulator to make sure that you were never having to do anything like this or that you weren&#x27;t doing it that much. So you build that safety case, and you make that safety case, again, inside the company, and maybe you publish it to regulators.</p>
+<p class="zh">他们会说：我们把车放出去、车里没人、我们的人远程盯着，确保它没做什么特别糟的事。而在法律意义上可以说：看，远程那位已经好几个月没按过急停按钮了。这就是安全论证的一部分——证明你在真实世界里达到了那个质量水平。在这之前，你在仿真里做：在仿真里跑几十亿英里，确保你从不需要做这类操作，或者不需要那么频繁。于是你构建这份安全论证，在公司内部做，也许还发布给监管者。</p></div></div>
+<div class="seg" id="seg-40"><span class="ts">[23:08 – 23:46]</span><div class="seg-body">
+<p class="en">Right now, there&#x27;s not official regulations that say. One of the problems in Europe is that Europe has this history of automotive regulation through type certification, and there&#x27;s this checklist of things that you have to have. And they&#x27;re still not really clear about what they want to do as far as regulating the self-driving vehicles, because I don&#x27;t think that the classic type certification approach is the right approach. Europeans have been debating back and forth about what they&#x27;re going to do about that. Americans take a much more relaxed attitude and the Chinese, well, the Chinese are certainly not short of regulation, but it&#x27;s a very efficient style of regulation, you might say.</p>
+<p class="zh">目前没有官方规定要求这么做。欧洲的一个问题是，它有通过型式认证来监管汽车的历史，有一张必须满足的清单，而他们对如何监管自动驾驶汽车还不太清楚，因为我认为经典的型式认证方式并不适合。欧洲人一直在来回讨论。美国的态度宽松得多。中国呢——中国当然不缺监管，但可以说是一种非常高效的监管风格。</p></div></div>
+<div class="seg" id="seg-41"><span class="ts">[23:46 – 24:14]</span><div class="seg-body">
+<p class="en">Anyway, every place has its own styles of regulation as to whether you have to make that safety case to the regulators. You also have to make the safety case to the public, although the public doesn&#x27;t read a giant safety document full of ISO standard compliance documents. You have to just make the case to the public saying, feel comfortable that our vehicles are out on the road. Feel comfortable to riding in our vehicle. Obviously, you&#x27;re not going to get a business unless you make that case. So you&#x27;ve got to put that together, you&#x27;ve got to know you&#x27;re not going to have this bad incident, and then you&#x27;re ready to go.</p>
+<p class="zh">总之，每个地方都有自己的监管风格，决定你是否必须向监管者提交安全论证。你还必须向公众做论证——虽然公众不会去读一份满是 ISO 合规文件的厚文件。你只需要让公众感到：我们的车在路上，你可以放心；坐进我们的车，你可以放心。显然，做不到这一点你就没有生意。所以你得把这些拼起来，得知道自己不会出那种严重事故，然后你就准备好了。</p></div></div>
+<h2 id="s9">九、特斯拉现在走到哪一步</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>头几周有 chase car，撤掉之后特斯拉就不再对外说明</li><li>算术：车队只跑一半时间，远程盯比车内坐人更便宜，人也只是转岗</li><li>结论：理性推断仍在盯，但「他们不告诉我们判断所需的信息」</li></ul></div>
+<div class="seg" id="seg-42"><span class="ts">[24:14 – 24:54]</span><div class="seg-body">
+<p class="en">And we discussed now a lot about the framework and the definitions, and earlier I introduced it, I want to talk about Tesla with you. So Tesla took out the employee out of the car in Austin in January. So which phase do you believe Tesla is in today, and also why? Well, actually, when they did that, the first few weeks, they had a chase car following the vehicle with a human being watching. So they were definitely remotely supervising, but not that remote, you could see them. And then they stopped the chase car. And so the question is, if you&#x27;re a Tesla stan, as they&#x27;re called the people who are just the total cheerleaders for Tesla, they said, well, okay, then there&#x27;s not going</p>
+<p class="zh">我们聊了很多框架和定义，开头我也介绍过，现在想聊特斯拉。特斯拉一月在奥斯汀把员工从车里拿掉了。你认为特斯拉今天处在哪个阶段？为什么？其实他们这么做的时候，头几周有一辆追踪车（chase car）跟着，车里有人看着。所以他们肯定在远程监督——只是没那么远，你能看见他们。然后他们撤掉了追踪车。那么问题是，如果你是特斯拉铁粉（所谓 stan，就是全力吹捧特斯拉的人），他们会说：好，那就没人……</p></div></div>
+<div class="seg" id="seg-43"><span class="ts">[24:54 – 25:33]</span><div class="seg-body">
+<p class="en">to be anybody watching. That&#x27;s unlikely. I just can&#x27;t see why you would do that. Why would you take that risk? You know, Elon Musk has said, we can&#x27;t take that risk. So I think you&#x27;d watch. Then you&#x27;d be making the safety case, and a day would come when you could decide you don&#x27;t need to do it anymore. But Tesla won&#x27;t tell us what we need to know to judge that. So I just say, what would you do if you&#x27;re rational? And I would say, you know, rationally, you&#x27;d watch for as long as it takes to make that safety case. And I would say, actually, the other companies took the person away sooner than this. Tesla has done quite a few miles, so that would be an argument that maybe they have done it.</p>
+<p class="zh">——盯了。这不太可能。我看不出你为什么要这么做、为什么要冒这个风险。马斯克说过我们不能冒这个风险。所以我认为你会盯；然后你会做安全论证，某一天你可以决定不再需要这么做。但特斯拉不会告诉我们判断这件事所需的信息。所以我只能说：如果你是理性的，你会怎么做？理性地说，你会一直盯到做出那份安全论证为止。而且我会说，其实其他公司把人拿掉得更早；特斯拉跑过的里程相当多，这可以作为一个论据：也许他们已经做到了。</p></div></div>
+<div class="seg" id="seg-44"><span class="ts">[25:33 – 26:10]</span><div class="seg-body">
+<p class="en">They&#x27;re not going to make a big announcement about it because they don&#x27;t want to, I guess, point out the fact that they weren&#x27;t in this state. So they might have done it, they might not. And I would love to get a statement from them saying, no, no, we&#x27;re done. There&#x27;s nobody else anymore. And one way you might have thought you were getting that statement was this word unsupervised. Because to me, using this language called English, unsupervised means there isn&#x27;t anyone supervising. There isn&#x27;t someone watching. But as I&#x27;ve said, there&#x27;s this long history of people stretching the terms. And Tesla is the worst defender here because for eight years, they have called their system</p>
+<p class="zh">他们不会大张旗鼓宣布，因为我想他们不想指出自己之前不处于这个状态。所以他们可能做了，也可能没做。我很想从他们那里拿到一句声明：不不不，我们结束了，没有人再看车了。你本来可能以为「unsupervised」这个词就是那句声明。因为在我看来，按英语的用法，unsupervised 就是没有人在监督、没有人在看。但正如我说的，这些人拉伸词义的历史很长。而特斯拉在这里是最糟糕的辩护者：八年里，他们把自己的系统叫做……</p></div></div>
+<div class="seg" id="seg-45"><span class="ts">[26:10 – 26:46]</span><div class="seg-body">
+<p class="en">full self-driving, not even self-driving, full self-driving, when it wasn&#x27;t in any way that. It got so bad that Waymo made a press release saying, we&#x27;re going to stop saying self-driving because somebody, they didn&#x27;t name who, is clouding that term and making the world no longer understands what the term means because of somebody. So this is Tesla&#x27;s history, unfortunately. They will equivocate. When they say unsupervised, they could easily be meaning, you know, not supervised by someone in the car. And as further evidence for that, they use that word on day one. And we know they had chase cars and other things on day one.</p>
+<p class="zh">——Full Self-Driving：不是 self-driving，是 full self-driving——而它完全不是。糟到 Waymo 专门发新闻稿说：我们不再使用 self-driving 这个词，因为有人（他们没点名）正在把这个词搅浑，让世界不再理解它的意思。这就是特斯拉的历史，不幸的是。他们会含糊其辞。当他们说 unsupervised 时，很可能想说的是「车里没有人监督」。进一步的证据是：他们第一天就用了这个词，而我们知道第一天他们有追踪车和其他安排。</p></div></div>
+<div class="seg" id="seg-46"><span class="ts">[26:46 – 27:26]</span><div class="seg-body">
+<p class="en">So if they had not said unsupervised—actually, Elon Musk briefly said no one in the car. He did one tweet where he said that, and then they stopped using that vocabulary. So he can&#x27;t use the fact that they say unsupervised, unfortunately. So you have to just look for clues. Now many people have projected this proposal by saying, but oh, look, they have hundreds of cars. So you wouldn&#x27;t possibly do this with hundreds of cars. And most teams would in fact say that that&#x27;s a diminishing return to go that far. it&#x27;s actually not at all uneconomic. First of all, before Tesla took this step, they had a human being in each car all the time. So they obviously didn&#x27;t have a problem with hiring lots of human</p>
+<p class="zh">所以如果他们没说 unsupervised——其实马斯克短暂说过一次「车里没人」，发过一条推，然后他们就不再用那套词汇了。所以很遗憾，他不能拿「他们说了 unsupervised」当证据。你只能去找线索。现在很多人替这个说法辩护：看，他们有几百辆车，你不可能对几百辆车这么做。大多数团队确实会说，做到那么远是边际收益递减。但实际上这一点也不经济上不合理。首先，在特斯拉走这一步之前，每辆车里一直坐着人，所以他们显然不介意雇很多人……</p></div></div>
+<div class="seg" id="seg-47"><span class="ts">[27:26 – 27:56]</span><div class="seg-body">
+<p class="en">beings to supervise the cars. And in fact, I&#x27;ve seen no evidence they fired those people. So they didn&#x27;t fire them, they put them on to some other job. And this would be a perfect job for them to do. So it&#x27;s not a question of, oh, they&#x27;d have to hire too many people. More than that, it&#x27;s actually more efficient than having a person in the car, because you You only have to remotely watch a car while it&#x27;s moving. And these cars are only moving about half the time. They&#x27;re either sitting waiting for rides, they&#x27;re charging, they&#x27;re doing all these other things. They&#x27;re even stopped at red lights if you want to get extreme about it. So you could just do this.</p>
+<p class="zh">——来盯车。而事实上，我没看到任何他们解雇这些人的证据。所以不是解雇，而是调去做别的工作。而远程盯车对这些人来说是完美的工作。所以这不是「他们得雇太多人」的问题。更重要的是，这比车里坐人更高效：你只需要在车移动的时候远程看它，而这些车只有大约一半时间在移动——其余时间在等单、在充电、在做别的事，极端点说还在等红灯。所以你完全可以这么做。</p></div></div>
+<div class="seg" id="seg-48"><span class="ts">[27:56 – 28:32]</span><div class="seg-body">
+<p class="en">Like, you know, we have Uber and Lyft and Bolt and all these other companies that give rides to people and they have a human being doing the work full time and they make money. So it&#x27;s not, it doesn&#x27;t cost you anything to do this. It&#x27;s actually from a cost of goods standpoint, and obviously there are total costs are not profitable yet. But in terms of just, so you get to do your testing at a negative cost. It&#x27;s of course, why wouldn&#x27;t you do that? The only reason you would stop if you&#x27;ve done this well, in fact, is because you know it&#x27;s your long-term goal to stop. And so you&#x27;re working towards that, you&#x27;re working towards making that safety case. As I say, we&#x27;re not sure we can trust what</p>
+<p class="zh">就像 Uber、Lyft、Bolt 这些公司，有人全时在做这份工作，它们还能赚钱。所以这不会让你付出什么成本。从成本角度看——当然总成本还没盈利——你等于是在以负成本做测试。那你为什么不这么做？你唯一会停下来的理由，是这件事你做得足够好，因为你知道长期目标就是停掉它。所以你在朝那个方向努力，朝做出安全论证努力。如我所说，我们不确定能不能相信……</p></div></div>
+<div class="seg" id="seg-49"><span class="ts">[28:32 – 29:05]</span><div class="seg-body">
+<p class="en">they say, but saying it would be a start. Or they could, you know, let a third party in and look at it, or they could do things to, you know, to clearly show that now they move beyond that, if they&#x27;re not willing to say it. I don&#x27;t know why they just don&#x27;t say it, right? They don&#x27;t have to say we pulled them out today. Maybe we stopped yesterday. We&#x27;re not going to tell you that, but you could say what you&#x27;re doing now. And it&#x27;s not that they haven&#x27;t heard this request. So now Tesla does not talk to the press, which is different from all the other companies. They closed their press department several years ago. And so reporters cannot call them up and say, Hey, what are you doing here? Yeah.</p>
+<p class="zh">——他们说的话。但说出来会是开始。或者他们可以让第三方进来看，或者做点别的，清楚地表明他们已经越过了那个阶段——如果他们不愿意说。我不明白他们为什么就是不说。他们不必说「我们今天撤了」，也许是昨天撤的，我们不会告诉你具体哪天，但你可以说你现在的状态。而这不是他们没听到这个要求。现在特斯拉不跟媒体说话，这和其他所有公司都不同。他们几年前关掉了整个新闻部门，所以记者没法打电话问：喂，你们这里到底在做什么？</p></div></div>
+<h2 id="s10">十、那份车祸报告该怎么读</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>约百万英里：10 起有责、14 起无责、4 起由远程驾驶员造成</li><li>「无责」碰撞数其实是行驶里程的代理（分母）</li><li>机器人开得比人安全 → 大部分碰撞是别人撞它 → 只看总数会淹没真正关心的犯错率</li></ul></div>
+<div class="seg" id="seg-50"><span class="ts">[29:06 – 29:45]</span><div class="seg-body">
+<p class="en">And I think another super interesting thing that I read in one of your object is also related to Tesla crash reports that are public now and mostly before the cyber cap launch. So 10 of them show at fault crashes, 14 not at fault and four cost by remote driver, as I mentioned earlier, so in roughly a million miles. So what do those numbers tell you? And also why do you find this not at fault numbers so interesting? Well, because Tesla has now made published statements about how many miles they&#x27;ve driven. One of the problem with those numbers they talk about is they, they are under a federal regulation in the United States that requires companies doing testing or operation</p>
+<p class="zh">我在你文章里读到的另一件很有意思的事，也和特斯拉现在公开的车祸报告有关——大部分是在 Cybercab 发布之前。大约一百万英里里，10 起是有责碰撞，14 起无责，还有 4 起是远程驾驶员造成的。这些数字告诉了你什么？你为什么觉得「无责」这个数字特别有意思？</p></div></div>
+<div class="seg" id="seg-51"><span class="ts">[29:45 – 30:21]</span><div class="seg-body">
+<p class="en">of these to report any crash of a certain class to the government. And then the government publishes the numbers. So this is compulsory reporting. This bothers me, by the way, that all these companies limit...we only report what we&#x27;re absolutely required by law to report. I think if they were thinking about the fact that their job is to convince the public that they&#x27;re safe, that they should say, you know what, we...maybe we could even say a little more than we&#x27;re legally required to say. And Tesla does reveal a few things that are not compulsory, but they also try to not reveal some things that are compulsory. When Tesla began issuing these reports, they blacked out all of the details</p>
+<p class="zh">——必须把某一级别以上的碰撞上报政府，然后政府公布这些数字。这是强制上报。顺便说，让我不舒服的是，所有这些公司都只报法律绝对要求的部分。我认为，如果他们真考虑到自己的工作是让公众相信他们安全，就该说：也许我们可以比法律要求的多说一点。特斯拉确实披露了一些非强制的东西，但也试图隐藏一些强制的东西。特斯拉开始发这些报告时，把每份报告的细节全部涂黑……</p></div></div>
+<div class="seg" id="seg-52"><span class="ts">[30:21 – 30:54]</span><div class="seg-body">
+<p class="en">from each report that they put out and nobody else was doing that. And Tesla finally did accept that they shouldn&#x27;t be doing that. And so now they unblacked out those things. Why is it interesting to look at, so traditional automotive safety statistics people have always sort of said, we just want to count the crashes you&#x27;re involved in, not whether you were at fault or not at fault. And they have good reason for that. First of all, when human beings hit each other, there&#x27;s an argument about who would fault. There isn&#x27;t a 3D recording of the whole event where you can see exactly what happened. So they figured we</p>
+<p class="zh">——当时没有别人这么做。后来他们终于接受不该这样，现在不再涂黑了。为什么这个角度有意思？传统汽车安全统计的人一直说：我们只想统计你卷入了多少碰撞，而不是你有没有责任。他们有很好的理由：第一，人类互相碰撞时，谁的责任会有争议，也没有整个事件的三维记录能看清到底发生了什么。所以他们想……</p></div></div>
+<div class="seg" id="seg-53"><span class="ts">[30:54 – 31:26]</span><div class="seg-body">
+<p class="en">can&#x27;t really trust what that number would be. So we&#x27;ll just look at the total end, human beings being what we are, we&#x27;re going to be at fault about half the time. If you get a large body of of statistics, you can still learn a lot from the data about just how many times cars hit each other. But with robots, it is a little bit different. Now, our volumes of crashes are smaller, which is part of it. You&#x27;ll get that aggregation effect, which is useful. If these cars are driving more safely than human beings, but they&#x27;re driving among human beings, then they should be barely at fault. Now, so Waymo, and Tesla&#x27;s now claiming a</p>
+<p class="zh">——这个数字信不过，那就只看总数——人类就是这样，我们大约一半时候有责。如果你有足够大的统计样本，仍然能从数据里学到很多关于碰撞频率的东西。但机器人有点不一样。现在我们的碰撞量更小，这是一部分原因，你会得到那种聚合效应，这有用。如果这些车开得比人类安全，但它们是在人类中间开，那它们应该几乎没有责任。所以 Waymo，现在特斯拉也宣称……</p></div></div>
+<div class="seg" id="seg-54"><span class="ts">[31:26 – 32:03]</span><div class="seg-body">
+<p class="en">number like this too, says that they&#x27;re having 14% of the crashes that human drivers do in the same situation? Well, if you&#x27;re only crashing, you know, one seventh as often as a human being, if we count all your crashes, well, then six, sevenths of them will be the other person&#x27;s fault and yours will just be that tiny fraction. And so looking at the total overwhelms, the number we&#x27;re really interested in, which is how often are these robots making mistakes that make things unsafe? So I think it&#x27;s important to look at that. But then I discovered something else, which is that it is just part of driving that And if you drive around, other people are going to hit you. You didn&#x27;t do anything wrong.</p>
+<p class="zh">——类似的数字：他们的碰撞率是同场景人类的 14%。如果你撞车的频率只有人类的七分之一，那么统计你全部碰撞时，七分之六会是别人的责任，你自己只占很小一部分。所以看总数会淹没我们真正关心的那个量：这些机器人多频繁地犯错、让事情变得不安全。所以我认为看这个（有责）很重要。但后来我发现了另一件事：这是驾驶的一部分——你开出去，别人会撞你，你什么都没做错。</p></div></div>
+<div class="seg" id="seg-55"><span class="ts">[32:03 – 32:38]</span><div class="seg-body">
+<p class="en">You&#x27;re sitting at a stoplight and someone hits you from behind. You were just a brick on the road and they hit you, so it&#x27;s not your fault at all. But this will, if you drive enough, this will happen to you. You cannot stop this from happening to you. And so how often you are being hit tells us how much you are driving. And right now, the data don&#x27;t include how much you&#x27;re driving. And this is very important because everyone wants to know, okay, how often you&#x27;re crashing. Well, that&#x27;s kind of interesting. What&#x27;s the denominator, right? So we&#x27;ve got the numerator from the compulsory reports, but what&#x27;s the denominator? Well, anyway, Tesla is now giving some data on that, so that resolves that problem.</p>
+<p class="zh">你停在红灯前，有人从后面撞你。你只是路上的一块砖，他们撞了你，完全不是你的错。但只要你开得够多，这就会发生在你身上，你无法阻止。所以你被撞的频率告诉我们你开了多少——而现在这些数据并不包含你开了多少。这非常重要，因为每个人都想知道：你多久撞一次？这很有意思。分母是什么？我们有强制报告提供的分子，但分母是什么？总之，特斯拉现在提供了一些数据，这解决了那个问题。</p></div></div>
+<h2 id="s11">十一、远程人力比例与单位经济</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>Waymo 70 名远程员工 / 约 2000 辆车 ≈ 1:30，超过 50 边际收益递减</li><li>1:60 且 $30/小时 ≈ $0.5/车时；1:120 → $0.25——对 CFO 好看，但不改变生意本质</li><li>远程协助不需要低延迟（车已停下在等菜单）</li></ul></div>
+<div class="seg" id="seg-56"><span class="ts">[32:38 – 33:15]</span><div class="seg-body">
+<p class="en">But at the time when I was writing about that, it was not the case that we had that denominator, and I was looking for ways to find proxies for it. And another topic that always comes up when you think about this remote assistance or remote supervision is also the ratios that the different operators have. One operator for 30 cars or something like this, And I think you, you said Waymo was roughly at 30 cars with diminishing returns past 50. So what does that permanent human layer mean for a robotaxi unit economics in your opinion? And also, does it matter where those operators then sit? Is it at home or abroad?</p>
+<p class="zh">但我写那篇的时候并没有这个分母，我在找能替代它的代理指标。而聊到远程协助或远程监督时，另一个总会出现的题目是各家的比例：一个操作员看 30 辆车这样。我记得你说过 Waymo 大约是 1:30，超过 50 就边际收益递减。那么这个永久的人力层对 robotaxi 的单位经济意味着什么？操作员坐在哪里——在国内还是国外——有影响吗？</p></div></div>
+<div class="seg" id="seg-57"><span class="ts">[33:15 – 33:46]</span><div class="seg-body">
+<p class="en">Because there was also a discussion when Waymo said they have some in the Philippines, for example. Yeah, about half of them, I think are in the Philippines was the number at that time. I don&#x27;t know what they&#x27;re doing right now. Well, so these are again, this is a remote assist. it&#x27;s not remote supervision, it&#x27;s not remote driving. The remote assist, that&#x27;s the thing where because you&#x27;re never going to be perfect. So you just want to have this layer so that there&#x27;s, there&#x27;s nothing you can&#x27;t handle that a human can handle. And you want to build a robotic driving system. You can&#x27;t have an hour of human labor for every hour it operates, or otherwise</p>
+<p class="zh">因为 Waymo 说他们在菲律宾有一些人时也有过讨论。我记得当时数字是大约一半在菲律宾，我不知道现在怎么样。这些又是远程协助，不是远程监督，也不是远程驾驶。远程协助是：因为你永远不可能完美，所以你要有这一层，确保没有「人能处理而你处理不了」的情况。你想造一个机器人驾驶系统，你不能每运行一小时就付一小时人力，否则……</p></div></div>
+<div class="seg" id="seg-58"><span class="ts">[33:46 – 34:26]</span><div class="seg-body">
+<p class="en">you haven&#x27;t really improved things over taxi, but how much do you have to improve it? Well, Waymo actually published, they had 70 remote staff at any given time. And so I made an estimate that maybe they have about 3,000 cars on the road, and that was, or 2,000 cars on the road, sorry, whatever, at a given time, and so that would be a 30 to 1 ratio. Waymo did not publish a ratio, but I&#x27;m just sort of trying to infer it from an estimate of how many are likely on the road. And so that&#x27;s, obviously, you get 30 hours of driving for every hour of human labor if you have that ratio. And that&#x27;s pretty good. A human labor hour is going to cost you, well, at the low end in the Philippines,</p>
+<p class="zh">——你并没有比出租车真正改善什么。但你需要改善多少？Waymo 其实公布过：任意时刻他们有 70 名远程员工。于是我估算路上大概有 2000 辆车，那就是 30:1。Waymo 没有公布比例，我只是从「路上可能有多少车」去推断。所以如果有这个比例，你每付一小时人力就得到 30 小时驾驶，这相当不错。一个人力小时的成本，在菲律宾低端……</p></div></div>
+<div class="seg" id="seg-59"><span class="ts">[34:26 – 35:06]</span><div class="seg-body">
+<p class="en">actually might be down to $10 to $15 with a wealthier country. It might cost you $40. That&#x27;s not their salary. They don&#x27;t make that much, but you add just the cost of having employees and data centers and offices and so on. So if you&#x27;re, if you&#x27;ve got 60 to one and it&#x27;s costing $30, not really paying 50 cents an hour and 50 cents an hour is a very economical cost that means you could have a business and you&#x27;re saving money and you can turn that into profitable business, that&#x27;s, that&#x27;s, that&#x27;s where that number comes from. If you dropped it from $60 to $120 to $120, you go from $0.50 to $0.25. It&#x27;s nice if you&#x27;re the chief financial officer, you might like to see those costs go down,</p>
+<p class="zh">——可能低到 10 到 15 美元；在更富裕的国家可能是 40 美元。那不是他们的工资——他们挣不了那么多——但你还要加上雇员、数据中心、办公室这些成本。所以如果你是 60:1、成本 30 美元，那你其实每小时只付 50 美分，而 50 美分是非常经济的成本，意味着你可以有生意、能省钱、能把它变成赚钱的生意，那个数字就是这么来的。如果你从 60 降到 120，你就从 50 美分降到 25 美分。对 CFO 来说这很好看，他可能喜欢看到成本下降……</p></div></div>
+<div class="seg" id="seg-60"><span class="ts">[35:06 – 35:41]</span><div class="seg-body">
+<p class="en">but it&#x27;s really not game-changing to reduce things. So there&#x27;s no real reason to eliminate them entirely. Oh, it&#x27;s not a low-latency thing. It doesn&#x27;t require that the person respond to me. As I say, it&#x27;s the car has stopped and it puts up a menu, should I turn left, should I turn right? And if it takes 200 milliseconds longer to get a signal from somewhere else on the planet, that&#x27;s not really a big deal. They&#x27;re not making crucial urgent decisions, you know, should I swerve to avoid this pedestrian in the middle of the road. They definitely don&#x27;t want to do that. Actually, they don&#x27;t want to even do that from someone in the same town, let alone in a different</p>
+<p class="zh">——但这真的不改变游戏。所以完全取消它们没有真正的理由。这也不是低延迟的事：它不需要那个人对我做出反应。如我所说，是车停下来、弹出一个菜单：我该左转还是右转？如果从地球另一端传信号多花 200 毫秒，那不是大事。他们不做那种关键紧急的决定，比如「我该不该打方向躲开路中间的行人」——他们绝对不想做那种决定，其实连让同城的人做都不想，更别说另一个……</p></div></div>
+<div class="seg" id="seg-61"><span class="ts">[35:41 – 36:15]</span><div class="seg-body">
+<p class="en">country. And they actually have ones who are local and ones who are remote, and they don&#x27;t send the problems that would have that matter to the people who are remote. The people who are remote, however, they do get that cost down. So even though I said, you know, it&#x27;s a diminishing return, there&#x27;s still the core is they would like to get a very economical cost. And you as the customer also want them to get that cost down because you&#x27;re going to be paying it in the end. So other people criticized, well, the Filipinos, well, they don&#x27;t have American driver&#x27;s licenses, and yet they&#x27;re making decisions about cars driving on American</p>
+<p class="zh">——国家的人。他们确实既有本地的人，也有远程的人，而且不会把那种要紧的问题发给远程的人。但远程的人能把成本降下来。所以尽管我说过边际收益递减，核心仍然是：他们想拿到非常经济的成本。而你作为客户也希望他们把成本降下来，因为最终是你在付。所以也有人批评：菲律宾人没有美国驾照，却在决定美国街道上……</p></div></div>
+<div class="seg" id="seg-62"><span class="ts">[36:15 – 36:50]</span><div class="seg-body">
+<p class="en">streets. But a Filipino is allowed to come to the United States with a Filipino driver&#x27;s license and drive. We don&#x27;t require American driver&#x27;s licenses or we allow most people from most countries to drive with foreign drivers license. I believe way most stated they all have driver&#x27;s licenses. They all, well more than that, they&#x27;ve actually all done training on driving on American roads. They&#x27;ve taken tests and everything like that. So they haven&#x27;t taken a government test, but trust me, I&#x27;ve been through the American driving test. It is not really a super high bar. So if anyone&#x27;s saying, oh my god, they don&#x27;t, they never took the American driving test, I think they&#x27;re barking at the wrong thing.</p>
+<p class="zh">——的车怎么开。但菲律宾人是可以拿着菲律宾驾照来美国开车的。我们不要求美国驾照，我们允许大多数国家的人用外国驾照开车。我相信 Waymo 说过他们都有驾照。不止如此，他们其实都受过美国道路驾驶训练，考过试。他们没考过政府驾照，但相信我，我考过美国驾照考试，那个门槛真的不高。所以如果有人在那儿喊「天啊，他们从没考过美国驾照」，我觉得他们喊错了对象。</p></div></div>
+<h2 id="s12">十二、比例能不能当成熟度指标</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>「介入」是人主动；这里每一次都是车先求助——别拿接管率当成熟度指标</li><li>Cruise：80% 的情况下人只是确认车的第一选择</li><li>中国的人车比写进运营许可，数字不公开</li></ul></div>
+<div class="seg" id="seg-63"><span class="ts">[36:51 – 37:27]</span><div class="seg-body">
+<p class="en">And can you also use this ratio if you compare, for example, like a rewrite, I know it&#x27;s at 1 to 40, and if you compare it to someone who has a 1 to 30, can you use it as kind of a maturity signal of the stack because it needs less intervention so you can watch 10 vehicles more? Well, so it&#x27;s not intervention. I think that&#x27;s one of the things that confuses people. This is the car has asked for help. intervention to me means a human being made a decision to intervene, knew something that the car didn&#x27;t know. Now this is the car saying I don&#x27;t know what to do, or actually it&#x27;s usually saying I&#x27;m just not a hundred percent sure what</p>
+<p class="zh">那这个比例能不能也用来比较？比如 WeRide 是 1:40，跟 1:30 的比，你能不能用它当技术栈成熟度的信号——因为它需要的介入更少，所以你能多看 10 辆车？</p></div></div>
+<div class="seg" id="seg-64"><span class="ts">[37:27 – 38:01]</span><div class="seg-body">
+<p class="en">to do here. It does actually, when Cruz gave data on this and they said 80% of the time the human just agrees with the car&#x27;s first choice and they just confirm it for the car. So it&#x27;s not an intervention. In China the ratio is actually defined by their permit. So the Chinese government actually agrees with the company about how many people they&#x27;re going to have, how many cars they&#x27;re going to have per person. But we don&#x27;t get a lot of visibility about what the Chinese rules are, like the number in the permit is not public, usually permits are public things in other countries. So yes, it is a little bit of a quality measure.</p>
+<p class="zh">——该怎么做。这其实不是「介入」。Cruise 公布数据时说过，80% 的情况下人只是同意车的第一选择、替车确认一下，所以这不是介入。在中国的比例其实是由许可证规定的：政府会与公司约定他们将有多少人、每人对应多少辆车。但我们对中国规则的可视度不高，比如许可证里的数字不公开，而在其他国家许可证通常是公开的。所以它确实有点像质量指标。</p></div></div>
+<div class="seg" id="seg-65"><span class="ts">[38:01 – 38:39]</span><div class="seg-body">
+<p class="en">But it&#x27;s more of like, for example, I know Cruz got a lot of surprise from the public when they revealed they were doing it about every five minutes, right? That gave this impression to the public of these cars need humans every five minutes. It&#x27;s not very autonomous and that&#x27;s, that&#x27;s true. It isn&#x27;t very autonomous. And this was, you know, cruise was not a company that was quite ready to, to go down to the higher ratios, but this is more something you do on why wouldn&#x27;t you? Like if the car is confused, get some human help. Your goal is not to cause trouble on the roads. You do have a goal of getting your cross down, but as Kyle, the CEO of cruise at</p>
+<p class="zh">但更多是这样：我记得 Cruise 公开他们大约每五分钟就要人介入一次时，公众很惊讶——这给了公众一种印象：这些车每五分钟就需要人，并不很自主。而那是对的，它确实不太自主。Cruise 不是一家已经准备好走到更高比例的公司。但这更像是「你为什么不这么做」——如果车困惑了，就找人帮一下，你的目标不是在道路上制造麻烦。你当然也有降低成本的目标，但正如当时 Cruise 的 CEO Kyle……</p></div></div>
+<div class="seg" id="seg-66"><span class="ts">[38:39 – 39:11]</span><div class="seg-body">
+<p class="en">time said to me that, and I, he was, he was surprised that everyone was bothered by it because for him, this was why not do it every five minutes? It doesn&#x27;t like he couldn&#x27;t afford it. He was spending way more on other things. And if it made the vehicle run a little more smoothly, frankly, you know, maybe that pressure had a bad result because they should have had a human being quickly looking at the problem of when they&#x27;d hit their pedestrian and I don&#x27;t know how familiar with all the people watching are going to be with this incident with cruises a few years ago now. But as I say, it caused the death of Cruz. It&#x27;s no longer a business anymore.</p>
+<p class="zh">——对我说的，他对所有人都被这件事困扰感到意外，因为对他来说：为什么不每五分钟做一次？他又不是付不起，他在别的事情上花得多得多。而且如果这让车运行得更顺畅一点……说实话，也许那种压力带来了坏结果：当 Cruise 撞到那位行人时，他们本该有一个人快速看一下问题。我不知道观众对这个几年前的事故有多熟悉，但如我所说，它导致了 Cruise 的死亡，这家公司已经不存在了。</p></div></div>
+<h2 id="s13">十三、时间表、「狼来了」与 Cybercab</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>「没人知道哪一年」——他知道自己不知道，也确定马斯克不知道</li><li>「狼来了」：喊了十年之后，即使成真也不该被相信；责任在孩子不在村民</li><li>Cybercab：$300/月必付、仅市内、每月约 15 小时——无法证伪，但也不构成证明</li></ul></div>
+<div class="seg" id="seg-67"><span class="ts">[39:11 – 39:53]</span><div class="seg-body">
+<p class="en">By the way, Cruz had no fault in hitting the pedestrian, that another car hit the pedestrian and flung her across the lanes into the path of the Cruz. Cruz hit her. Cruz&#x27;s mistake was after they had stopped on top of her, they decided to pull over. And sadly with her underneath, and she got further injuries, but she lived, they gave her a big bag of money. I&#x27;m sure she wouldn&#x27;t want to repeat the experience, but didn&#x27;t die. Anyway, crews, nonetheless, because they made other mistakes around that, was taken off the roads and eventually shut down by General Motors. And if we come back to Tesla again, Tesla is also betting on cameras and unlike many other experts, I think you don&#x27;t call that impossible.</p>
+<p class="zh">顺便说，Cruise 撞到那位行人并没有责任：是另一辆车撞了她，把她抛过几条车道、落到 Cruise 的行驶路径上，Cruise 撞了她。Cruise 的错误是在停在她上方之后，决定靠边停车——很不幸她还压在下面，于是她受了更多伤，但她活了下来，他们赔了她一大笔钱。我确信她不想重演这段经历，但她没有死。总之，Cruise 因为这些问题被赶下了路，最终被通用关停。回到特斯拉：特斯拉还在押注纯摄像头方案，和其他许多专家不同，你并不认为那不可能。</p></div></div>
+<div class="seg" id="seg-68"><span class="ts">[39:53 – 40:31]</span><div class="seg-body">
+<p class="en">So what is your honest estimate also on when Tesla can cross this real mind-slowing that you mentioned? So no supervision and no human watching full-time, and what would have to go right for them? Well, you say unlike other experts, I don&#x27;t say it&#x27;s impossible. There are people who say it&#x27;s impossible, but I don&#x27;t think they&#x27;re the majority. I talk to a lot of people, and I say about what their prognostication on this is, and I think the larger consensus is it&#x27;s probably possible. But to answer the second half of your question, nobody knows the year that it will be possible. And there&#x27;s one person who definitely doesn&#x27;t know the year it&#x27;ll be possible, and that&#x27;s Elon Musk.</p>
+<p class="zh">那么老实说，你估计特斯拉什么时候能跨过这个真正的里程碑——你提到的那个：没有监督、没有人在全时盯着？以及需要哪些事情做对？你说「和其他专家不同」，我并没有说这不可能。确实有人说不可能，但我不认为他们是多数。我和很多人聊过，问他们的预测，我认为更大的共识是：它大概是可能的。但你问题的后半段：没人知道哪一年会实现。而绝对不知道哪一年会实现的人里，有一个就是马斯克。</p></div></div>
+<div class="seg" id="seg-69"><span class="ts">[40:31 – 41:10]</span><div class="seg-body">
+<p class="en">Elon Musk has this terrible history of every year. He said, oh, like he would literally use the word certain. Many times he literally used the word certain to say, I&#x27;m certain we&#x27;re going to drive, we&#x27;re going to be fully autonomous and driving across the country next year. And he said that 10 years ago. Okay. So he does not know when it&#x27;s going to happen. He firmly believes it&#x27;s going to happen. He believes it&#x27;s the right path. He&#x27;s given many times his reasons why he thinks it&#x27;s the right path. But I am 100% right in saying he doesn&#x27;t know when, and I don&#x27;t know when, and nobody knows now. You know, right now, Tesla is saying they&#x27;ve done it. They&#x27;re saying the when is now.</p>
+<p class="zh">马斯克有一个糟糕的历史：每年他都说——他字面上用过「确信」这个词很多次——我确信我们明年就能完全自主、横穿全国驾驶。那是十年前说的。所以他不知道什么时候会发生。他坚信它会发生，他相信这是正确的路，他多次给出理由。但我说他「不知道什么时候」是百分之百正确的；我也不知道；现在没人知道。而现在特斯拉说他们做到了，他们说「就是现在」。</p></div></div>
+<div class="seg" id="seg-70"><span class="ts">[41:10 – 41:44]</span><div class="seg-body">
+<p class="en">Okay, yeah, we were wrong all the other times, but the when is now. And there is a Greek fable called the boy who cried wolf. And in this fable, the boy keeps saying wolf and there&#x27;s no wolf, and finally the villagers don&#x27;t believe him anymore. And finally, there is a wolf, and the wolf eats all the sheep, because nobody believes him when he says a wolf. Well, that&#x27;s what he is now, because he has cried self-driving so many times that even if he has done it now, nobody should believe him. By the way, when the villagers don&#x27;t believe the boy, it&#x27;s not the villagers&#x27; fault. It&#x27;s the boy&#x27;s fault for lying all those times or being wrong all those times that he&#x27;s not believed.</p>
+<p class="zh">好，我们以前都错了，但「就是现在」。希腊有个寓言叫「喊狼来了的孩子」：孩子一直喊狼，其实没有狼，最后村民不再相信他；最后真的来了狼，狼吃掉了所有羊，因为没人相信他。他现在的处境就是这样：他喊了太多次自动驾驶，即使他这次真的做到了，也不该有人相信他。顺便说，当村民不相信那个孩子时，那不是村民的错，是孩子的错——因为他撒谎或错了那么多次，才不被相信。</p></div></div>
+<div class="seg" id="seg-71"><span class="ts">[41:44 – 42:24]</span><div class="seg-body">
+<p class="en">So Tesla has earned, earned is the wrong word here, but we cannot believe them. And so I wonder why won&#x27;t they just come out and say it, like not only say, yes, saying we&#x27;re driving around on supervisors, no one in the car, but say, and nobody&#x27;s watching. So my uncharitable view of this is that one of Tesla&#x27;s motives could be that they want to look better than they are. And unfortunately, we have a long history of them wanting to look better than they are, promising things, not delivering them, publishing data, which were clearly, to my mind, at least designed to be misleading. And so they have too long a history of that</p>
+<p class="zh">所以特斯拉「赢得」了（用这个词不合适）我们无法相信他们这一点。所以我很想知道：他们为什么就是不肯出来说清楚——不只说「我们在无人监督下跑、车里没人」，而是说「而且没人在看着」。对此我不那么善意的看法是：特斯拉的动机之一可能是想让自己看起来比实际更好。不幸的是，他们有很长的历史想让自己看起来更好：承诺、不兑现、发布在我看来至少是刻意设计来误导人的数据。这个历史太长了……</p></div></div>
+<div class="seg" id="seg-72"><span class="ts">[42:24 – 42:59]</span><div class="seg-body">
+<p class="en">for us to just believe them out of the gate. They have earned more skepticism than all the other companies have earned. By now, we should be skeptical of all the companies and their claims, and we should ask for more evidence and independent verification. And some companies have done that. Waymo hired Swiss Re, the big insurance company, to audit their crash data and come up with some numbers behind it. They didn&#x27;t do that perfectly, but that&#x27;s a good step. It&#x27;s the kind of step we we should like to see from everybody. And we certainly haven&#x27;t seen it from Tesla. So we can&#x27;t believe them. And now the standard I apply to them, which is, you could call it an unfair</p>
+<p class="zh">——我们没法一上来就相信他们。他们「赢得」的怀疑比所有其他公司都多。现在，我们应该对所有公司的宣称都保持怀疑，应该要求更多证据和独立验证。有些公司做到了：Waymo 请了瑞士再保险（Swiss Re）这家大保险公司来审计他们的碰撞数据、给出背后的数字。他们做得并不完美，但那是好的一步，是我们希望从每家公司看到的。而我们在特斯拉身上肯定没看到。所以我们没法相信他们。而我现在对他们适用的标准——你可以说这不公平……</p></div></div>
+<div class="seg" id="seg-73"><span class="ts">[42:59 – 43:34]</span><div class="seg-body">
+<p class="en">standard, but I think it&#x27;s fair is that you&#x27;ve got to go above and beyond in proving that you have done something. And so this week, there was an announcement from Tesla that they&#x27;re going to sell cybercabs to people and they&#x27;ll be able to buy them. And they&#x27;ll pay $300 a month for self-driving function on the cybercab, and it doesn&#x27;t work if you don&#x27;t pay the $300. So it&#x27;s really, it&#x27;s not an optional payment. I looked at that and I said, could that be something that they could not be faking? Because I&#x27;m saying, please do something that you can&#x27;t fake. So just putting out a few hundred cars could have the remote people.</p>
+<p class="zh">——但我认为公平——是你必须超额地证明你做到了某件事。这周特斯拉有个公告，说他们要把 Cybercab 卖给个人，人们可以买，每月付 300 美元买自动驾驶功能，不付就不工作，所以这实际上是必付的。我看着它说：这会不会是某种他们无法造假的东西？因为我一直在说：请做一件你无法造假的事。光是放出几百辆车，车上可能还有远程的人盯着。</p></div></div>
+<div class="seg" id="seg-74"><span class="ts">[43:34 – 44:09]</span><div class="seg-body">
+<p class="en">So while I&#x27;m not saying it is proof that they have the remote people, it is not proof that they don&#x27;t. You understand the difference between it. And the burden is on them to show that they don&#x27;t because that&#x27;s the bold claim. We have done this thing that everybody says would be too hard. They didn&#x27;t say it would be too hard. They kept saying it was the right path. They kept being wrong when they said it was going to be the path that will work tomorrow. But nonetheless, they now have to show us that they&#x27;ve done it. And so I want them to do something that we could look at and say, no, you&#x27;re right. This must be true. And even the releasing cards, because A, it&#x27;s only to invite list.</p>
+<p class="zh">所以，我不是说这证明了他们有远程的人，但它也不能证明他们没有。你要理解这个区别。而举证责任在他们身上，因为那是大胆的宣称：我们做到了所有人都说太难的事。他们没说这太难，他们一直说这是正确的路，却一直错在「明天就成」。但无论如何，现在他们必须向我们证明他们做到了。所以我希望他们做一件我们能看了之后说「对，你是对的，这一定是真的」的事。</p></div></div>
+<div class="seg" id="seg-75"><span class="ts">[44:09 – 44:47]</span><div class="seg-body">
+<p class="en">So it&#x27;d be a very small number of trusted fans who will be allowed to buy them. But secondly, not that money really matters that much, but it turns out that if you have a car, you can only drive in the middle of your city, which this is. You can&#x27;t take it to other towns, you can&#x27;t take it to suburbs. That kind of car will drive about 15 hours a month. Now, these people getting them will drive more than that, but for $300, you can hire a human for 15 hours. So, again, it doesn&#x27;t mean they are hiring a human. I don&#x27;t want to claim it. I&#x27;m saying, this proves they&#x27;re hiring a human. I&#x27;m saying, it doesn&#x27;t prove they aren&#x27;t. If it was $3 an hour, I&#x27;d say, no, you definitely would not want that</p>
+<p class="zh">——所以只有极少数被信任的粉丝能买。第二，钱其实不太重要，但结果是：如果你有一辆车，你只能在市中心开——就是这个范围，你不能开到别的镇、不能去郊区。这种车一个月大约只跑 15 小时。拿到车的人会开得更多，但 300 美元，你可以雇一个真人开 15 小时。所以这也不意味着他们在雇人。我不想宣称「这证明他们在雇人」，我是说「这不能证明他们没在雇人」。如果价格是每小时 3 美元，我会说：不，你肯定不想……</p></div></div>
+<div class="seg" id="seg-76"><span class="ts">[44:47 – 45:23]</span><div class="seg-body">
+<p class="en">to scale. However, unfortunately, since it may only be for 50 people, but they&#x27;re spending tens of billions of dollars for this project together. So the numbers, the cost of faking it, if they feel they need to fake it, is unfortunately not a barrier. Yeah. And also super interesting, I think, is that with the cybercaps, the initial claim was, okay, if you then have the cybercap for personal use, you can unplug it into the robotaxi fleet and it earns money while you&#x27;re sleeping and doing stuff. But as far as I know, this is exactly not foreseen in the contract of the cybercaps. It&#x27;s just for personal use only, so you have to more or less live in</p>
+<p class="zh">——让它规模化。然而不幸的是，这可能只面向 50 个人，而他们在这个项目上一共花了数百亿美元。所以如果你觉得需要造假，造假的成本并不构成障碍。另外我觉得很有意思的是：Cybercab 最初的说法是，你有一辆自用的 Cybercab，可以把它接入 robotaxi 车队，在你睡觉、做别的事时替你赚钱。但据我所知，Cybercab 的合同里恰恰没有这一条，只限个人使用，所以你差不多必须住在……</p></div></div>
+<div class="seg" id="seg-77"><span class="ts">[45:23 – 45:59]</span><div class="seg-body">
+<p class="en">the geofence of the robotaxi service. Otherwise, it doesn&#x27;t make any sense. Well, so that&#x27;s a topic people could talk about for another hour, and so we shouldn&#x27;t go too deeply into it. So I used to talk about that all the time. In fact, I shouldn&#x27;t say I gave the idea to Elon Musk, although I was on a trip with Elon about 16 years ago and went back when all he had was the Roadster. And as with anyone I met back then, I, you know, chewed his ear off about how he has to do self-driving. So we sat down for an hour and we talked about that. And I suspect I did give him some of the ideas he later did. I don&#x27;t have verification of that from him. But I was certainly the first</p>
+<p class="zh">——robotaxi 服务的地理围栏内，否则它就没有意义。这个话题可以再聊一小时，所以我们不该太深入。我以前经常谈这个。其实我不该说我给了马斯克这个想法，虽然大约 16 年前我和他一起出差，那时他只有 Roadster。像那时我遇到的每个人一样，我对他大谈他必须做自动驾驶——我们坐下来聊了一个小时。我怀疑我确实给了他一些他后来采用的想法，我没有从他那里得到确认，但我肯定是第一个……</p></div></div>
+<div class="seg" id="seg-78"><span class="ts">[45:59 – 46:29]</span><div class="seg-body">
+<p class="en">person to say them to him. Doesn&#x27;t mean he couldn&#x27;t have also followed them on his own. And one of the ideas I&#x27;m, you know, I don&#x27;t even remember, but I probably would have told him was because I used to believe in that idea of people could own their cars, They could hire them out, and that would make it easier to afford a car. Over time, I&#x27;ve become disenamored of my own idea, and so now I don&#x27;t think it&#x27;s as practical. But Elon certainly still believes in it and talks about it. But yes, now that&#x27;s only for this initial phase. There&#x27;s no reason, other than the other reasons we could go into, why the car that he&#x27;s offering</p>
+<p class="zh">——对他说这些的人。这不意味着他自己不可能想到。其中一个想法（我都不太记得了，但很可能说过）是：因为我以前相信「人可以拥有自己的车、并把车租出去，这样更容易负担一辆车」这个想法。随着时间推移，我对自己这个想法不再着迷了，现在我觉得它没那么实际。但马斯克肯定还相信它，还在谈它。不过这现在只适用于最初这个阶段。除了我们后面可以聊的其他原因，没有理由说明他今天卖的……</p></div></div>
+<div class="seg" id="seg-79"><span class="ts">[46:29 – 47:06]</span><div class="seg-body">
+<p class="en">for sale today to this invite list could not later be moved into hiring out through the Tesla robotaxi fleet. that would be a good idea or not is another question. I don&#x27;t think it&#x27;ll be a particularly good idea. I don&#x27;t think you&#x27;d make a lot of money doing it. I have sort of a long history with this. There&#x27;s a company called Getaround, which was the first company where you could, if you owned a car, you could rent it out to random people. There&#x27;s another company called Turo, which is still around. So I helped create Getaround. I inspired them with the idea that they were my students. And Turo was a different group of people. And the reality of that was</p>
+<p class="zh">——这辆给邀请名单的车，以后不能进入特斯拉 robotaxi 车队出租。那是不是个好主意是另一个问题。我不认为它会是个特别好的主意，我不认为你能靠它赚很多钱。我在这件事上有很长的历史：有家公司叫 Getaround，是最早让你可以把自己的车租给陌生人的公司；还有一家叫 Turo，现在还在。我帮过 Getaround 的创建——我用这个想法启发了他们，他们都是我的学生。Turo 是另一批人。而现实是……</p></div></div>
+<div class="seg" id="seg-80"><span class="ts">[47:06 – 47:37]</span><div class="seg-body">
+<p class="en">that that part didn&#x27;t work. The cars that were in these systems today, they&#x27;re all cars that are dedicated. They&#x27;re nothing but for hiring out. They&#x27;re just basically tiny car rental, peer-to-peer car rental, Airbnb. The same with Airbnb. Airbnb, we used to be when you stayed in it, you were staying in someone&#x27;s actual house, right? And you saw their books on the shelf and you saw what their life was like. It was actually kind of cool when you were visiting a town to live in a real home of a real resident of the town. But I don&#x27;t know how long it&#x27;s been since I&#x27;ve stayed in an Airbnb that wasn&#x27;t just only for being Airbnb.</p>
+<p class="zh">——那一部分没成。今天这些系统里的车，全都是专门的车，除了出租没有别的用途。它们基本上就是小型租车、点对点的租车、Airbnb。Airbnb 也一样：以前你住的是别人真正的家，能看到书架上的书，看到他们的生活是什么样。你去一个城市、住进当地居民真正的家，那种感觉其实挺酷。但我不知道有多久没住过一间「不是专门做 Airbnb」的 Airbnb 了。</p></div></div>
+<div class="seg" id="seg-81"><span class="ts">[47:37 – 48:13]</span><div class="seg-body">
+<p class="en">So that model doesn&#x27;t work as well as I hoped it would, and as many other people hoped it would. So that&#x27;s why I&#x27;m not sure. It&#x27;s one of many reasons I&#x27;m not sure that the type of Tesla CyberCab approach will work that way. So it&#x27;s a more interesting question. Would you buy a car you cannot drive yourself and that can only go around your town and can&#x27;t leave town and so on, and only seats two people? It&#x27;s a good price at $30,000 and the $300,000 a month is actually, even though it&#x27;s $20 an hour for its actual driving use, that&#x27;s not that bad actually. I think a lot of people, if they used it a lot, would find that to be a reasonable value.</p>
+<p class="zh">所以那个模式没有我（以及很多人）希望的那样奏效。这也是我不确定特斯拉 Cybercab 那种方式能否奏效的众多原因之一。所以问题更有意思了：你会买一辆你自己不能开、只能在你所在城市里转、出不了城、还只坐两个人的车吗？3 万美元是个好价格，300 美元一个月其实也不算差——按实际驾驶使用算大约每小时 20 美元，这并不算过分。我想用车多的人会觉得挺值。但它能不能靠租给别人自己回本，这很清楚。</p></div></div>
+<h2 id="s14">十四、如果只能问马斯克一个问题</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>他的一个问题：公布数据。如果你的车这么厉害，就爬到屋顶上去喊</li><li>个体轶事在统计上等于零；车管所「半小时发驾照」只适用于人类</li><li>「7 倍更安全」= 气囊触发 vs 警方记录、高速 vs 全路况、车主画像——苹果比橘子</li></ul></div>
+<div class="seg" id="seg-82"><span class="ts">[48:13 – 48:39]</span><div class="seg-body">
+<p class="en">But whether it pays for itself by hiring it out to other people, that&#x27;s clear. One last question before we close. So if you could put one question to Elon Musk on this topic and would be guaranteed an honest answer, what would you ask him? Obviously I&#x27;d want to ask about what we&#x27;ve just been talking about, but frankly there are other questions that I would want to ask. I think they&#x27;d go outside of it. But within the range of this topic, yeah, I would... Well, actually, it&#x27;s a broader question. I would say,</p>
+<p class="zh">但它能不能靠租给别人自己回本，这一点很清楚。结束前最后一个问题：如果只能就这个话题向马斯克提一个问题、而且保证他会诚实回答，你会问什么？显然我会想问我们刚聊的，但坦白说，我还有别的问题想问，可能在这个话题之外。不过在这个话题范围内，我会……其实这是个更宽的问题，我会说：……</p></div></div>
+<div class="seg" id="seg-83"><span class="ts">[48:40 – 49:26]</span><div class="seg-body">
+<p class="en">publish the data that you have, all right? Because here&#x27;s a common argument I&#x27;ll get into people who are Tesla fans. So I own a Tesla and I have the lifetime subscription to FSD. And so I drive with it almost every day, and it does quite often drive me, you know, door to door without making a mistake. And I see a lot of people who get very confused at why I&#x27;m critical of it, because they say the same thing, I have it, and it&#x27;s just, you know, it&#x27;s driven me for 10, 20 drives in a row. And so, why am I criticizing it? Why am I not realizing it&#x27;s safe and it&#x27;s ahead of Waymo? Waymo is so far in the just that you can&#x27;t even see Tesla is what I&#x27;ll commonly hear from people who are saying this.</p>
+<p class="zh">——公布你手上的数据，好吗？因为这里有一个我常从特斯拉粉丝那里听到的论点。我自己有一辆特斯拉，买了 FSD 终身订阅，几乎每天用；它经常能把我从门口送到门口，一路不出错。我看到很多人非常困惑：为什么我还批评它？他们说的一样——我有这个功能，它连续带我开了 10 次、20 次。那我为什么还批评？为什么我没意识到它安全、而且领先 Waymo？「Waymo 差得太远，你甚至看不见特斯拉」——这是我常听到的说法。</p></div></div>
+<div class="seg" id="seg-84"><span class="ts">[49:26 – 50:08]</span><div class="seg-body">
+<p class="en">And these people don&#x27;t understand what, I guess maybe if you&#x27;re in the industry, you understand much better, which is individual anecdotes don&#x27;t speak to almost anything. You have to look at a couple million miles of data, which is for lifetimes of driving with it. So the fact that it drove you for a week and never made a mistake, it&#x27;s literally nothing. And people, we&#x27;re not used to that as humans. If you&#x27;re a human driving inspector at the motor vehicle department and you&#x27;re handing out driver&#x27;s licenses, you go out with a teenager half an hour, you watch them, and after half an hour, you say, here&#x27;s a license, you&#x27;re safe to drive on the road. Which you aren&#x27;t, by the way, but that&#x27;s what we do.</p>
+<p class="zh">这些人不明白——也许如果你在业内，会明白得多——个体轶事几乎说明不了任何问题。你必须看几百万英里的数据，那是一辈子的驾驶量。所以「它带你开了一周没出错」，在字面意义上什么都不是。而我们作为人类不习惯这样。如果你是车管所的驾驶考官，带着一个青少年出去半小时，看着他，半小时后你说：这是驾照，你可以安全上路了——顺便说，你其实并不安全，但我们就是这么干的。</p></div></div>
+<div class="seg" id="seg-85"><span class="ts">[50:08 – 50:45]</span><div class="seg-body">
+<p class="en">But that&#x27;s because that&#x27;s another human, and we understand another human, and we&#x27;re ready to give them that driver&#x27;s license and judge them, and we&#x27;ll drive with our friends because there are also other humans who are licensed, and we feel it&#x27;s safe. So with robots, it just doesn&#x27;t work that way, and you really need to see lots of data. And there&#x27;s only one set of people who have that data. It&#x27;s Tesla itself. Tesla doesn&#x27;t release that data. They release forms of it, but they release forms of it which are crafted to make them look good and look better than they are. So I just tell Elon to release the data. If your car is so great, get on the roof and shout that.</p>
+<p class="zh">那是因为那是另一个人，我们理解另一个人，我们准备好给他驾照、评判他；我们也会坐朋友的车，因为那也是持证的另一个人，我们觉得安全。但对机器人，这套根本不成立，你真的需要看大量数据。而只有一群人拥有那些数据：特斯拉自己。特斯拉不公布这些数据。他们会公布某些形式的数据，但那些形式是被精心制作成让他们看起来更好、比实际更好的。所以我只想告诉马斯克：公布数据。如果你的车这么厉害，就爬到屋顶上去喊。</p></div></div>
+<div class="seg" id="seg-86"><span class="ts">[50:45 – 51:28]</span><div class="seg-body">
+<p class="en">Why don&#x27;t they get on the roof and shout that? Why hide it? Why equivocate? So I would ask Tesla to just be transparent. Give the real data. Let third parties come in and confirm the data because you have unfortunately lost trust. And then we can judge you. I would like them to succeed. I don&#x27;t know why they won&#x27;t give me the data that would tell me if they have succeeded. Why is it hiding? And unfortunately, and I&#x27;ve never succeeded in this request to them. So they have for many years published data about Tesla Autopilot and FSD, which are supervised products. A human being has to be watching, you know, it&#x27;s the one I use.</p>
+<p class="zh">他们为什么不爬到屋顶上喊？为什么要藏？为什么要含糊其辞？所以我会要求特斯拉透明：给真实的数据，让第三方进来确认，因为不幸的是你已经失去了信任。然后我们才能评判你。我希望他们成功。我不明白他们为什么不肯给我那些能告诉我他们是否成功了的数据。为什么要藏？而不幸的是，我这个请求从来没有成功过。他们多年来一直公布 Autopilot 和 FSD 的数据，而这些都是需要人监督的产品——人必须盯着，我自己用的就是这个。</p></div></div>
+<div class="seg" id="seg-87"><span class="ts">[51:29 – 52:05]</span><div class="seg-body">
+<p class="en">And they keep saying the data say that we are seven times safer than a human driver when you use our system, and then they&#x27;ll write this on their webpage. And many other people, both in press and in academia, have done analysis of this. And what we said is, well, they&#x27;re publishing how often the car has the airbag go off, because they get a computer signal when the airbag goes off. And then they say, and so we have a crash every, you know, let&#x27;s say three million miles. And then they&#x27;ll pull a number from federal government databases, say that human drivers have a crash every 500,000 miles. But the first one is the airbag, and the other one is any</p>
+<p class="zh">他们一直说数据表明，使用我们系统时比人类司机安全七倍，然后把这句话写在网页上。很多媒体和学术界的人都做过分析。我们说的是：他们公布的是安全气囊弹出的频率，因为气囊弹出时有电子信号；然后他们说，所以我们每三百万英里才有一次碰撞；然后他们从联邦政府数据库拉一个数字，说人类每 50 万英里有一次碰撞。但前者是气囊，后者是任何……</p></div></div>
+<div class="seg" id="seg-88"><span class="ts">[52:05 – 52:43]</span><div class="seg-body">
+<p class="en">crash that the police find out about. But those are just two completely different things. And to say you&#x27;re seven times safer when you&#x27;ve measured apples and oranges, it&#x27;s just not honest. It&#x27;s worse than that because, of course, Tesla autopilot, especially when they started doing this, was only used on highways. And the crash rate is a third lower on a per mile. Per hour, it&#x27;s about the same. But per mile, the crash rate on the highway. Actually, in Germany, famously, the Autobahn, which is faster than American roads, has a lower crash rate than the American highways do. So, where you drive is very important. So, they&#x27;re saying, here&#x27;s the number for airbag deployments on the highways with rich</p>
+<p class="zh">——警方知道的事故。但这两件事完全不同。当你在拿苹果比橘子时说自己安全七倍，这就是不诚实。更糟的是，特斯拉的 Autopilot（尤其在他们开始这么做的时候）只在高速上使用。按每英里算，高速的碰撞率低三分之一；按每小时算基本一样。其实在德国，著名的 Autobahn 比美国道路更快，但碰撞率比美国高速更低。所以你在哪里开车非常重要。而他们在说的是：这是高速上、由富裕……</p></div></div>
+<div class="seg" id="seg-89"><span class="ts">[52:43 – 53:20]</span><div class="seg-body">
+<p class="en">middle-aged men doing most of the driving, which is because that&#x27;s who owns Teslas. And they tried to say, and we&#x27;re seven times better than, you know, people in old Volkswagen&#x27;s, and are they getting a dinger that supports police whether the airbags went off or not? And it kept pointing out to them, you know, you&#x27;re comparing Apple storages here, but we know you have the data. You know every road the crashes happen on, right? you get the location, you get the time, the speed, you get all that stuff. They have data that data scientists who study car crashes would dream about, but they release only the number to make them look the best. And I understand the motive of that,</p>
+<p class="zh">——中年男性（因为特斯拉车主主要是他们）驾驶时气囊弹出的数字。然后他们试图说：我们比开旧大众的人好七倍——而后者有没有气囊弹出的记录，还得看警方的数据。我一直在指出：你们在拿苹果比橘子，但我们知道你们有数据。你们知道每起碰撞发生在哪条路上，你有位置、时间、速度，你全都有。他们拥有研究车祸的数据科学家梦寐以求的数据，但他们只公布那个让自己看起来最好的数字。我理解这个动机……</p></div></div>
+<div class="seg" id="seg-90"><span class="ts">[53:20 – 53:51]</span><div class="seg-body">
+<p class="en">but I would say, give up that motive. Just if you&#x27;re great, show us you&#x27;re great with the truth. Absolutely makes sense, and it would be really amazing to see that data and also your analysis of the data. So, Brad, we&#x27;re at the end. Thank you so much for taking the time today. It was a really insightful conversation. And I highly recommend every listener to check out Brad&#x27;s four subjects that are really informative. And yeah, thank you so much again, Brad, and see you soon. Okay. Have a good day.</p>
+<p class="zh">——但我会说：放弃这个动机。如果你真的厉害，就用真相向我们展示你有多厉害。完全说得通，能看到那些数据、以及你对数据的分析，那会非常棒。Brad，我们到结尾了。非常感谢你今天抽出时间，这是一次非常有洞见的对话。我强烈建议每位听众去看看 Brad 的文章，真的很有信息量。再次感谢你，Brad，回头见。好，祝你今天愉快。</p></div></div></main></div><div class="pagelinks"><a class="btn" href="index.html">← 返回本集总结分析</a> <a class="btn ghost" href="../../index.html">全部视频</a></div><section class="relwrap"><h2>📚 更多收藏</h2><div class="relgrid"><a class="relcard" href="../pony-ai-scaling-robotaxis/index.html"><div class="rw"><img loading="lazy" src="../pony-ai-scaling-robotaxis/cover.jpg" alt=""></div><div class="rb"><div class="rs">AV Market Strategist · Substack（Autonomy Insiders）</div><div class="rt">小马智行的 Robotaxi 扩张手册：单位经济、车队所有权与盈亏平衡车队规模</div></div></a><a class="relcard" href="../the-hidden-human-layer-making-robotaxis/index.html"><div class="rw"><img loading="lazy" src="../the-hidden-human-layer-making-robotaxis/cover.jpg" alt=""></div><div class="rb"><div class="rs">AV Market Strategist · Substack</div><div class="rt">Robotaxi 规模化的隐藏层：被低估的「人的系统」</div></div></a><a class="relcard" href="../waymo-outage-2025-templeton/index.html"><div class="rw"><img loading="lazy" src="../waymo-outage-2025-templeton/cover.jpg" alt=""></div><div class="rb"><div class="rs">The Driverless Digest · Podcast</div><div class="rt">从 2025 年 Waymo 大瘫痪看 Robotaxi 的可靠性</div></div></a><a class="relcard" href="../charterup-autonomous-group-transport-harris/index.html"><div class="rw"><img loading="lazy" src="../charterup-autonomous-group-transport-harris/cover.jpg" alt=""></div><div class="rb"><div class="rs">The Driverless Digest · Harry Campbell</div><div class="rt">CharterUP 的赌注：自动驾驶真正的第一桶金不在轿车，在「成组出行」</div></div></a></div></section><footer>本站点由 WorkBuddy 自动整理 · 英文为 Whisper 语音识别、中文为机器翻译并经专有名词校对，仅供学习与参考。</footer></div><div id="wbTop" class="fabwrap"><a class="fab" href="../../index.html" aria-label="返回主页">↩ 返回主页</a><button class="fab" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到顶部">↑ 回到顶部</button></div><script>
+function wbToggleTheme(){var h=document.documentElement;var c=h.getAttribute('data-theme');var n=c==='dark'?'light':'dark';h.setAttribute('data-theme',n);try{localStorage.setItem('wb_theme',n);}catch(e){}wbThemeIcon();}
+function wbThemeIcon(){var b=document.getElementById('wbThemeBtn');if(!b)return;var c=document.documentElement.getAttribute('data-theme');b.textContent=c==='dark'?'☀':'☾';}
+function wbCopyLink(){var u=location.href;var done=function(){wbToast('链接已复制到剪贴板');};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){wbFallbackCopy(u,done);});}else{wbFallbackCopy(u,done);}}
+function wbFallbackCopy(u,done){var t=document.createElement('textarea');t.value=u;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(t);done();}
+function wbToast(msg){var el=document.getElementById('wbToast');if(!el)return;el.textContent=msg;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('show');},1900);}
+function wbGoSlide(name){var el=document.getElementById(name);if(!el)return;el.scrollIntoView({behavior:'smooth',block:'center'});}
+wbThemeIcon();
+var wbBar=document.getElementById('wbProgress');
+if(wbBar){var wbUpd=function(){var d=document.documentElement;var s=d.scrollTop,mx=d.scrollHeight-d.clientHeight;wbBar.style.width=(mx>0?(s/mx*100):0)+'%';};window.addEventListener('scroll',wbUpd,{passive:true});wbUpd();}
+var wbTop=document.getElementById('wbTop');
+if(wbTop){var wbTopUp=function(){if(window.scrollY>600)wbTop.classList.add('show');else wbTop.classList.remove('show');};window.addEventListener('scroll',wbTopUp,{passive:true});wbTopUp();}
+</script><script>
+var WB_KW=["特斯拉", "Tesla", "Robotaxi", "无人驾驶", "unsupervised", "远程监督", "remote supervision", "远程协助", "remote assistance", "远程驾驶", "remote driving", "Brad Templeton", "Waymo", "Zoox", "Aurora", "Cruise", "Uber ATG", "安全论证", "safety case", "旧金山停电", "chase car", "Cybercab", "FSD", "奥斯汀", "车祸报告", "单位经济", "远程人力比例", "菲律宾", "马斯克", "Elon Musk", "Autonomy Insiders", "AV Market Strategist"];
+function wbEscape(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\\\$&');}
+function wbHighlight(){var bodies=document.querySelectorAll('.seg-body');
+  WB_KW.forEach(function(raw){var re=new RegExp('('+wbEscape(raw)+')','gi');
+    bodies.forEach(function(b){var w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT,null,false);
+      var nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+      nodes.forEach(function(tn){var s=tn.nodeValue;if(!re.test(s))return;re.lastIndex=0;var frag=document.createDocumentFragment();var last=0,m;
+        while((m=re.exec(s))){if(m.index>last)frag.appendChild(document.createTextNode(s.slice(last,m.index)));
+          var mk=document.createElement('mark');mk.className='kw';mk.textContent=m[0];frag.appendChild(mk);last=m.index+m[0].length;}
+        if(last<s.length)frag.appendChild(document.createTextNode(s.slice(last)));tn.parentNode.replaceChild(frag,tn);});});});}
+function wbToggleKw(){var b=document.body;var on=b.classList.toggle('no-kw');
+  document.querySelector('.kwbar .toggle').textContent=on?'显示高亮':'隐藏高亮';}
+function wbJumpKw(el){var k=el.textContent;wbHighlight();var marks=document.querySelectorAll('mark.kw');
+  for(var i=0;i<marks.length;i++){if(marks[i].textContent===k){marks[i].scrollIntoView({behavior:'smooth',block:'center'});break;}}
+  if(document.body.classList.contains('no-kw'))wbToggleKw();}
+wbHighlight();
+</script><script>
+function wbLang(l){document.body.classList.toggle('lang-zh',l==='zh');document.body.classList.toggle('lang-en',l==='en');
+  document.querySelectorAll('.seg-toggle .tbtn').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-lang')===l);});wbTCount();}
+function wbTFilter(){wbTCount();}
+function wbTCount(){var q=(document.getElementById('wbTSearch')?document.getElementById('wbTSearch').value:'').trim().toLowerCase();
+  var segs=document.querySelectorAll('.seg');var n=0;
+  segs.forEach(function(s){var txt=s.textContent.toLowerCase();var hit=!q||txt.indexOf(q)>=0;s.style.display=hit?'':'none';if(hit)n++;});
+  var c=document.getElementById('wbTCount');if(c)c.textContent=n+' / '+segs.length+' 段';}
+wbTCount();
+</script><script>
+function wbTocSpy(){var links=[].slice.call(document.querySelectorAll('nav.toc a'));if(!links.length)return;var map={};links.forEach(function(a){var h=(a.getAttribute('href')||'').replace(/^#/,'');if(h)map[h]=a;});var heads=[].slice.call(document.querySelectorAll('main.content h2[id],main.content h3[id]'));if(!heads.length)return;function upd(){var y=window.scrollY+150,cur=heads[0].id;for(var i=0;i<heads.length;i++){if(heads[i].offsetTop<=y)cur=heads[i].id;}links.forEach(function(a){a.classList.remove('active');});if(map[cur])map[cur].classList.add('active');}window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd,{passive:true});upd();}
+wbTocSpy();
+</script><div id='wbToast'></div></body></html>
