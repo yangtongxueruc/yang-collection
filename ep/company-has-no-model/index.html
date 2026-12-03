@@ -406,9 +406,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:40px;line-
 <p><code>last_tried</code> 与 <code>last_ok</code> 一旦分开，「沉默」和「无事」就被彻底区分开了。同一句提问，两种系统的回答截然不同：</p>
 <ul><li>检索式：「绿的，10 月上线。」</li><li>记录式：「不是。go-live 滑了两次，证据说该标黄，而且这个项目的 Slack 从二月起就读不到了。」</li></ul>
 <h2 id="s7">七、问规则，不要问事实</h2>
-<figure class="slidecard" id="slide-slide25"><img loading="lazy" src="slides/slide25.webp" alt="slide"><figcaption class="slidecap"><p class="en">【12:45】Ask people about rules, not facts — a fact fixes one output, a rule fixes every output it covers, now and into the future.</p><p class="zh">【12:45】问人规则，别问事实：一个事实只修一个输出，一条规则能修它覆盖的所有输出，现在和未来都算。</p></figcaption></figure>
-<p>这一段是把 LLM 系统接到人身上的关键设计，但它长得像产品问题而不是技术问题。</p>
-<p>两个原则：</p>
+<p>这一段是把 LLM 系统接到人身上的关键设计，但它长得像产品问题而不是技术问题。两个原则：</p>
 <ol><li><strong>到人所在的地方去问。</strong> 不管是他用的 app、Slack 还是邮件——越近、机制越简单，流程越可扩展。</li><li><strong>问规则，不问事实。</strong> 问一个事实，你只修了一个输出；问一条规则，agent 学会模式之后能修它覆盖的<strong>每一个</strong>输出。</li></ol>
 <p>第二条的杠杆率差了一个数量级，而且它是唯一让「人工纠错」这件事随规模摊薄的办法。多数团队的做法恰好相反：做一个漂亮的「纠错」按钮，然后永远在修单点。</p>
 <p>顺带一个判断矩阵，讲者也给了：<strong>模型确定 + 赌注低 → 自动应用；赌注低 + 模型不确定 → 等更多证据；赌注高 → 问谁、何时问、怎么问全是学问。</strong></p>
