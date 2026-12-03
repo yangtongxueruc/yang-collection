@@ -1,0 +1,547 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>在一个只用 OCaml、67% 的人用 Emacs 的公司，怎么做 AI 开发工具 · 逐字稿</title><meta name='description' content='Jane Street 的 AI 编程助手不是「套个 Copilot」：代码在 OCaml、仓库在 Mercurial、67% 的人用 Emacs，三条叠加让所有现成工具都不可用——于是他们自己训模型、自己写编辑器插件、自己搭评估。方法论收获在两处：一是把「训练样本长什么样」当成第一性问题，先定为「从 prompt 直接产出 100 行以内、能 apply、能过类型检查的 diff」，再去找符合这个形态的数据；二是发现工作区快照（绿→红→绿 = 一次孤立改动，红→绿 = 一次修复）本身就是免费的巨量标签，构建失败与修复 diff 天然构成「从错误中恢复」的训练对。工程上，三条编辑器集成被抽成本地 sidecar 服务 AIDE，各编辑器只留薄适配层，换模型、改上下文策略、A/B 测试都在服务侧完成，不用求人重启编辑器。'><meta property='og:title' content='在一个只用 OCaml、67% 的人用 Emacs 的公司，怎么做 AI 开发工具 · 逐字稿'><meta property='og:description' content='Jane Street 的 AI 编程助手不是「套个 Copilot」：代码在 OCaml、仓库在 Mercurial、67% 的人用 Emacs，三条叠加让所有现成工具都不可用——于是他们自己训模型、自己写编辑器插件、自己搭评估。方法论收获在两处：一是把「训练样本长什么样」当成第一性问题，先定为「从 prompt 直接产出 100 行以内、能 apply、能过类型检查的 diff」，再去找符合这个形态的数据；二是发现工作区快照（绿→红→绿 = 一次孤立改动，红→绿 = 一次修复）本身就是免费的巨量标签，构建失败与修复 diff 天然构成「从错误中恢复」的训练对。工程上，三条编辑器集成被抽成本地 sidecar 服务 AIDE，各编辑器只留薄适配层，换模型、改上下文策略、A/B 测试都在服务侧完成，不用求人重启编辑器。'><meta property='og:type' content='website'><meta property='og:image' content='https://yangtongxueruc.github.io/yang-collection/ep/jane-ai-developer-tools/cover.jpg'><meta name='twitter:card' content='summary_large_image'><link rel='canonical' href='https://yangtongxueruc.github.io/yang-collection'><link rel='preconnect' href='https://fonts.googleapis.cn' crossorigin><link href='https://fonts.googleapis.cn/css2?family=Ubuntu:wght@400;500;700;800&display=swap' rel='stylesheet'><style>
+:root{
+  --bg:#f4f3f0; --surface:#ffffff; --surface-2:#f1f3f6;
+  --ink:#16181d; --ink-2:#3a3e47; --muted:#6b7280;
+  --line:#e5e8ec; --line-soft:#eef0f3;
+  --accent:#2f5fff; --accent-ink:#ffffff; --accent-soft:rgba(47,95,255,.10);
+  --teal:#0e9f9a; --amber:#b4730a;
+  --mark:#ffe08a; --mark-ink:#3a2c00;
+  --shadow-sm:0 1px 2px rgba(22,24,29,.05);
+  --shadow:0 1px 2px rgba(22,24,29,.04),0 12px 30px rgba(22,24,29,.07);
+  --shadow-lg:0 20px 50px rgba(22,24,29,.12);
+  --radius:18px; --radius-sm:12px;
+  --serif:"Iowan Old Style","Palatino Linotype",Georgia,"Songti SC","SimSun",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Helvetica,Arial,sans-serif;
+  --mono:"SFMono-Regular",ui-monospace,Menlo,Consolas,monospace;
+  --maxw:1200px;
+  --title-font:"Ubuntu",var(--sans);
+  --ease:cubic-bezier(.2,.7,.3,1);
+}
+[data-theme="dark"]{
+  --bg:#0b0e14; --surface:#12151b; --surface-2:#161a21;
+  --ink:#eceef2; --ink-2:#c8ccd4; --muted:#9aa3b2;
+  --line:#232833; --line-soft:#1c2029;
+  --accent:#6f8dff; --accent-ink:#0c0d10; --accent-soft:rgba(111,141,255,.16);
+  --teal:#34d6c8; --amber:#e0a64b;
+  --mark:#7a5b12; --mark-ink:#ffe9b0;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 30px rgba(0,0,0,.4);
+  --shadow-lg:0 20px 50px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:16.5px;line-height:1.8;-webkit-font-smoothing:antialiased;
+  transition:background .3s ease,color .3s ease}
+img{max-width:100%}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.ecard:focus-visible{outline-offset:3px}
+
+#wbProgress{position:fixed;top:0;left:0;height:3px;width:0;z-index:50;
+  background:linear-gradient(90deg,var(--accent),var(--teal));transition:width .1s linear}
+
+.topnav{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;
+  padding:12px 26px;background:color-mix(in srgb,var(--surface) 82%,transparent);
+  backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);
+  border-bottom:1px solid var(--line)}
+.topnav .brand{display:flex;align-items:center;gap:9px;color:var(--ink);font-weight:700;font-size:15px;text-decoration:none}
+.topnav .brand .mark{width:22px;height:22px;border-radius:7px;
+  background:linear-gradient(135deg,var(--accent),var(--teal));box-shadow:var(--shadow-sm)}
+.topnav .grow{flex:1}
+.topnav a.navlink{color:var(--ink-2);font-weight:600;font-size:14px;padding:6px 4px}
+.topnav a.navlink:hover{color:var(--accent);text-decoration:none}
+.topnav .breadcrumb{display:flex;align-items:center;gap:8px;font-size:13.5px;min-width:0;margin-left:4px}
+.topnav .breadcrumb .sep{color:var(--muted);opacity:.55;font-weight:400;flex:0 0 auto}
+.topnav .breadcrumb a{color:var(--ink-2);font-weight:600;text-decoration:none;white-space:nowrap;flex:0 0 auto}
+.topnav .breadcrumb a:hover{color:var(--accent);text-decoration:none}
+.topnav .breadcrumb .cur{color:var(--accent);font-weight:700;white-space:nowrap;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{flex:0 0 auto;height:38px;padding:0 13px;border-radius:11px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);cursor:pointer;font-size:13.5px;font-weight:600;line-height:1;
+  display:inline-flex;align-items:center;gap:6px;transition:.2s}
+.icon-btn:hover{border-color:var(--accent);transform:translateY(-1px);box-shadow:var(--shadow-sm);color:var(--accent)}
+.theme-btn{width:38px;padding:0;justify-content:center;font-size:16px}
+.etab{font-size:13.5px;font-weight:660;padding:7px 15px;border-radius:11px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink-2);text-decoration:none;transition:.18s;display:inline-flex;align-items:center;gap:6px}
+.etab:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.etab.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:40px 24px 90px}
+
+.cover{position:relative;overflow:hidden;border-radius:24px;padding:40px;margin-bottom:30px;
+  color:#fff;background:linear-gradient(135deg,#0b1220 0%,#1b2c5e 55%,#0b3b3a 100%);box-shadow:var(--shadow-lg);
+  display:flex;gap:34px;align-items:center}
+[data-theme="dark"] .cover{background:linear-gradient(135deg,#070b14 0%,#142246 55%,#082b2a 100%)}
+.cover::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(120% 120% at 85% -10%,rgba(52,214,200,.22),transparent 55%),
+             radial-gradient(90% 90% at 0% 120%,rgba(111,141,255,.20),transparent 50%);pointer-events:none}
+.cover>*{position:relative;z-index:1}
+.cover .cover-text{flex:1;min-width:0}
+.cover .cover-media{flex:0 0 36%;max-width:360px}
+.cover .cover-media img{width:100%;height:auto;border-radius:14px;display:block;
+  box-shadow:0 14px 40px rgba(0,0,0,.45);background:#0b1220}
+.cover .kicker{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:rgba(255,255,255,.72);margin-bottom:14px}
+.cover .kicker::before{content:"";width:22px;height:2px;background:var(--teal);display:inline-block}
+.cover h1{margin:0 0 10px;font-size:clamp(27px,4.4vw,42px);line-height:1.22;font-weight:780;letter-spacing:-.01em}
+.cover .sub{margin:0;font-size:clamp(15px,2vw,19px);color:rgba(255,255,255,.86);font-family:var(--serif);font-style:italic}
+.cover .tags{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.22);color:#fff;padding:5px 12px;border-radius:999px;font-size:13px;backdrop-filter:blur(4px)}
+.cover .etabs{margin-top:18px;display:flex;gap:9px;flex-wrap:wrap}
+.cover .etab{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff}
+.cover .etab:hover{border-color:var(--teal);color:#fff;text-decoration:none}
+.cover .etab.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+.layout{display:flex;gap:34px;align-items:flex-start}
+nav.toc{position:sticky;top:78px;flex:0 0 244px;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--radius-sm);padding:18px 16px;
+  max-height:calc(100vh - 100px);overflow:auto;box-shadow:var(--shadow-sm);
+  scrollbar-width:thin;scrollbar-color:var(--accent-soft) transparent}
+nav.toc h4{margin:0 0 12px;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+nav.toc a{display:block;color:var(--ink-2);text-decoration:none;padding:7px 10px;border-radius:9px;
+  font-size:13.5px;line-height:1.5;border-left:2px solid transparent;transition:.18s}
+nav.toc a:hover{background:var(--accent-soft);color:var(--accent);border-left-color:var(--accent);text-decoration:none}
+nav.toc a.active{background:var(--accent-soft);color:var(--accent);border-left-color:var(--accent);font-weight:700}
+main.content{flex:1;min-width:0;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:30px 34px;box-shadow:var(--shadow)}
+
+/* 滚动条美化（全局：适用于章节列表、逐字稿区、整页等所有滚动区域） */
+html{scrollbar-width:thin;scrollbar-color:rgba(125,150,170,.45) transparent}
+[data-theme="dark"] html{scrollbar-color:rgba(180,200,215,.28) transparent}
+html{overflow-y:scroll}
+html::-webkit-scrollbar{width:10px;height:10px}
+html::-webkit-scrollbar-track{background:transparent}
+html::-webkit-scrollbar-thumb{background:rgba(125,150,170,.35);border-radius:999px;
+  border:2px solid transparent;background-clip:content-box;transition:background .2s}
+html::-webkit-scrollbar-thumb:hover{background:rgba(52,214,200,.55);background-clip:content-box}
+[data-theme="dark"] html::-webkit-scrollbar-thumb{background:rgba(180,200,215,.22);background-clip:content-box}
+[data-theme="dark"] html::-webkit-scrollbar-thumb:hover{background:rgba(52,214,200,.55);background-clip:content-box}
+html::-webkit-scrollbar-corner{background:transparent}
+nav.toc::-webkit-scrollbar{width:8px;height:8px}
+nav.toc::-webkit-scrollbar-track{background:transparent}
+nav.toc::-webkit-scrollbar-thumb{background:rgba(125,150,170,.35);border-radius:999px;
+  border:2px solid transparent;background-clip:content-box;transition:background .2s}
+nav.toc::-webkit-scrollbar-thumb:hover{background:rgba(52,214,200,.60);background-clip:content-box}
+[data-theme="dark"] nav.toc::-webkit-scrollbar-thumb{background:rgba(180,200,215,.22);background-clip:content-box}
+[data-theme="dark"] nav.toc::-webkit-scrollbar-thumb:hover{background:rgba(52,214,200,.55);background-clip:content-box}
+
+.content h1{font-size:clamp(22px,2.4vw,27px);margin:0 0 14px;color:var(--ink);line-height:1.3}
+.content h2{font-size:clamp(20px,2.2vw,24px);margin:32px 0 12px;color:var(--ink);font-weight:720;
+  padding-left:14px;border-left:4px solid var(--accent);scroll-margin-top:84px;line-height:1.4}
+.content h3{font-size:clamp(16px,1.7vw,19px);margin:22px 0 8px;color:var(--accent);scroll-margin-top:84px}
+.content p{margin:12px 0;color:var(--ink-2)}
+.content strong{color:var(--ink);font-weight:700}
+.content code{font-family:var(--mono);font-size:.9em;background:var(--surface-2);
+  border:1px solid var(--line);padding:1px 6px;border-radius:6px;color:var(--accent)}
+.content blockquote{margin:16px 0;padding:12px 18px;border-left:4px solid var(--teal);
+  background:var(--surface-2);border-radius:0 12px 12px 0;color:var(--muted);font-style:italic}
+.content blockquote p{margin:0;color:var(--muted)}
+.content ul{margin:12px 0;padding-left:22px;color:var(--ink-2)}
+.content ol{margin:12px 0;padding-left:26px;color:var(--ink-2)}
+.content ol li{margin:11px 0;line-height:1.8}
+.content li{margin:6px 0}
+.content hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+.content table{border-collapse:collapse;width:100%;margin:18px 0;font-size:14.5px;overflow:hidden;border-radius:12px;box-shadow:var(--shadow-sm)}
+.content th,.content td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}
+.content th{background:var(--surface-2);color:var(--ink);font-weight:680}
+.content tr:nth-child(even) td{background:var(--surface-2)}
+
+.seg{display:grid;grid-template-columns:96px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line-soft);scroll-margin-top:84px}
+.seg.no-ts{grid-template-columns:1fr}
+.seg .ts{font-variant-numeric:tabular-nums;font-size:12.5px;font-weight:700;color:var(--accent);padding-top:3px;letter-spacing:.01em}
+.seg .ts[data-slide]{cursor:pointer;text-decoration:none;border-bottom:1px dashed var(--accent)}
+.seg .ts[data-slide]:hover{color:var(--teal);border-bottom-color:var(--teal)}
+.seg-body{display:flex;flex-direction:column;gap:8px;min-width:0}
+.seg .en{margin:0;font-size:14.5px;line-height:1.7;color:var(--muted)}
+.seg .zh{margin:0;font-size:16.5px;line-height:1.9;color:var(--ink)}
+mark.kw{background:var(--mark);color:var(--mark-ink);padding:0 3px;border-radius:4px;font-weight:600;box-shadow:0 0 0 1px rgba(0,0,0,.04)}
+body.no-kw mark.kw{background:transparent;color:inherit;box-shadow:none;padding:0}
+body.lang-zh .seg .en{display:none}
+body.lang-en .seg .zh{display:none}
+
+.video-wrap{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:16px;
+  margin:0 0 26px;box-shadow:var(--shadow);background:#000;border:1px solid var(--line)}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.watchbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--accent);color:var(--accent-ink);
+  padding:12px 22px;border-radius:12px;font-weight:700;font-size:15px;box-shadow:var(--shadow);text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+.watchbtn:hover{text-decoration:none;opacity:.92}
+.slidecard{margin:20px 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface-2);box-shadow:var(--shadow-sm);scroll-margin-top:84px}
+.slidecard img{display:block;width:100%;height:auto;background:#0b1220}
+.slidecap{padding:10px 16px 14px}
+.slidecap .en{margin:0;font-size:13px;color:var(--muted);font-style:italic}
+.slidecap .zh{margin:3px 0 0;font-size:15px;line-height:1.7;color:var(--ink-2)}
+
+.secnotecard{margin:22px 0;padding:18px 20px 16px;border:1px solid var(--line);border-left:4px solid var(--accent);
+  border-radius:12px;background:linear-gradient(180deg,var(--surface-2),var(--surface));box-shadow:var(--shadow-sm)}
+.secnote-title{font-weight:700;font-size:13.5px;letter-spacing:.5px;color:var(--accent);
+  text-transform:uppercase;margin-bottom:10px}
+.secnotecard ul{margin:0;padding-left:22px}
+.secnotecard ul li{margin:6px 0;line-height:1.75;font-size:15.2px;color:var(--ink-2)}
+.secnotecard ul li::marker{color:var(--accent)}
+
+.pagelinks{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);
+  text-decoration:none;padding:11px 18px;border-radius:12px;font-weight:680;font-size:14.5px;box-shadow:var(--shadow-sm);transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow);text-decoration:none;opacity:1}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.btn.ghost:hover{background:var(--accent-soft)}
+
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:50px 44px;margin-bottom:22px;color:#fff;
+  background:linear-gradient(135deg,#0b1220 0%,#1b2c5e 55%,#0b3b3a 100%);box-shadow:var(--shadow-lg)}
+[data-theme="dark"] .hero{background:linear-gradient(135deg,#070b14 0%,#142246 55%,#082b2a 100%)}
+.hero::before{content:"";position:absolute;inset:0;z-index:0;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.4px);background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(120deg,transparent,#000 40%,#000 70%,transparent);
+  mask-image:linear-gradient(120deg,transparent,#000 40%,#000 70%,transparent)}
+.hero::after{content:"";position:absolute;inset:0;z-index:0;
+  background:radial-gradient(120% 140% at 88% -20%,rgba(52,214,200,.30),transparent 55%),
+             radial-gradient(90% 120% at 0% 130%,rgba(111,141,255,.28),transparent 52%)}
+.hero>*{position:relative;z-index:1}
+.hero .hero-top{display:flex;align-items:center;gap:13px;margin-bottom:18px}
+.hero .hero-glyph{width:46px;height:46px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;
+  font-size:23px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.30);box-shadow:var(--shadow-sm);backdrop-filter:blur(4px)}
+.hero .kicker{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.78);margin-bottom:0}
+.hero h1{margin:0;font-size:clamp(30px,5vw,48px);line-height:1.12;font-weight:800;letter-spacing:-.015em;font-family:var(--title-font)}
+.hero p{margin:14px 0 0;font-size:clamp(15px,2vw,19px);color:rgba(255,255,255,.88);max-width:680px;font-family:var(--title-font)}
+.hero-stats{display:flex;gap:30px;margin-top:28px;flex-wrap:wrap}
+.hero-stat{display:flex;flex-direction:column;gap:3px}
+.hero-stat b{font-size:23px;font-weight:800;font-family:var(--title-font);letter-spacing:-.01em;color:#fff;line-height:1.1}
+.hero-stat span{font-size:12.5px;color:rgba(255,255,255,.72);letter-spacing:.04em}
+.hero-stat+.hero-stat{padding-left:30px;border-left:1px solid rgba(255,255,255,.18)}
+
+.searchbar{display:flex;align-items:center;gap:10px;margin:0 0 26px}
+.searchbar .field{position:relative;flex:1;max-width:520px}
+.searchbar input{width:100%;height:46px;border-radius:13px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);font-size:15px;padding:0 16px 0 44px;outline:none;transition:.2s;font-family:var(--sans)}
+.searchbar input:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.searchbar .ico{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:16px;pointer-events:none}
+.searchbar .count{font-size:13px;color:var(--muted);white-space:nowrap}
+.searchbar .count b{color:var(--accent)}
+
+.tagfilter{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 20px;align-items:center}
+.tagfilter .lab{font-size:13px;color:var(--muted);font-weight:600;margin-right:2px}
+.tchip{font-size:13px;font-weight:600;padding:7px 16px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink-2);cursor:pointer;transition:.18s}
+.tchip:hover{border-color:var(--accent);color:var(--accent)}
+.tchip.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.ecard .tags{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}
+.ecard .tags .tagpill{margin:0;align-self:auto}
+.ecard .timepill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;
+  color:var(--muted);background:var(--surface-2);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+.ecard .tagpill{display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:700;
+  color:var(--teal);background:var(--accent-soft);padding:4px 12px;border-radius:999px;margin:0 0 10px;align-self:flex-start;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.ecard{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);
+  border-radius:20px;overflow:hidden;color:var(--ink);box-shadow:var(--shadow-sm);
+  transition:transform .22s var(--ease),box-shadow .22s var(--ease),border-color .22s var(--ease)}
+.ecard:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));text-decoration:none}
+.ecard.hidden{display:none}
+.ecard .thumbwrap{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000;
+  border-left:3px solid hsl(var(--cat,210) 60% 52% / .9)}
+.ecard .thumb{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.ecard:hover .thumb{transform:scale(1.045)}
+.ecard .thumbwrap::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.45))}
+.ecard .durbadge{position:absolute;top:10px;right:10px;z-index:2;background:rgba(8,10,16,.62);color:#fff;
+  font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;backdrop-filter:blur(3px);letter-spacing:.02em;
+  font-variant-numeric:tabular-nums;pointer-events:none}
+.ecard .tagpill .catdot{width:8px;height:8px;border-radius:50%;background:hsl(var(--cat,210) 65% 48%);display:inline-block;margin-right:6px;vertical-align:middle}
+.ecard .tagpill .catdot+.txt{margin-left:0}
+.ecard .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;
+  background:rgba(255,255,255,.92);box-shadow:0 6px 20px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font-size:19px;color:#0b1220;transition:.22s}
+.ecard:hover .play{background:var(--accent);color:#fff}
+.ecard .body{padding:18px 20px 22px;background:linear-gradient(180deg,var(--surface),var(--surface-2));flex:1;display:flex;flex-direction:column}
+.ecard .src{font-size:12px;letter-spacing:.04em;color:var(--teal);font-weight:700;text-transform:uppercase}
+.ecard h3{margin:8px 0 4px;font-size:18.5px;color:var(--ink);line-height:1.35}
+.ecard .en{margin:0;font-size:13.5px;color:var(--muted);font-style:italic;font-family:var(--serif)}
+.ecard .meta{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+.ecard .one{margin:10px 0 14px;font-size:14px;color:var(--ink-2);line-height:1.65}
+.ecard .cta{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:680;color:var(--accent);margin-top:auto;padding-top:6px}
+.noresult{display:none;text-align:center;color:var(--muted);padding:48px 0 36px}
+.noresult.show{display:flex;flex-direction:column;align-items:center;gap:14px}
+.noresult .nr-ico{width:64px;height:64px;color:var(--muted);opacity:.8}
+.noresult .nr-title{font-size:17px;font-weight:700;color:var(--ink);margin:0}
+.noresult .nr-sub{font-size:14px;color:var(--muted);margin:0;max-width:420px;line-height:1.7}
+.noresult .nr-btn{margin-top:4px;border:1px solid var(--line);background:var(--surface);color:var(--accent);
+  font-weight:650;font-size:13.5px;padding:9px 18px;border-radius:11px;cursor:pointer;transition:.18s}
+.noresult .nr-btn:hover{border-color:var(--accent);background:var(--accent-soft)}
+
+.relwrap{margin:30px 0 0}
+.relwrap h2{font-size:19px;margin:0 0 14px;color:var(--ink);padding-left:14px;border-left:4px solid var(--teal)}
+.relgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.relcard{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  color:var(--ink);box-shadow:var(--shadow-sm);transition:.2s}
+.relcard:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--accent) 40%,var(--line));text-decoration:none}
+.relcard .rw{aspect-ratio:16/9;overflow:hidden;background:#000}
+.relcard .rw img{width:100%;height:100%;object-fit:cover;display:block}
+.relcard .rb{padding:11px 13px 14px}
+.relcard .rs{font-size:11px;color:var(--teal);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.relcard .rt{font-size:14.5px;color:var(--ink);line-height:1.35;margin:4px 0 0;font-weight:600}
+
+.kwbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 22px;
+  background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.kwbar .lead{font-size:13px;color:var(--muted);font-weight:600}
+.kwbar .chip{font-size:12.5px;padding:4px 11px;border-radius:999px;background:var(--surface);
+  border:1px solid var(--line);color:var(--ink-2);cursor:pointer;transition:.15s}
+.kwbar .chip:hover{border-color:var(--accent);color:var(--accent)}
+.kwbar .toggle{margin-left:auto}
+
+.tbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 22px}
+.tbar .field{position:relative;flex:1;min-width:220px;max-width:460px}
+.tbar input{width:100%;height:44px;border-radius:12px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);font-size:14.5px;padding:0 14px 0 42px;outline:none;transition:.2s;font-family:var(--sans)}
+.tbar input:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.tbar .ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px;pointer-events:none}
+.seg-toggle{display:inline-flex;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg-toggle .tbtn{border:0;background:transparent;color:var(--ink-2);font-size:13px;font-weight:600;
+  padding:9px 15px;cursor:pointer;transition:.15s;font-family:var(--sans)}
+.seg-toggle .tbtn:hover{color:var(--accent)}
+.seg-toggle .tbtn.active{background:var(--accent);color:var(--accent-ink)}
+.tbar .count{font-size:13px;color:var(--muted);white-space:nowrap}
+.tbar .count b{color:var(--accent)}
+
+.fabwrap{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;align-items:center;gap:10px;
+  opacity:0;pointer-events:none;transform:translateY(8px);transition:.25s}
+.fabwrap.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.fab{height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);cursor:pointer;font-size:13.5px;font-weight:600;line-height:1;
+  display:inline-flex;align-items:center;gap:6px;box-shadow:var(--shadow);text-decoration:none;transition:.2s}
+.fab:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.fab:active{transform:translateY(-1px)}
+
+footer{color:var(--muted);font-size:13px;text-align:center;margin-top:40px;line-height:1.7}
+
+#wbToast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);
+  background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:12px;font-size:14px;font-weight:600;
+  box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:.25s;z-index:80}
+#wbToast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (prefers-reduced-motion: no-preference){
+  .ecard{opacity:0;transform:translateY(14px);animation:wbCardIn .55s var(--ease) both}
+  .ecard:nth-child(1){animation-delay:.04s}
+  .ecard:nth-child(2){animation-delay:.09s}
+  .ecard:nth-child(3){animation-delay:.14s}
+  .ecard:nth-child(4){animation-delay:.19s}
+  .ecard:nth-child(5){animation-delay:.24s}
+  .ecard:nth-child(6){animation-delay:.29s}
+  .ecard:nth-child(7){animation-delay:.34s}
+  .ecard:nth-child(8){animation-delay:.39s}
+  .ecard:nth-child(9){animation-delay:.44s}
+  .ecard:nth-child(10){animation-delay:.49s}
+  .ecard:nth-child(11){animation-delay:.54s}
+  .ecard:nth-child(12){animation-delay:.59s}
+  .ecard:nth-child(13){animation-delay:.64s}
+  .ecard:nth-child(14){animation-delay:.69s}
+  .ecard:nth-child(15){animation-delay:.74s}
+  .ecard:nth-child(16){animation-delay:.79s}
+  .ecard:nth-child(17){animation-delay:.84s}
+  .ecard:nth-child(18){animation-delay:.89s}
+}
+@keyframes wbCardIn{to{opacity:1;transform:none}}
+@media (max-width:860px){
+  .layout{flex-direction:column}
+  nav.toc{position:static;flex:none;width:100%;max-height:none}
+  .seg{grid-template-columns:74px 1fr;gap:12px}
+  .seg.no-ts{grid-template-columns:1fr}
+  main.content{padding:22px 18px}
+  .cover,.hero{padding:34px 24px}
+  .cover{flex-direction:column;align-items:stretch}
+  .cover .cover-media{flex:none;max-width:none;margin-top:18px}
+  .wrap{padding:26px 16px 70px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr}
+}
+</style><script>(function(){try{var t=localStorage.getItem('wb_theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script></head><body><div id="wbProgress"></div><div class="topnav"><a class="brand" href="../../index.html"><span class="mark"></span>🐑的收藏库</a><nav class="breadcrumb" aria-label="页面切换"><span class="sep">›</span><a href="index.html">总结分析</a><span class="sep dot">·</span><span class="cur">逐字稿</span></nav><span class="grow"></span><a class="navlink" href="https://ai.engineer/talks/0ML7ZLMdcl4-building-ai-powered-developer-tools-at-jane" target="_blank" rel="noopener">原文 ↗</a><button class="icon-btn" onclick="wbCopyLink()" aria-label="复制本页链接">🔗 复制链接</button><button id="wbThemeBtn" class="icon-btn theme-btn" onclick="wbToggleTheme()" aria-label="切换深浅色主题"></button></div><div class='wrap'><header class="cover"><div class="cover-text"><div class="kicker">AI Engineer · YouTube（John Crepezzi，Jane Street / AI Assistance 团队）</div><h1>在一个只用 OCaml、67% 的人用 Emacs 的公司，怎么做 AI 开发工具</h1><p class="sub">中英对照逐字稿 · Building AI-Powered Developer Tools at Jane Street</p><div class="tags"><span class="tag">⏱ 16:57</span><span class="tag">John Crepezzi，Jane Street「AI Assistance」团队成员，负责让公司尽可能多地从大模型里拿到实际价值；此前长期做开发者工具。讲中提到 Jane Street 代码主要放在 Mercurial 而不是 Git，67% 的人用 Emacs</span></div><div class="etabs"><a class="etab" href="index.html">📊 总结分析</a><a class="etab active" href="transcript.html">📝 逐字稿</a></div></div><div class="cover-media"><img src="cover.jpg" alt="cover"></div></header><div class="kwbar"><span class="lead">关键词高亮</span><span class="chip" onclick="wbJumpKw(this)">AI Engineer</span><span class="chip" onclick="wbJumpKw(this)">John Crepezzi</span><span class="chip" onclick="wbJumpKw(this)">Jane Street</span><span class="chip" onclick="wbJumpKw(this)">AI Assistance</span><span class="chip" onclick="wbJumpKw(this)">OCaml</span><span class="chip" onclick="wbJumpKw(this)">Mercurial</span><span class="chip" onclick="wbJumpKw(this)">monorepo</span><span class="chip" onclick="wbJumpKw(this)">Emacs</span><span class="chip" onclick="wbJumpKw(this)">Neovim</span><span class="chip" onclick="wbJumpKw(this)">VS Code</span><span class="chip" onclick="wbJumpKw(this)">AIDE</span><span class="chip" onclick="wbJumpKw(this)">AI development environment</span><span class="chip" onclick="wbJumpKw(this)">sidecar</span><span class="chip" onclick="wbJumpKw(this)">自定义模型</span><span class="chip" onclick="wbJumpKw(this)">diff generation</span><span class="chip" onclick="wbJumpKw(this)">apply rate</span><span class="chip" onclick="wbJumpKw(this)">type check</span><span class="chip" onclick="wbJumpKw(this)">100 行</span><span class="chip" onclick="wbJumpKw(this)">workspace snapshotting</span><span class="chip" onclick="wbJumpKw(this)">工作区快照</span><span class="chip" onclick="wbJumpKw(this)">reward function</span><span class="chip" onclick="wbJumpKw(this)">Code Evaluation Service</span><span class="chip" onclick="wbJumpKw(this)">CES</span><span class="chip" onclick="wbJumpKw(this)">pre-warm build</span><span class="chip" onclick="wbJumpKw(this)">强化学习</span><span class="chip" onclick="wbJumpKw(this)">RL</span><span class="chip" onclick="wbJumpKw(this)">可验证奖励</span><span class="chip" onclick="wbJumpKw(this)">progressive summarization</span><span class="chip" onclick="wbJumpKw(this)">三只小猪</span><span class="chip" onclick="wbJumpKw(this)">description 压缩</span><span class="chip" onclick="wbJumpKw(this)">feature 拆分</span><span class="chip" onclick="wbJumpKw(this)">acceptance rate</span><span class="chip" onclick="wbJumpKw(this)">A/B 测试</span><span class="chip" onclick="wbJumpKw(this)">pluggability</span><span class="chip" onclick="wbJumpKw(this)">开发者工具</span><span class="chip" onclick="wbJumpKw(this)">评测集</span><span class="chip" onclick="wbJumpKw(this)">同分布</span><button class="icon-btn toggle" onclick="wbToggleKw()">隐藏高亮</button></div><div class="tbar"><div class="field"><span class="ico">⌕</span><input id="wbTSearch" type="search" placeholder="在逐字稿中搜索关键词…" oninput="wbTFilter()" autocomplete="off"></div><div class="seg-toggle"><button class="tbtn active" data-lang="all" onclick="wbLang('all')">全部</button><button class="tbtn" data-lang="zh" onclick="wbLang('zh')">仅中文</button><button class="tbtn" data-lang="en" onclick="wbLang('en')">仅英文</button></div><span class="count"><b id="wbTCount"></b></span></div><div class="layout"><nav class="toc"><h4>章节</h4><a href="#s0">为什么在 Jane Street 做 AI 工具这么难</a><a href="#s1">先把任务定义清楚：从一句话到一份 diff</a><a href="#s2">训练数据不在 Feature 里：工作区快照</a><a href="#s3">描述、好代码，与 RL 的靶子</a><a href="#s4">同一个装置两用：CES 既训练也评估</a><a href="#s5">「我明天再做」：训练会以最搞笑的方式失败</a><a href="#s6">AIDE：把智能集中在一处，编辑器只留薄薄一层</a><a href="#s7">同一个内核，两种编辑器形态</a><a href="#s8">收尾：AIDE 是随时间回报的投资</a></nav><main class="content"><h2 id="s0">为什么在 Jane Street 做 AI 工具这么难</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>讲者 John Crepezzi 在 Jane Street 的 AI Assistance 团队，此前在 GitHub 做了很久开发者工具</li><li>全公司用 OCaml：网页用 js_of_ocaml、Vim 插件用 Vcaml、FPGA 用 Hardcaml，连 monorepo 都存在 Mercurial 里</li><li>三重困难：模型本身不擅长 OCaml、自研工具链让外部工具很难接、67% 的同事用 Emacs</li></ul></div>
+<figure class="slidecard" id="slide-slide01"><img loading="lazy" src="slides/slide01.webp" alt="slide"><figcaption class="slidecap"><p class="en">【00:16】Title slide for AI Dev Tools @ Jane Street, presented by John Crepezzi.</p><p class="zh">标题页：「Jane Street 的 AI 开发工具」，讲者 John Crepezzi —— 隶属 AI Assistance 团队，目标是让公司从大模型里拿到最大价值。</p></figcaption></figure>
+<div class="seg" id="seg-1"><span class="ts" data-slide="slide-slide01">[00:00 – 00:21]</span><div class="seg-body">
+<p class="en">[on-hold music] My name is John Crepezzi, and I work on a team at Jane Street called AI Assistance.</p>
+<p class="zh">我叫 John Crepezzi，在 Jane Street 一个叫 AI Assistance 的团队工作。</p></div></div>
+<div class="seg" id="seg-2"><span class="ts" data-slide="slide-slide01">[00:21 – 00:32]</span><div class="seg-body">
+<p class="en">Our group roughly, uh, is there at Jane Street to try to maximize the value that Jane Street can get from large language models. And I&#x27;ve spent my entire career, uh, in dev tools. Before I worked at Jane Street, I was at GitHub for a long time, and then before that, I worked at a variety of other dev tools companies. And LLMs kind of present this really amazing opportunity in that they&#x27;re so open-ended that we can build kind of anything that we can imagine.</p>
+<p class="zh">我们团队存在的意义，大致就是让 Jane Street 从大模型里拿到尽可能多的价值。我整个职业生涯都在做开发者工具——来 Jane Street 之前在 GitHub 待了很久，再之前也在好几家开发者工具公司。大模型带来的机会很特别：它足够开放，我们几乎可以造任何能想象出来的东西。</p></div></div>
+<div class="seg" id="seg-3"><span class="ts" data-slide="slide-slide01">[00:32 – 00:45]</span><div class="seg-body">
+<p class="en">And it seems like right now, the only thing moving faster than the progress of the models is kind of our creativity around how to employ them. Uh, at Jane Street, though, we&#x27;ve made some choices that make adoption of off-the-shelf tooling a little bit more difficult than it is for other companies.</p>
+<p class="zh">现在唯一比模型进步更快的东西，大概就是我们「怎么用它」的创造力。不过在 Jane Street，我们的一些选择让「直接用市面上现成工具」这件事，比别的公司要难一些。</p></div></div>
+<figure class="slidecard" id="slide-slide02"><img loading="lazy" src="slides/slide02.webp" alt="slide"><figcaption class="slidecap"><p class="en">【01:02】Slide displaying the OCaml logo.</p><p class="zh">OCaml 的 logo：Jane Street 绝大部分开发都用 OCaml，这让直接套用现成工具变得困难。</p></figcaption></figure>
+<div class="seg" id="seg-4"><span class="ts" data-slide="slide-slide02">[00:45 – 01:15]</span><div class="seg-body">
+<p class="en">And kind of the biggest reason that we have this problem is that we use OCaml as a development platform. For those not familiar with OCaml, it is a functional, very powerful language, but it&#x27;s also incredibly obscure language. Uh, it was built in France, and its most common applications are in things like theorem proving or formal verification. It&#x27;s also used to write programming languages. Um, we use OCaml kind of for everything at Jane Street.</p>
+<p class="zh">最大的原因是：我们把 OCaml 当开发平台。不熟的人可能不知道，它是一门函数式、非常强大的语言，同时也冷门到离谱。它诞生在法国，最常见的用途是定理证明、形式化验证，也被用来写编程语言。而在 Jane Street，我们几乎什么都用它写。</p></div></div>
+<div class="seg" id="seg-5"><span class="ts" data-slide="slide-slide02">[01:15 – 01:56]</span><div class="seg-body">
+<p class="en">So just a couple quick examples. When we write web applications, of course, web applications have to be written in JavaScript. But instead, we write OCaml, and we use a library called js_of_ocaml that is essentially a OCaml bytecode-to-JavaScript transpiler. When we write plugins for Vim, those have to be written in Vim script. Uh, but we actually use a library called Vcaml, which again is a OCaml to Vim script transpiler. And, uh, even people at the company that are working on FPGA code, they&#x27;re not writing Verilog, they&#x27;re writing in an OCaml library called Hardcaml.</p>
+<p class="zh">举几个例子。写网页当然得用 JavaScript，但我们写 OCaml，用一个叫 js_of_ocaml 的库——本质上是把 OCaml 字节码转译成 JavaScript。给 Vim 写插件得用 Vim script，我们用 Vcaml，同样是 OCaml 到 Vim script 的转译器。甚至做 FPGA 的同事也不写 Verilog，而是写一个叫 Hardcaml 的 OCaml 库。</p></div></div>
+<figure class="slidecard" id="slide-slide03"><img loading="lazy" src="slides/slide03.webp" alt="slide"><figcaption class="slidecap"><p class="en">【02:18】Slide stating that models aren&#x27;t great at OCaml.</p><p class="zh">「公共模型与工具」：模型在 OCaml 上表现不佳；我们自己也把门槛抬高了 —— 需要支持自研工具与非主流选择、monorepo 难以搜索、常用编辑器里根本没有这些工具。</p></figcaption></figure>
+<div class="seg" id="seg-6"><span class="ts" data-slide="slide-slide03">[01:56 – 02:19]</span><div class="seg-body">
+<p class="en">Uh, so why are the tools on the market available not good for working with OCaml? I think it kind of comes down to a few primary reasons. The first and the most important is that models themselves are just not very good at OCaml. And this isn&#x27;t the fault of the AI labs. This is just kind of a by-product of the amount of data that exists for training. So it&#x27;s-- there&#x27;s a really good chance that the amount of OCaml code that we have inside of Jane Street is just more than, like, the total combined amount of OCaml code that there exists in the world, uh, outside of our walls.</p>
+<p class="zh">那为什么市面上的工具对 OCaml 不好用？主要有几个原因。第一，也是最重要的：模型本身就不太擅长 OCaml。这不是 AI 实验室的锅，纯粹是训练数据量的问题——很可能我们 Jane Street 内部 OCaml 代码的总量，比全世界墙外所有 OCaml 代码加起来还多。</p></div></div>
+<div class="seg" id="seg-7"><span class="ts" data-slide="slide-slide03">[02:19 – 03:02]</span><div class="seg-body">
+<p class="en">The second is that we&#x27;ve made things really hard on ourselves. Partially as a by-product of working in OCaml, we&#x27;ve had to build our own build systems. We built our own distributed build environment. We even built our own code review system, which is called Iron. We develop all of our software on a giant monorepo application, and just for fun, instead of storing that monorepo in Git, we store it in Mercurial. [laughing]</p>
+<p class="zh">第二，我们把事情搞得很复杂。一部分是 OCaml 的连带后果——我们得自己造构建系统，自己造分布式构建环境，甚至自己造了一套代码评审系统，叫 Iron。所有软件都开发在一个巨大的 monorepo 里，而且为了好玩，这个 monorepo 不用 Git 存，用 Mercurial。</p></div></div>
+<div class="seg" id="seg-8"><span class="ts" data-slide="slide-slide04">[03:02 – 03:26]</span><div class="seg-body">
+<p class="en">And, uh, s- at last count, sixty-seven percent of the firm uses Emacs instead of normal editors, maybe like VS Code. Uh, we do have people using VS Code, but Emacs is the most popular. And the last thing is we&#x27;re dreamers. I mean, kind of everyone in this room hopefully is, is a dreamer in a way. Uh, and what I mean by this is we want the ability to kind of take LLMs and apply them to different parts of our development flow and light up different parts.</p>
+<p class="zh">还有，最近一次统计，公司里 67% 的人用 Emacs，而不是「正常」的编辑器（比如 VS Code）。VS Code 也有人用，但最流行的是 Emacs。最后一条是：我们是做梦的人——希望这个屋子里的各位多少都是。我的意思是，我们想有能力把大模型接到开发流程的不同环节上，让各个环节都能被点亮。</p></div></div>
+<figure class="slidecard" id="slide-slide04"><img loading="lazy" src="slides/slide04.webp" alt="slide"><figcaption class="slidecap"><p class="en">【03:45】Slide lists custom models, custom editor integrations, and evaluation of different setups.</p><p class="zh">「我们的做法」三条腿：自研模型、自研编辑器集成（VS Code / Emacs / Neovim）、以及一套能可靠评估不同配置的能力。</p></figcaption></figure>
+<div class="seg" id="seg-9"><span class="ts" data-slide="slide-slide04">[03:26 – 03:52]</span><div class="seg-body">
+<p class="en">So maybe we wanna use large language models to resolve merge conflicts or build better feature descriptions or figure out who reviewers for features should be. And we don&#x27;t wanna be hampered by the boundaries between different systems when we do that. Over the next fifteen minutes, I&#x27;m gonna cover our approach to large language models at Jane Street, uh, particularly when it comes to developer tools. Um, I&#x27;m gonna talk about custom models that we&#x27;re building and how we build them.</p>
+<p class="zh">比如用大模型去解合并冲突、写更好的功能描述、或者判断某个改动该由谁来评审。做这些事的时候，我们不希望被系统之间的边界卡住。接下来十五分钟，我讲讲 Jane Street 在大模型上的做法，尤其是开发者工具这一块：我们自研的模型以及怎么把它训出来。</p></div></div>
+<div class="seg" id="seg-10"><span class="ts" data-slide="slide-slide04">[03:52 – 04:23]</span><div class="seg-body">
+<p class="en">I&#x27;m gonna talk about editor integrations. So these are the integrations into, uh, to VS Code, Emacs, and Neovim. And I will talk about, uh, the ability that we&#x27;ve built over time to evaluate models and figure out how to make them perform best. And I guess at first glance, it&#x27;s not really obvious that training models at all is a good idea. I mean, it&#x27;s a very expensive proposition. It takes a lot of time, and it can go wrong in a ton of different ways. Who here has trained a model before or tried to train something like a model? Maybe you took a foundation model and trained on top of it.</p>
+<p class="zh">也会讲编辑器集成——VS Code、Emacs、Neovim 三个；以及我们慢慢建起来的「评估模型、找出它最佳配置」的能力。乍一看，「到底该不该自己训模型」并不显然：训模型非常贵、非常耗时间，而且有一万种翻车方式。在座有多少人训过模型，或者试过在基础模型上做微调？</p></div></div>
+<h2 id="s1">先把任务定义清楚：从一句话到一份 diff</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>说服他们动手的是 Meta 的 CodeCompose 论文：为单一公司内部语言 Hack 专门微调，效果显著（Hack 本身还是用 OCaml 写的）</li><li>早期天真假设：把代码喂给现成模型，它就「认识我们的库」——不成立；必须让模型见到<strong>与测试时同形</strong>的样本</li><li>目标定义：给一句 prompt，产出可 apply、大概率能过类型检查、100 行以内的多文件 diff</li></ul></div>
+<div class="seg" id="seg-11"><span class="ts" data-slide="slide-slide04">[04:23 – 04:56]</span><div class="seg-body">
+<p class="en">Cool. We were more convinced after we read this paper. This is a paper from Meta about a project called CodeCompose. And in this paper, they detail the results fine-tuning a model specifically for use with Hack. Uh, Hack is actually pretty similar to OCaml, uh, not in its, like, syntax or function, but really just in the fact that it&#x27;s used primarily at one company and not really used much outside of that company, even though it&#x27;s open source. So... Oh, actually, a fun fact, Hack is implemented in OCaml. So I think that&#x27;s just, like, a total coincidence, but... [laughing]</p>
+<p class="zh">我们是读了这篇论文之后才更坚定的：Meta 的 CodeCompose，讲的是为一个内部语言 Hack 专门微调模型的效果。Hack 和 OCaml 其实很像——不是说语法或功能，而是它基本只在一家公司内部使用，外面即便开源也没什么人用。哦对，有个好玩的事实：Hack 本身就是用 OCaml 实现的，纯属巧合吧。</p></div></div>
+<div class="seg" id="seg-12"><span class="ts" data-slide="slide-slide05">[04:56 – 05:09]</span><div class="seg-body">
+<p class="en">Uh, we were pretty naive early on. We read this paper, and we decided that it would be really cool if we could, uh, replicate the results. We thought we would just take a model off the shelf, we would show it a bunch of our code, and then we would get back a model that, uh, worked like the original model but knew about our libraries and idioms. It turns out that&#x27;s just not how it works. Uh, it&#x27;s not that easy.</p>
+<p class="zh">早期我们挺天真的。读完论文就想复现结果：拿个现成模型，喂一堆我们的代码，然后指望得到「行为和原来一样、但懂我们库和写法」的模型。事实证明根本不是这么回事，没那么容易。</p></div></div>
+<figure class="slidecard" id="slide-slide05"><img loading="lazy" src="slides/slide05.webp" alt="slide"><figcaption class="slidecap"><p class="en">【05:34】Generate diffs from a prompt, potentially across multiple files, with a higher likelihood of applying and type checking, and under 100 lines.</p><p class="zh">「目标」：从一条 prompt 直接产出 diff，可跨多个文件，更容易被应用并通过类型检查，且控制在 100 行以内。</p></figcaption></figure>
+<div class="seg" id="seg-13"><span class="ts" data-slide="slide-slide05">[05:09 – 05:35]</span><div class="seg-body">
+<p class="en">In order to get good outcomes, you have to have the model see a bunch of examples that are in the shape of the type of question that you want to ask the model. So we needed to first create a goal, a thing that we wanted the model to be able to do. And in our, in our world, the goal that we came up with was this: We wanted to be able to generate diffs given a prompt. So what that means is we wanted ed-- a, a user inside of an editor to be able to write a description of what they wanted to happen, and then have the model suggest a potentially multi-file diff.</p>
+<p class="zh">想拿到好结果，你必须让模型看到<strong>和你将来要问的问题同形</strong>的样本。所以先得定义目标——我们定的是：给定一段 prompt，生成 diff。也就是说，用户在编辑器里描述自己想要什么，模型回一份可能跨多个文件的 diff。</p></div></div>
+<div class="seg" id="seg-14"><span class="ts" data-slide="slide-slide05">[05:35 – 05:51]</span><div class="seg-body">
+<p class="en">So maybe you wanna modify the test file, an .ml file, and an .mli, which is kind of like a header file. We wanted the diffs to apply cleanly, and we wanted them to have a good likelihood of type checking after they had been applied. And we were kinda targeting this range of up to one hundred lines as, uh, an i-ideal zone of what we thought LLMs would actually be capable of.</p>
+<p class="zh">可能同时要改测试文件、<code>.ml</code> 实现文件，还有 <code>.mli</code>——相当于头文件。我们要求 diff 能干净地应用上去，并且应用之后大概率能通过类型检查；规模上我们定了一百行以内，这是我们判断当时 LLM 真能做到的理想区间。</p></div></div>
+<figure class="slidecard" id="slide-slide06"><img loading="lazy" src="slides/slide06.webp" alt="slide"><figcaption class="slidecap"><p class="en">【06:09】A training example combining source files as context, a prompt to add a record field, and a code diff.</p><p class="zh">「上下文 + prompt + diff」：一条训练样本 = 模型可见的源文件 + 人类口吻的需求 + 完成它的 diff；关键是训练形态要贴合测试时的任务形态。</p></figcaption></figure>
+<div class="seg" id="seg-15"><span class="ts" data-slide="slide-slide05">[05:51 – 06:28]</span><div class="seg-body">
+<p class="en">And in order for that to work, we needed to collect data, like I was talking about before. We needed data of the training shape that looked just like the test shape. And this is what that shape looks like for this task. You need to be able to collect a bunch of examples of what context the model would have had beforehand, and then some prompt of what you want the model to do, written hopefully in the same way that a human would write it, and then some diff that would accomplish that goal. So context, prompt, diff, and we need a bunch of these examples.</p>
+<p class="zh">要做到这点就得收集数据——训练样本的形状必须和测试时一模一样。针对这个任务，形状是这样的：一堆「模型当时能看到的上下文」，加上一句「你想让它做什么」的 prompt（最好就是人类会写的那种说法），再加一份完成它的 diff。也就是：上下文、prompt、diff，而且要很多份。</p></div></div>
+<h2 id="s2">训练数据不在 Feature 里：工作区快照</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>Feature（≈PR）自带描述+diff，但描述是给人看的长文本，且动辄 500–1000 行，需要拆</li><li>Commit 更小，但在 Jane Street 只是「回滚检查点」，没有描述、也不是孤立改动</li><li>解法：每 20 秒给工作站拍快照并记构建状态；green→red→green 是孤立改动，red→green 是修错，构建报错 + 修复 diff 就是「从错误里恢复」的训练数据</li><li>描述用 LLM 写长版，再逐步压到人类水平（幻灯片用「三只小猪」演示压缩）</li></ul></div>
+<div class="seg" id="seg-16"><span class="ts" data-slide="slide-slide06">[06:28 – 06:54]</span><div class="seg-body">
+<p class="en">So how do we get these? How do we get these training examples? Kind of the first place to look is Features. Features is, I mentioned a code review system that we built internally. This is what it looks like. It&#x27;s called Iron. Uh, Features are very similar to pull requests. I think you can just, you know, swap that term in your head. And Features at first glance have exactly the data we want. On the Description tab, they have a human-written description of a change, and on the Diff tab, they have the code that accomplishes the goal of the developer.</p>
+<p class="zh">这些样本从哪来？第一反应是看 Feature。Feature 就是我刚说的自研代码评审系统（叫 Iron）里的东西，长得非常像 PR——你脑子里直接换成 PR 就行。乍看之下 Feature 里有我们要的全部数据：Description 页有人写的改动描述，Diff 页有实现目标的代码。</p></div></div>
+<figure class="slidecard" id="slide-slide07"><img loading="lazy" src="slides/slide07.webp" alt="slide"><figcaption class="slidecap"><p class="en">【07:07】A feature review screen labels the description as a prompt and points to the diff tab.</p><p class="zh">「能不能用 feature？」：feature 天生自带「人类写的描述 + diff」，但描述和编辑器 prompt 不是一回事，大 feature 还得先拆成小组件才能进训练。</p></figcaption></figure>
+<div class="seg" id="seg-17"><span class="ts" data-slide="slide-slide07">[06:54 – 07:19]</span><div class="seg-body">
+<p class="en">But on closer look, they&#x27;re not exactly what you want, right? The way that you write a feature description or a pull request description is really very different from what you might wanna say inside of an editor. So you&#x27;re not writing multiple paragraphs in the editor. You&#x27;re just saying something like, &quot;Fix that error that&#x27;s happening right now,&quot; and that&#x27;s just not how we write feature descriptions. Another problem with these features or pull requests is that they&#x27;re really large, right? Often it&#x27;s, uh, a feature is five hundred lines or a thousand lines. So in order to use it as training data, we would need to have an automated way to pull features apart into individual smaller components that we could train on.</p>
+<p class="zh">但仔细看就不对了。你写 Feature 描述（或 PR 描述）的方式，和你在编辑器里想说的话差别很大——在编辑器里没人写好几段，只会说「把这个报错修一下」；而 Feature 描述根本不是这么写的。另一个问题是它们太大了，一个 Feature 常常五百行、上千行。要拿它当训练数据，我们得先有办法把 Feature 自动拆成更小的组件。</p></div></div>
+<div class="seg" id="seg-18"><span class="ts" data-slide="slide-slide07">[07:19 – 08:08]</span><div class="seg-body">
+<p class="en">So we need smaller things than features. What are those? Well, maybe commits. Commits are smaller chunks than features. Uh, this is what a typical commit log looks like at Jane Street. So this is not like a git shortlog. This is literally just, like, an actual... I want you to look at this as an actual Git log. And where it says Summary Z, that&#x27;s my commit message. We don&#x27;t really use commits the same way that the rest of the world uses them. So we use commits mostly as checkpoints between different parts, parts of a development cycle that you might wanna revert back to. Commits don&#x27;t have a description, and they also have the same problem in that they&#x27;re not isolated changes. They&#x27;re, they&#x27;re a collection of changes.</p>
+<p class="zh">那就需要比 Feature 更小的东西。是什么？可能是 commit——它比 Feature 小。这是我们这儿典型的 commit log 长这样：不是 git shortlog，就是一条条原始记录，「Summary Z」那句就是我的 commit message。我们其实不怎么按外面那套方式用 commit：在我们这儿，commit 主要是开发周期里不同阶段之间的<strong>检查点</strong>，方便回滚。commit 没有描述，而且同样不是孤立改动——它是一堆改动的集合。</p></div></div>
+<div class="seg" id="seg-19"><span class="ts" data-slide="slide-slide08">[08:08 – 08:35]</span><div class="seg-body">
+<p class="en">What we actually ended up with was a approach called workspace snapshotting. And the way that that works is we take snapshots of developer workstations throughout the workday. So you can think like every twenty seconds, we just take a snapshot of what the developer&#x27;s doing. And as we take the snapshots, we also take snapshots of the build status. So as the build that&#x27;s running on the box, we can see what the error is or whether the build is green. And we can kinda notice these little patterns. If you have a green to red to green, that often corresponds to a place where a developer has made an isolated change, right?</p>
+<p class="zh">最后我们做的方式叫「工作区快照」（workspace snapshotting）：在整个工作日里不断给开发者的工作站拍快照，可以理解成每二十秒拍一张，记录他当时在做什么。拍快照的同时也记录构建状态——机器上跑着构建，所以我们能看到报错内容，或者构建是不是绿的。于是就能看出一些模式：如果是「绿→红→绿」，往往对应开发者完成了一次<strong>孤立改动</strong>。</p></div></div>
+<figure class="slidecard" id="slide-slide08"><img loading="lazy" src="slides/slide08.webp" alt="slide"><figcaption class="slidecap"><p class="en">【08:52】Green and red snapshot boxes with arrows marking an isolated change and a fix.</p><p class="zh">「工作区快照」：绿→红→绿可标记一次孤立改动，红→绿可标记一次修复；构建报错与修复 diff 本身就是「从错误中恢复」的免费训练数据。</p></figcaption></figure>
+<div class="seg" id="seg-20"><span class="ts" data-slide="slide-slide08">[08:35 – 08:57]</span><div class="seg-body">
+<p class="en">You start writing some code, you break the build, and then you get it back to green, and that&#x27;s how you make a change. Maybe this one, the red to green, this is a place where the developer encountered an error, whether that&#x27;s a type error or a compilation error, and then they fixed it. So if we capture the build error at the red state and then the diff from red to green, we can use that as training data to help the model be able to recover from mistakes.</p>
+<p class="zh">你开始写代码、把构建弄红，再把它修回绿——这就是一次改动的全过程。而「红→绿」这一段，说明开发者遇到了错误（类型错误也好、编译错误也好），然后修好了。所以我们把红色状态下的构建报错，加上从红到绿的 diff，一起收下来，就是教模型「从错误里恢复」的训练数据。</p></div></div>
+<figure class="slidecard" id="slide-slide09"><img loading="lazy" src="slides/slide09.webp" alt="slide"><figcaption class="slidecap"><p class="en">【09:08】Six increasingly short summaries of the three little pigs, ending with “Brick wins.”</p><p class="zh">「三只小猪」的六段递进摘要：从完整故事一路压到「砖头赢了」，示意用 LLM 起草详细变更描述、再压缩到人类书写长度。</p></figcaption></figure>
+<div class="seg" id="seg-21"><span class="ts" data-slide="slide-slide08">[08:57 – 09:25]</span><div class="seg-body">
+<p class="en">The next thing we need is a description, and the way that we did that, we just used a large language model. So we had a large language model write a really detailed description of a change in, in as much words as it possibly could, and then we just kept filtering it down until it was something that was around the right level of what a human would write.</p>
+<p class="zh">接下来需要「描述」。我们的做法很直接：让大模型先尽可能详细地写一份改动描述，然后不断压缩、过滤，直到长度和表达都接近人类会写的水准。</p></div></div>
+<h2 id="s3">描述、好代码，与 RL 的靶子</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>监督数据只是一半，另一半是 RL：让模型对齐「人类认为的好代码」</li><li>好代码三级标准：能过 parser → 能过类型检查 → 能编译并通过测试（金标准）</li><li>金标准可直接判定，所以 RL 可以建立在「可验证任务」上</li></ul></div>
+<div class="seg" id="seg-22"><span class="ts" data-slide="slide-slide09">[09:25 – 09:45]</span><div class="seg-body">
+<p class="en">So now we have this training data, and training data is kind of only half the picture of training a model. So you, you have the, the supervised training data, and then you need to do the second part, which is the reinforcement learning. This is really where models get a lot of their power, right? We, we align the model&#x27;s ability to what humans think is actually good code. So what is good code? I guess on the surface, good code is, I mean, it&#x27;s, it&#x27;s code. It has to parse as code, meaning if a piece of code doesn&#x27;t go through the OCaml parser and come out with a green status, that is, that is not good code [chuckles] I would say by most definitions.</p>
+<p class="zh">训练数据到手，但这只是训练的一半。一半是监督数据，另一半是强化学习——模型的能力很大程度上来自这里：把模型的行为对齐到「人类认为的好代码」。那什么叫好代码？表面上，它首先是代码：得能过 parser。一段代码如果过不了 OCaml 的解析器，按大多数定义来说就不算好代码。</p></div></div>
+<div class="seg" id="seg-23"><span class="ts" data-slide="slide-slide09">[09:45 – 10:14]</span><div class="seg-body">
+<p class="en">Uh, good code in OCaml, because it&#x27;s statically typed, is code that type checks. So we wanna have good code be code that when it is applied on top of a, a base revision, can go through the type checker, and the type checker agrees that the code is valid. And of course, the, the gold standard is that good code is code that compiles and passes tests. So ideally, in, during the reinforcement learning phase of a model, you could give the model a bunch of tasks that are, like, verifiable. We have the model perform some, some edit, and then we check whether or not it actually passes the test when applied to the code.</p>
+<p class="zh">第二级：OCaml 是静态类型语言，所以好代码还得能过类型检查——把改动应用到某个基线版本上，类型检查器认可它是合法的。第三级是金标准：能编译、并且通过测试。所以在 RL 阶段，理想情况是给模型一堆<strong>可验证</strong>的任务：让它做一次编辑，然后检查应用之后测试到底过不过。</p></div></div>
+<h2 id="s4">同一个装置两用：CES 既训练也评估</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>Code Evaluation Service（CES）：预先热好一个绿色构建，工人不停把 diff 应用上去，把红/绿结果回传给奖励函数，然后 reset</li><li>连续用几个月，模型就被对齐到「写能编译、能过测试的代码」</li><li>关键洞察：同一套装置留出一部分 RL 数据，就是评估装置</li></ul></div>
+<figure class="slidecard" id="slide-slide10"><img loading="lazy" src="slides/slide10.webp" alt="slide"><figcaption class="slidecap"><p class="en">【10:23】Slide lists parsing as valid code, type checking, and compiling and passing tests.</p><p class="zh">「什么是好代码」：能解析为合法代码 → 通过类型检查 → 编译并通过测试；强化学习正好可以对着这些可验证信号打分。</p></figcaption></figure>
+<figure class="slidecard" id="slide-slide11"><img loading="lazy" src="slides/slide11.webp" alt="slide"><figcaption class="slidecap"><p class="en">【10:35】A pre-warmed build receives a diff, waits to stabilize, and returns build status to a reward function; the workflow then resets.</p><p class="zh">「代码评估工作流」：预热好的构建接收 diff → 等状态稳定 → 把构建状态回传给 reward function → RESET，等下一个 diff。</p></figcaption></figure>
+<div class="seg" id="seg-24"><span class="ts" data-slide="slide-slide11">[10:34 – 11:00]</span><div class="seg-body">
+<p class="en">So we did that. Uh, we&#x27;ve done this as part of our, our training cycle, and we built this thing that is called, uh, CES. It&#x27;s the Code Evaluation Service. You can think of it kinda like a build service, except with a slight modification to make it much faster, and that&#x27;s that first we pre-warm a build. It sits at a, a revision and is green, and then we have these workers that all day just take diffs from the model, they apply them, and then we determine whether the build status turns red or green, and then we report that error or, or success back up to the reward function.</p>
+<p class="zh">我们真做了，也接进了训练循环，这个东西叫 CES——Code Evaluation Service。可以把它理解成构建服务，但做了一点改动让它快得多：先预热一个构建，让它停在某个修订上、状态是绿的；然后一群 worker 一天到晚把模型产出的 diff 应用上去，看构建变成红还是绿，再把失败或成功回传给奖励函数。</p></div></div>
+<div class="seg" id="seg-25"><span class="ts" data-slide="slide-slide11">[11:00 – 11:19]</span><div class="seg-body">
+<p class="en">And through continued use of this service over the course of, like, months, we&#x27;re able to better align the model to write code that actually does compile and pass tests. It turns out this exact same setup is the one that you would want for evaluation. So if you just hold out some of the RL data, you can also use it to evaluate model&#x27;s ability to write code.</p>
+<p class="zh">这么连着跑几个月，模型就被对齐得越来越会写「真能编译、真能过测试」的代码。有意思的是，同一套装置恰好就是评估需要的装置——只要留出一部分 RL 数据不用，就能拿它评估模型写代码的能力。</p></div></div>
+<div class="seg" id="seg-26"><span class="ts" data-slide="slide-slide12">[11:19 – 11:28]</span><div class="seg-body">
+<p class="en">Kinda looks like this. You give the model a problem, you let it write some code, and then you evaluate whether or not the code that it writes actually works.</p>
+<p class="zh">大致是这样：给模型一个问题，让它写代码，然后评估它写的东西到底能不能用。</p></div></div>
+<h2 id="s5">「我明天再做」：训练会以最搞笑的方式失败</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>他们训过一个代码评审模型，投入几个月，第一次上生产时模型回了句「嗯，我明天再做」</li><li>原因不神秘：训练语料全是人类示例，而人类确实会说「我明天再弄」</li><li>所以有意义的评估是底线——否则时间与钱都打水漂</li><li>但模型最终的真考题是：人用不用</li></ul></div>
+<figure class="slidecard" id="slide-slide12"><img loading="lazy" src="slides/slide12.webp" alt="slide"><figcaption class="slidecap"><p class="en">【11:32】Give the model a problem, let it write code, and evaluate whether the code passes tests.</p><p class="zh">「熟能生巧」：留出一部分 RL 数据做评估 —— 给模型一道题，让它写代码，再看代码能否通过测试。</p></figcaption></figure>
+<div class="seg" id="seg-27"><span class="ts" data-slide="slide-slide12">[11:28 – 12:13]</span><div class="seg-body">
+<p class="en">And training is hard, and it can have kind of, uh, catastrophic but hilarious results. So at, at one point, we were training a code review model, and this is a totally separate model, but the idea was we wanna be able to give some code to this model and have it do a first pass of code review just like a human would do to try to save some of the toil of, of code review. We trained this model, we put a bunch of data into it, we worked on it for months, we were real excited, and we put our first code in for, uh, for code review through the automated agent. It spun for a bit, and it came back with something along the lines of, &quot;Mm, I&#x27;ll do it tomorrow.&quot;</p>
+<p class="zh">训练很难，而且会以灾难性但非常好笑的方式失败。有段时间我们在训一个代码评审模型——完全是另一个模型——想法是把代码丢给它，让它像人一样做第一轮评审，省掉一些评审的苦活。我们训了很久、灌了很多数据、干了几个月，特别兴奋，然后把第一段代码交给这个自动 agent 去评审。它转了一会儿，回来一句：「嗯，我明天再做吧。」</p></div></div>
+<div class="seg" id="seg-28"><span class="ts" data-slide="slide-slide12">[12:13 – 12:32]</span><div class="seg-body">
+<p class="en">And [laughs] like, of course, it did that because it&#x27;s trained on a bunch of human examples, and humans write things like, &quot;I&#x27;ll do things tomo- or I&#x27;ll do this tomorrow.&quot; Uh, so it&#x27;s, it&#x27;s, you know, not very surprising. So having evaluations that are meaningful is kind of a cornerstone of making sure that models don&#x27;t go off the rails like this, and you don&#x27;t waste a bunch of your time and money. In the end though, the real test of models is whether or not they work for humans. So I&#x27;m gonna talk a little bit about the editor integrations that we&#x27;ve built to expose these models to developers at Jane Street.</p>
+<p class="zh">当然会这样——它是在一堆人类示例上训出来的，而人类真的会写「我明天再弄」。所以一点也不奇怪。也正因如此，<strong>有意义的评估</strong>是防止模型这样跑偏、防止你白烧时间和钱的基石。不过说到底，模型的终考是：人到底用不用。接下来讲讲我们为了让 Jane Street 的开发者用上这些模型而做的编辑器集成。</p></div></div>
+<h2 id="s6">AIDE：把智能集中在一处，编辑器只留薄薄一层</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>三条原则：不要为三个编辑器写三遍（上下文构建、prompt 策略只写一次）、保持灵活（可换模型/换策略）、能收指标（延迟、diff 应用率）</li><li>架构：LLM ↔ AIDE（sidecar，跑在开发者机器上，管 prompt/上下文/构建状态）↔ 每个编辑器的极薄适配层</li><li>好处：改 AIDE 只需重启服务，不必求人重启编辑器</li></ul></div>
+<div class="seg" id="seg-29"><span class="ts" data-slide="slide-slide13">[12:32 – 12:54]</span><div class="seg-body">
+<p class="en">Kind of when we were starting building these integrations, we had three ideas in mind. The first idea was, wow, we support three editors. We have Neovim, VS Code, and Emacs, and we really don&#x27;t wanna write the same thing three times. So ideally, we don&#x27;t wanna write all the same context building strategies and all of the same prompting strategies. We wanna just write it once.</p>
+<p class="zh">开始做集成时我们有三个想法。第一：我们要支持三个编辑器——Neovim、VS Code、Emacs，而绝不想把同样的东西写三遍。也就是说，上下文怎么拼、prompt 怎么构造，这些策略只想写一次。</p></div></div>
+<figure class="slidecard" id="slide-slide13"><img loading="lazy" src="slides/slide13.webp" alt="slide"><figcaption class="slidecap"><p class="en">【13:02】Avoid building the same thing multiple times and maintain flexibility.</p><p class="zh">「编辑器设计原则」：不要为同一件事重复造三遍，同时保留随时换模型、换 prompt 策略的灵活性。</p></figcaption></figure>
+<div class="seg" id="seg-30"><span class="ts" data-slide="slide-slide13">[12:54 – 13:18]</span><div class="seg-body">
+<p class="en">The second is that we wanted to maintain flexibility, so we had a model that we were using at the time, uh, that was not a fine-tuned model. We were pretty convinced that a fine-tuned model was in our future. We wanted the ability to do things like swap the model or swap the prompting strategy out. And last, we wanted to be able to collect metrics. So in a developer, uh, in their, in their editor, developers care about latency, and they care about whether or not the diffs actually apply. So we wanted to get kind of on-the-ground, real experience of whether or not the diffs really were meaningful for people.</p>
+<p class="zh">第二：保持灵活。当时用的还不是微调模型，但我们相信微调模型是未来，所以希望能随时换模型、换 prompt 策略。第三：能收指标。开发者在编辑器里最在意延迟，以及 diff 到底能不能应用成功——我们想拿到一线真实反馈，确认 diff 对人真有用。</p></div></div>
+<figure class="slidecard" id="slide-slide14"><img loading="lazy" src="slides/slide14.webp" alt="slide"><figcaption class="slidecap"><p class="en">【13:33】LLMs connect to AIDE on the user&#x27;s machine, which connects to Emacs, Neovim, and VS Code.</p><p class="zh">「AIDE 架构」：LLM 连到开发者机器上的 AIDE，AIDE 再连到 Emacs / Neovim / VS Code 各自的薄适配层。</p></figcaption></figure>
+<div class="seg" id="seg-31"><span class="ts" data-slide="slide-slide14">[13:18 – 13:51]</span><div class="seg-body">
+<p class="en">This is the simplified version of the architecture that we settled on for this service, the AI development environment. Essentially, you have LLMs on one side, and then AIDE handles all of the, uh, ability to construct prompts and to construct context and to see the build status, and then we are able to just write these really thin lo- layers on top of AIDE, uh, for each of the individual editors.</p>
+<p class="zh">这是我们最终定下的简化架构：AI 开发环境（AIDE）。一边是大模型，AIDE 负责拼 prompt、拼上下文、读取构建状态；然后我们在 AIDE 之上，给每个编辑器写一层薄到几乎只是一层壳的适配。</p></div></div>
+<div class="seg" id="seg-32"><span class="ts" data-slide="slide-slide14">[13:51 – 14:16]</span><div class="seg-body">
+<p class="en">And what&#x27;s really neat about this is that Aid sits as a sidecar application on the developer&#x27;s machine, which means that we w- when, when we wanna make changes to AIDE, we don&#x27;t have to make changes to the individual editors and hope that people restart their editors. We can just restart the AIDE service on all of the boxes. So we restart AIDE, and then everyone gets the most recent copy.</p>
+<p class="zh">很妙的一点是：AIDE 以 sidecar 的形式跑在开发者本机上。这意味着要改 AIDE 时，我们不需要动各个编辑器的插件、也不用祈祷大家会去重启编辑器——只要把所有机器上的 AIDE 服务重启一遍，所有人就都拿到最新版本。</p></div></div>
+<h2 id="s7">同一个内核，两种编辑器形态</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>VS Code：侧栏形态，像 Copilot，但返回多文件 diff，可视化排版</li><li>Emacs：不改变习惯——把 AIDE 做成 markdown buffer，文本里可自由移动、复制，用快捷键在底部追加内容，<code>C-c C-v</code> 应用、<code>C-c C-u</code> 回滚</li><li>可插拔：换模型、改上下文、加编辑器、加领域工具；还能 50/50 分流做 A/B，比接受率</li></ul></div>
+<figure class="slidecard" id="slide-slide15"><img loading="lazy" src="slides/slide15.webp" alt="slide"><figcaption class="slidecap"><p class="en">【14:17】AIDE generates a Fibonacci function, an expect test, and an interface declaration in VS Code.</p><p class="zh">「VS Code 里的 AIDE」：一次 fibonacci 请求返回跨文件 diff —— file.ml 里的 OCaml 函数与 expect test，加上 file.mli 的接口声明。</p></figcaption></figure>
+<div class="seg" id="seg-33"><span class="ts" data-slide="slide-slide15">[14:16 – 14:27]</span><div class="seg-body">
+<p class="en">Uh, this is an example of AIDE working inside of VS Code. So this is the sidebar in VS Code, very similar to something like Copilot, except this thing allows you to, uh, ask for it and get back multi-file diffs. Uh, and you can see it kinda looks like what you&#x27;d expect in VS Code. It&#x27;s, it&#x27;s, you know, a visual interface that lays things out really nicely.</p>
+<p class="zh">这是 AIDE 在 VS Code 里的样子：侧边栏，非常像 Copilot，区别是它能返回跨多个文件的 diff。看起来就是你在 VS Code 里期待的那种视觉化界面，排版很舒服。</p></div></div>
+<figure class="slidecard" id="slide-slide16"><img loading="lazy" src="slides/slide16.webp" alt="slide"><figcaption class="slidecap"><p class="en">【14:34】An Emacs buffer shows an AIDE request and a proposed Fibonacci code diff.</p><p class="zh">「Emacs 里的 AIDE」：请求与 diff 都摊在一个 Markdown buffer 里，文本可正常浏览复制，再用快捷键应用或回滚。</p></figcaption></figure>
+<div class="seg" id="seg-34"><span class="ts" data-slide="slide-slide16">[14:27 – 14:44]</span><div class="seg-body">
+<p class="en">This is what we built in Emacs though. So in Emacs, developers are used to working in text buffers. They move around files. They wanna be able to copy things the normal way that they copy things. So we actually built the AIDE experience in Emacs into a markdown buffer. So users can move around inside this markdown buffer, they can ask questions, and then there are key binds that essentially append extra content to the bottom of the markdown buffer.</p>
+<p class="zh">而 Emacs 里我们做的是另一套。Emacs 用户习惯在文本 buffer 里工作、在文件间移动，用自己惯用的方式复制粘贴。所以我们把 AIDE 做成了一个 markdown buffer：用户在这个 buffer 里自由移动、提问，再用快捷键把新内容追加到 buffer 底部。</p></div></div>
+<figure class="slidecard" id="slide-slide17"><img loading="lazy" src="slides/slide17.webp" alt="slide"><figcaption class="slidecap"><p class="en">【14:57】AIDE Pluggability title slide with the presenter in an inset.</p><p class="zh">「AIDE 的可插拔性」：可换模型、可改上下文构建、可接新编辑器与领域工具；这些工具一次接入，所有编辑器都能用。</p></figcaption></figure>
+<div class="seg" id="seg-35"><span class="ts" data-slide="slide-slide16">[14:44 – 15:08]</span><div class="seg-body">
+<p class="en">AIDE&#x27;s architecture lets us plug various pieces in and out, like I mentioned. Uh, so we can swap in new models. We can, uh, make changes to the context building. We can add support for new editors, which I think probably sounds far-fetched, but we&#x27;re-- this is something we&#x27;re actually just doing right now. Uh, and we can even add domain-specific tools. So different areas of the company can supply tools that are available inside of the editors, and they kind of end up in all the editors without having to write individual integrations.</p>
+<p class="zh">这套架构让各种部件都能插拔：换新模型、改上下文构建方式、接入新编辑器——听起来有点远，但我们眼下就正在做；甚至能加领域专用工具。公司不同部门提供的工具可以直接出现在编辑器里，而且<strong>在所有编辑器里都能用</strong>，不需要各写一份集成。</p></div></div>
+<div class="seg" id="seg-36"><span class="ts" data-slide="slide-slide17">[15:08 – 15:38]</span><div class="seg-body">
+<p class="en">AIDE also allows us to A/B test different approaches, so we can do something like send fifty percent of the company to one model and fifty percent to another and then determine which one gets the higher acceptance rate. AIDE is kind of a, an investment that pays off over time. Every time something changes in large language models, we&#x27;re able to change it in one place downstream of the editors and then have it available everywhere.</p>
+<p class="zh">AIDE 还让我们能做 A/B：比如把公司一半人分到一个模型、另一半分到另一个模型，看哪个接受率更高。AIDE 是一笔随时间回报的投资：大模型这边每有什么变化，我们只在编辑器下游的那一处改动，就能让所有地方都生效。</p></div></div>
+<h2 id="s8">收尾：AIDE 是随时间回报的投资</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>变化发生得很频繁，所以要随时准备好</li><li>同一套思路正在复用到 RAG、大规模多 agent 工作流、推理模型</li><li>不变的三件事：保持可插拔、打好地基、让公司其他人往上加领域工具</li></ul></div>
+<div class="seg" id="seg-37"><span class="ts" data-slide="slide-slide17">[15:38 – 16:12]</span><div class="seg-body">
+<p class="en">And things change, like, really often, and we need to be ready, uh, when things change. What I, what I&#x27;ve had time to show you today is only a small portion of what my team is doing. Uh, we&#x27;ve got a lot of other things going on, so we&#x27;re finding new ways to apply RAG inside of the editors. We&#x27;re applying similar approaches to what you&#x27;ve seen here to large scale, uh, multi-agent workflows. We are working with reasoning models more and more. But the approach is the same through all of these. We keep things pluggable. We lay a strong foundation to build on top of, and we build the ways for the rest of the company to add to our experience by adding more domain-specific tooling on top of it.</p>
+<p class="zh">这个领域变得非常频繁，我们必须随时准备好。今天展示的只是我团队在做的一小部分：我们还在摸索把 RAG 用进编辑器、把这套方法用到大规模多 agent 工作流上，也越来越多地用推理模型。但所有这些东西的方法是一致的——保持可插拔、打好能往上盖的地基、并且给公司其他人留出「往上加领域工具」的路。</p></div></div>
+<div class="seg" id="seg-38"><span class="ts" data-slide="slide-slide17">[16:12 – 16:30]</span><div class="seg-body">
+<p class="en">Uh, if you think what I&#x27;ve said is interesting and you wanna talk more about this, I would love to hear from you. You can just find me outside, and thank you for your time. [upbeat music]</p>
+<p class="zh">如果你觉得这些有意思、想再聊聊，我很乐意听——散会后在外面就能找到我。谢谢大家的时间。</p></div></div></main></div><div class="pagelinks"><a class="btn" href="index.html">← 返回本集总结分析</a> <a class="btn ghost" href="../../index.html">全部视频</a></div><section class="relwrap"><h2>📚 更多收藏</h2><div class="relgrid"><a class="relcard" href="../lauren-tan-all-code-is-slop/index.html"><div class="rw"><img loading="lazy" src="../lauren-tan-all-code-is-slop/cover.jpg" alt=""></div><div class="rb"><div class="rs">AI Engineer · YouTube（Lauren Tan / @poteto，SpaceXSI · Grok Bot 团队）</div><div class="rt">所有代码都是垃圾（除了我写的）：把 slop 变成金子的工程方法论</div></div></a><a class="relcard" href="../learning-goals-teaching-ai/index.html"><div class="rw"><img loading="lazy" src="https://img.youtube.com/vi/qN6OM1IzjIE/hqdefault.jpg" alt=""></div><div class="rb"><div class="rs">Signals and Threads · Jane Street · YouTube</div><div class="rt">当 LLM 能做掉那道练习题：Jane Street 如何重写「教人写代码」</div></div></a><a class="relcard" href="../janestreet-casale-chat-rfq-hiring/index.html"><div class="rw"><img loading="lazy" src="../janestreet-casale-chat-rfq-hiring/cover.jpg" alt=""></div><div class="rb"><div class="rs">Signals &amp; Threads · Jane Street · YouTube</div><div class="rt">Jane Street：聊出来的交易 —— Chat 转 RFQ、LLM 落地与「让尖才发光」的招聘</div></div></a><a class="relcard" href="../janestreet-signal-in-noise-ml/index.html"><div class="rw"><img loading="lazy" src="../janestreet-signal-in-noise-ml/cover.jpg" alt=""></div><div class="rb"><div class="rs">Signals and Threads · Jane Street · YouTube</div><div class="rt">Jane Street：在噪声里寻找信号</div></div></a></div></section><footer>本站点由 WorkBuddy 自动整理 · 英文为 Whisper 语音识别、中文为机器翻译并经专有名词校对，仅供学习与参考。</footer></div><div id="wbTop" class="fabwrap"><a class="fab" href="../../index.html" aria-label="返回主页">↩ 返回主页</a><button class="fab" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到顶部">↑ 回到顶部</button></div><script>
+function wbToggleTheme(){var h=document.documentElement;var c=h.getAttribute('data-theme');var n=c==='dark'?'light':'dark';h.setAttribute('data-theme',n);try{localStorage.setItem('wb_theme',n);}catch(e){}wbThemeIcon();}
+function wbThemeIcon(){var b=document.getElementById('wbThemeBtn');if(!b)return;var c=document.documentElement.getAttribute('data-theme');b.textContent=c==='dark'?'☀':'☾';}
+function wbCopyLink(){var u=location.href;var done=function(){wbToast('链接已复制到剪贴板');};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){wbFallbackCopy(u,done);});}else{wbFallbackCopy(u,done);}}
+function wbFallbackCopy(u,done){var t=document.createElement('textarea');t.value=u;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(t);done();}
+function wbToast(msg){var el=document.getElementById('wbToast');if(!el)return;el.textContent=msg;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('show');},1900);}
+function wbGoSlide(name){var el=document.getElementById(name);if(!el)return;el.scrollIntoView({behavior:'smooth',block:'center'});}
+wbThemeIcon();
+var wbBar=document.getElementById('wbProgress');
+if(wbBar){var wbUpd=function(){var d=document.documentElement;var s=d.scrollTop,mx=d.scrollHeight-d.clientHeight;wbBar.style.width=(mx>0?(s/mx*100):0)+'%';};window.addEventListener('scroll',wbUpd,{passive:true});wbUpd();}
+var wbTop=document.getElementById('wbTop');
+if(wbTop){var wbTopUp=function(){if(window.scrollY>600)wbTop.classList.add('show');else wbTop.classList.remove('show');};window.addEventListener('scroll',wbTopUp,{passive:true});wbTopUp();}
+</script><script>
+var WB_KW=["AI Engineer", "John Crepezzi", "Jane Street", "AI Assistance", "OCaml", "Mercurial", "monorepo", "Emacs", "Neovim", "VS Code", "AIDE", "AI development environment", "sidecar", "自定义模型", "diff generation", "apply rate", "type check", "100 行", "workspace snapshotting", "工作区快照", "reward function", "Code Evaluation Service", "CES", "pre-warm build", "强化学习", "RL", "可验证奖励", "progressive summarization", "三只小猪", "description 压缩", "feature 拆分", "acceptance rate", "A/B 测试", "pluggability", "开发者工具", "评测集", "同分布"];
+function wbEscape(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\\\$&');}
+function wbHighlight(){var bodies=document.querySelectorAll('.seg-body');
+  WB_KW.forEach(function(raw){var re=new RegExp('('+wbEscape(raw)+')','gi');
+    bodies.forEach(function(b){var w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT,null,false);
+      var nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+      nodes.forEach(function(tn){var s=tn.nodeValue;if(!re.test(s))return;re.lastIndex=0;var frag=document.createDocumentFragment();var last=0,m;
+        while((m=re.exec(s))){if(m.index>last)frag.appendChild(document.createTextNode(s.slice(last,m.index)));
+          var mk=document.createElement('mark');mk.className='kw';mk.textContent=m[0];frag.appendChild(mk);last=m.index+m[0].length;}
+        if(last<s.length)frag.appendChild(document.createTextNode(s.slice(last)));tn.parentNode.replaceChild(frag,tn);});});});}
+function wbToggleKw(){var b=document.body;var on=b.classList.toggle('no-kw');
+  document.querySelector('.kwbar .toggle').textContent=on?'显示高亮':'隐藏高亮';}
+function wbJumpKw(el){var k=el.textContent;wbHighlight();var marks=document.querySelectorAll('mark.kw');
+  for(var i=0;i<marks.length;i++){if(marks[i].textContent===k){marks[i].scrollIntoView({behavior:'smooth',block:'center'});break;}}
+  if(document.body.classList.contains('no-kw'))wbToggleKw();}
+wbHighlight();
+</script><script>
+function wbLang(l){document.body.classList.toggle('lang-zh',l==='zh');document.body.classList.toggle('lang-en',l==='en');
+  document.querySelectorAll('.seg-toggle .tbtn').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-lang')===l);});wbTCount();}
+function wbTFilter(){wbTCount();}
+function wbTCount(){var q=(document.getElementById('wbTSearch')?document.getElementById('wbTSearch').value:'').trim().toLowerCase();
+  var segs=document.querySelectorAll('.seg');var n=0;
+  segs.forEach(function(s){var txt=s.textContent.toLowerCase();var hit=!q||txt.indexOf(q)>=0;s.style.display=hit?'':'none';if(hit)n++;});
+  var c=document.getElementById('wbTCount');if(c)c.textContent=n+' / '+segs.length+' 段';}
+wbTCount();
+</script><script>
+function wbTocSpy(){var links=[].slice.call(document.querySelectorAll('nav.toc a'));if(!links.length)return;var map={};links.forEach(function(a){var h=(a.getAttribute('href')||'').replace(/^#/,'');if(h)map[h]=a;});var heads=[].slice.call(document.querySelectorAll('main.content h2[id],main.content h3[id]'));if(!heads.length)return;function upd(){var y=window.scrollY+150,cur=heads[0].id;for(var i=0;i<heads.length;i++){if(heads[i].offsetTop<=y)cur=heads[i].id;}links.forEach(function(a){a.classList.remove('active');});if(map[cur])map[cur].classList.add('active');}window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd,{passive:true});upd();}
+wbTocSpy();
+</script><div id='wbToast'></div></body></html>
