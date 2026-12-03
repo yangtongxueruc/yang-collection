@@ -1,0 +1,445 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>你的公司没有自己的模型：把机构记忆做成带日期的状态估计器，而不是搜索引擎 · 总结分析</title><meta name='description' content='RAG 为什么不够？因为它检索的是文本，而世界模型要维护的是「当前为真的信念状态」。Citadel Securities 把机器人学的状态估计器搬进企业记忆：信念随证据衰减、随观测收缩，每条声称都带 as_of 与 moved，每个信源都带 last_tried / last_ok / unseen 三个字段——所以「读不到」不会被当成「零」，五个月前的绿灯也不会被当成今天的绿灯。他们把这件事滚了三年、记录冻结不回改，因此能做回测：被 agent 打 flag 的绿色项目，下一期真的转黄或转红的比例是 18% 对 10%（每 100 个项目计），讲者口述为「约两倍」，图表实为 1.8 倍。而全公司一半的交付日期在两个月内就会变，其中 90% 变得更晚——这是「每个事实都有半衰期」的量化依据。'><meta property='og:title' content='你的公司没有自己的模型：把机构记忆做成带日期的状态估计器，而不是搜索引擎 · 总结分析'><meta property='og:description' content='RAG 为什么不够？因为它检索的是文本，而世界模型要维护的是「当前为真的信念状态」。Citadel Securities 把机器人学的状态估计器搬进企业记忆：信念随证据衰减、随观测收缩，每条声称都带 as_of 与 moved，每个信源都带 last_tried / last_ok / unseen 三个字段——所以「读不到」不会被当成「零」，五个月前的绿灯也不会被当成今天的绿灯。他们把这件事滚了三年、记录冻结不回改，因此能做回测：被 agent 打 flag 的绿色项目，下一期真的转黄或转红的比例是 18% 对 10%（每 100 个项目计），讲者口述为「约两倍」，图表实为 1.8 倍。而全公司一半的交付日期在两个月内就会变，其中 90% 变得更晚——这是「每个事实都有半衰期」的量化依据。'><meta property='og:type' content='website'><meta property='og:image' content='https://yangtongxueruc.github.io/yang-collection/ep/company-has-no-model/cover.jpg'><meta name='twitter:card' content='summary_large_image'><link rel='canonical' href='https://yangtongxueruc.github.io/yang-collection'><link rel='preconnect' href='https://fonts.googleapis.cn' crossorigin><link href='https://fonts.googleapis.cn/css2?family=Ubuntu:wght@400;500;700;800&display=swap' rel='stylesheet'><style>
+:root{
+  --bg:#f4f3f0; --surface:#ffffff; --surface-2:#f1f3f6;
+  --ink:#16181d; --ink-2:#3a3e47; --muted:#6b7280;
+  --line:#e5e8ec; --line-soft:#eef0f3;
+  --accent:#2f5fff; --accent-ink:#ffffff; --accent-soft:rgba(47,95,255,.10);
+  --teal:#0e9f9a; --amber:#b4730a;
+  --mark:#ffe08a; --mark-ink:#3a2c00;
+  --shadow-sm:0 1px 2px rgba(22,24,29,.05);
+  --shadow:0 1px 2px rgba(22,24,29,.04),0 12px 30px rgba(22,24,29,.07);
+  --shadow-lg:0 20px 50px rgba(22,24,29,.12);
+  --radius:18px; --radius-sm:12px;
+  --serif:"Iowan Old Style","Palatino Linotype",Georgia,"Songti SC","SimSun",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Helvetica,Arial,sans-serif;
+  --mono:"SFMono-Regular",ui-monospace,Menlo,Consolas,monospace;
+  --maxw:1200px;
+  --title-font:"Ubuntu",var(--sans);
+  --ease:cubic-bezier(.2,.7,.3,1);
+}
+[data-theme="dark"]{
+  --bg:#0b0e14; --surface:#12151b; --surface-2:#161a21;
+  --ink:#eceef2; --ink-2:#c8ccd4; --muted:#9aa3b2;
+  --line:#232833; --line-soft:#1c2029;
+  --accent:#6f8dff; --accent-ink:#0c0d10; --accent-soft:rgba(111,141,255,.16);
+  --teal:#34d6c8; --amber:#e0a64b;
+  --mark:#7a5b12; --mark-ink:#ffe9b0;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 30px rgba(0,0,0,.4);
+  --shadow-lg:0 20px 50px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:16.5px;line-height:1.8;-webkit-font-smoothing:antialiased;
+  transition:background .3s ease,color .3s ease}
+img{max-width:100%}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.ecard:focus-visible{outline-offset:3px}
+
+#wbProgress{position:fixed;top:0;left:0;height:3px;width:0;z-index:50;
+  background:linear-gradient(90deg,var(--accent),var(--teal));transition:width .1s linear}
+
+.topnav{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;
+  padding:12px 26px;background:color-mix(in srgb,var(--surface) 82%,transparent);
+  backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);
+  border-bottom:1px solid var(--line)}
+.topnav .brand{display:flex;align-items:center;gap:9px;color:var(--ink);font-weight:700;font-size:15px;text-decoration:none}
+.topnav .brand .mark{width:22px;height:22px;border-radius:7px;
+  background:linear-gradient(135deg,var(--accent),var(--teal));box-shadow:var(--shadow-sm)}
+.topnav .grow{flex:1}
+.topnav a.navlink{color:var(--ink-2);font-weight:600;font-size:14px;padding:6px 4px}
+.topnav a.navlink:hover{color:var(--accent);text-decoration:none}
+.topnav .breadcrumb{display:flex;align-items:center;gap:8px;font-size:13.5px;min-width:0;margin-left:4px}
+.topnav .breadcrumb .sep{color:var(--muted);opacity:.55;font-weight:400;flex:0 0 auto}
+.topnav .breadcrumb a{color:var(--ink-2);font-weight:600;text-decoration:none;white-space:nowrap;flex:0 0 auto}
+.topnav .breadcrumb a:hover{color:var(--accent);text-decoration:none}
+.topnav .breadcrumb .cur{color:var(--accent);font-weight:700;white-space:nowrap;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{flex:0 0 auto;height:38px;padding:0 13px;border-radius:11px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);cursor:pointer;font-size:13.5px;font-weight:600;line-height:1;
+  display:inline-flex;align-items:center;gap:6px;transition:.2s}
+.icon-btn:hover{border-color:var(--accent);transform:translateY(-1px);box-shadow:var(--shadow-sm);color:var(--accent)}
+.theme-btn{width:38px;padding:0;justify-content:center;font-size:16px}
+.etab{font-size:13.5px;font-weight:660;padding:7px 15px;border-radius:11px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink-2);text-decoration:none;transition:.18s;display:inline-flex;align-items:center;gap:6px}
+.etab:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.etab.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:40px 24px 90px}
+
+.cover{position:relative;overflow:hidden;border-radius:24px;padding:40px;margin-bottom:30px;
+  color:#fff;background:linear-gradient(135deg,#0b1220 0%,#1b2c5e 55%,#0b3b3a 100%);box-shadow:var(--shadow-lg);
+  display:flex;gap:34px;align-items:center}
+[data-theme="dark"] .cover{background:linear-gradient(135deg,#070b14 0%,#142246 55%,#082b2a 100%)}
+.cover::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(120% 120% at 85% -10%,rgba(52,214,200,.22),transparent 55%),
+             radial-gradient(90% 90% at 0% 120%,rgba(111,141,255,.20),transparent 50%);pointer-events:none}
+.cover>*{position:relative;z-index:1}
+.cover .cover-text{flex:1;min-width:0}
+.cover .cover-media{flex:0 0 36%;max-width:360px}
+.cover .cover-media img{width:100%;height:auto;border-radius:14px;display:block;
+  box-shadow:0 14px 40px rgba(0,0,0,.45);background:#0b1220}
+.cover .kicker{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:rgba(255,255,255,.72);margin-bottom:14px}
+.cover .kicker::before{content:"";width:22px;height:2px;background:var(--teal);display:inline-block}
+.cover h1{margin:0 0 10px;font-size:clamp(27px,4.4vw,42px);line-height:1.22;font-weight:780;letter-spacing:-.01em}
+.cover .sub{margin:0;font-size:clamp(15px,2vw,19px);color:rgba(255,255,255,.86);font-family:var(--serif);font-style:italic}
+.cover .tags{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.22);color:#fff;padding:5px 12px;border-radius:999px;font-size:13px;backdrop-filter:blur(4px)}
+.cover .etabs{margin-top:18px;display:flex;gap:9px;flex-wrap:wrap}
+.cover .etab{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff}
+.cover .etab:hover{border-color:var(--teal);color:#fff;text-decoration:none}
+.cover .etab.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+.layout{display:flex;gap:34px;align-items:flex-start}
+nav.toc{position:sticky;top:78px;flex:0 0 244px;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--radius-sm);padding:18px 16px;
+  max-height:calc(100vh - 100px);overflow:auto;box-shadow:var(--shadow-sm);
+  scrollbar-width:thin;scrollbar-color:var(--accent-soft) transparent}
+nav.toc h4{margin:0 0 12px;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+nav.toc a{display:block;color:var(--ink-2);text-decoration:none;padding:7px 10px;border-radius:9px;
+  font-size:13.5px;line-height:1.5;border-left:2px solid transparent;transition:.18s}
+nav.toc a:hover{background:var(--accent-soft);color:var(--accent);border-left-color:var(--accent);text-decoration:none}
+nav.toc a.active{background:var(--accent-soft);color:var(--accent);border-left-color:var(--accent);font-weight:700}
+main.content{flex:1;min-width:0;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:30px 34px;box-shadow:var(--shadow)}
+
+/* 滚动条美化（全局：适用于章节列表、逐字稿区、整页等所有滚动区域） */
+html{scrollbar-width:thin;scrollbar-color:rgba(125,150,170,.45) transparent}
+[data-theme="dark"] html{scrollbar-color:rgba(180,200,215,.28) transparent}
+html{overflow-y:scroll}
+html::-webkit-scrollbar{width:10px;height:10px}
+html::-webkit-scrollbar-track{background:transparent}
+html::-webkit-scrollbar-thumb{background:rgba(125,150,170,.35);border-radius:999px;
+  border:2px solid transparent;background-clip:content-box;transition:background .2s}
+html::-webkit-scrollbar-thumb:hover{background:rgba(52,214,200,.55);background-clip:content-box}
+[data-theme="dark"] html::-webkit-scrollbar-thumb{background:rgba(180,200,215,.22);background-clip:content-box}
+[data-theme="dark"] html::-webkit-scrollbar-thumb:hover{background:rgba(52,214,200,.55);background-clip:content-box}
+html::-webkit-scrollbar-corner{background:transparent}
+nav.toc::-webkit-scrollbar{width:8px;height:8px}
+nav.toc::-webkit-scrollbar-track{background:transparent}
+nav.toc::-webkit-scrollbar-thumb{background:rgba(125,150,170,.35);border-radius:999px;
+  border:2px solid transparent;background-clip:content-box;transition:background .2s}
+nav.toc::-webkit-scrollbar-thumb:hover{background:rgba(52,214,200,.60);background-clip:content-box}
+[data-theme="dark"] nav.toc::-webkit-scrollbar-thumb{background:rgba(180,200,215,.22);background-clip:content-box}
+[data-theme="dark"] nav.toc::-webkit-scrollbar-thumb:hover{background:rgba(52,214,200,.55);background-clip:content-box}
+
+.content h1{font-size:clamp(22px,2.4vw,27px);margin:0 0 14px;color:var(--ink);line-height:1.3}
+.content h2{font-size:clamp(20px,2.2vw,24px);margin:32px 0 12px;color:var(--ink);font-weight:720;
+  padding-left:14px;border-left:4px solid var(--accent);scroll-margin-top:84px;line-height:1.4}
+.content h3{font-size:clamp(16px,1.7vw,19px);margin:22px 0 8px;color:var(--accent);scroll-margin-top:84px}
+.content p{margin:12px 0;color:var(--ink-2)}
+.content strong{color:var(--ink);font-weight:700}
+.content code{font-family:var(--mono);font-size:.9em;background:var(--surface-2);
+  border:1px solid var(--line);padding:1px 6px;border-radius:6px;color:var(--accent)}
+.content blockquote{margin:16px 0;padding:12px 18px;border-left:4px solid var(--teal);
+  background:var(--surface-2);border-radius:0 12px 12px 0;color:var(--muted);font-style:italic}
+.content blockquote p{margin:0;color:var(--muted)}
+.content ul{margin:12px 0;padding-left:22px;color:var(--ink-2)}
+.content ol{margin:12px 0;padding-left:26px;color:var(--ink-2)}
+.content ol li{margin:11px 0;line-height:1.8}
+.content li{margin:6px 0}
+.content hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+.content table{border-collapse:collapse;width:100%;margin:18px 0;font-size:14.5px;overflow:hidden;border-radius:12px;box-shadow:var(--shadow-sm)}
+.content th,.content td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}
+.content th{background:var(--surface-2);color:var(--ink);font-weight:680}
+.content tr:nth-child(even) td{background:var(--surface-2)}
+
+.seg{display:grid;grid-template-columns:96px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line-soft);scroll-margin-top:84px}
+.seg.no-ts{grid-template-columns:1fr}
+.seg .ts{font-variant-numeric:tabular-nums;font-size:12.5px;font-weight:700;color:var(--accent);padding-top:3px;letter-spacing:.01em}
+.seg .ts[data-slide]{cursor:pointer;text-decoration:none;border-bottom:1px dashed var(--accent)}
+.seg .ts[data-slide]:hover{color:var(--teal);border-bottom-color:var(--teal)}
+.seg-body{display:flex;flex-direction:column;gap:8px;min-width:0}
+.seg .en{margin:0;font-size:14.5px;line-height:1.7;color:var(--muted)}
+.seg .zh{margin:0;font-size:16.5px;line-height:1.9;color:var(--ink)}
+mark.kw{background:var(--mark);color:var(--mark-ink);padding:0 3px;border-radius:4px;font-weight:600;box-shadow:0 0 0 1px rgba(0,0,0,.04)}
+body.no-kw mark.kw{background:transparent;color:inherit;box-shadow:none;padding:0}
+body.lang-zh .seg .en{display:none}
+body.lang-en .seg .zh{display:none}
+
+.video-wrap{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:16px;
+  margin:0 0 26px;box-shadow:var(--shadow);background:#000;border:1px solid var(--line)}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.watchbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--accent);color:var(--accent-ink);
+  padding:12px 22px;border-radius:12px;font-weight:700;font-size:15px;box-shadow:var(--shadow);text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+.watchbtn:hover{text-decoration:none;opacity:.92}
+.slidecard{margin:20px 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface-2);box-shadow:var(--shadow-sm);scroll-margin-top:84px}
+.slidecard img{display:block;width:100%;height:auto;background:#0b1220}
+.slidecap{padding:10px 16px 14px}
+.slidecap .en{margin:0;font-size:13px;color:var(--muted);font-style:italic}
+.slidecap .zh{margin:3px 0 0;font-size:15px;line-height:1.7;color:var(--ink-2)}
+
+.secnotecard{margin:22px 0;padding:18px 20px 16px;border:1px solid var(--line);border-left:4px solid var(--accent);
+  border-radius:12px;background:linear-gradient(180deg,var(--surface-2),var(--surface));box-shadow:var(--shadow-sm)}
+.secnote-title{font-weight:700;font-size:13.5px;letter-spacing:.5px;color:var(--accent);
+  text-transform:uppercase;margin-bottom:10px}
+.secnotecard ul{margin:0;padding-left:22px}
+.secnotecard ul li{margin:6px 0;line-height:1.75;font-size:15.2px;color:var(--ink-2)}
+.secnotecard ul li::marker{color:var(--accent)}
+
+.pagelinks{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);
+  text-decoration:none;padding:11px 18px;border-radius:12px;font-weight:680;font-size:14.5px;box-shadow:var(--shadow-sm);transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow);text-decoration:none;opacity:1}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.btn.ghost:hover{background:var(--accent-soft)}
+
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:50px 44px;margin-bottom:22px;color:#fff;
+  background:linear-gradient(135deg,#0b1220 0%,#1b2c5e 55%,#0b3b3a 100%);box-shadow:var(--shadow-lg)}
+[data-theme="dark"] .hero{background:linear-gradient(135deg,#070b14 0%,#142246 55%,#082b2a 100%)}
+.hero::before{content:"";position:absolute;inset:0;z-index:0;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.4px);background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(120deg,transparent,#000 40%,#000 70%,transparent);
+  mask-image:linear-gradient(120deg,transparent,#000 40%,#000 70%,transparent)}
+.hero::after{content:"";position:absolute;inset:0;z-index:0;
+  background:radial-gradient(120% 140% at 88% -20%,rgba(52,214,200,.30),transparent 55%),
+             radial-gradient(90% 120% at 0% 130%,rgba(111,141,255,.28),transparent 52%)}
+.hero>*{position:relative;z-index:1}
+.hero .hero-top{display:flex;align-items:center;gap:13px;margin-bottom:18px}
+.hero .hero-glyph{width:46px;height:46px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;
+  font-size:23px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.30);box-shadow:var(--shadow-sm);backdrop-filter:blur(4px)}
+.hero .kicker{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.78);margin-bottom:0}
+.hero h1{margin:0;font-size:clamp(30px,5vw,48px);line-height:1.12;font-weight:800;letter-spacing:-.015em;font-family:var(--title-font)}
+.hero p{margin:14px 0 0;font-size:clamp(15px,2vw,19px);color:rgba(255,255,255,.88);max-width:680px;font-family:var(--title-font)}
+.hero-stats{display:flex;gap:30px;margin-top:28px;flex-wrap:wrap}
+.hero-stat{display:flex;flex-direction:column;gap:3px}
+.hero-stat b{font-size:23px;font-weight:800;font-family:var(--title-font);letter-spacing:-.01em;color:#fff;line-height:1.1}
+.hero-stat span{font-size:12.5px;color:rgba(255,255,255,.72);letter-spacing:.04em}
+.hero-stat+.hero-stat{padding-left:30px;border-left:1px solid rgba(255,255,255,.18)}
+
+.searchbar{display:flex;align-items:center;gap:10px;margin:0 0 26px}
+.searchbar .field{position:relative;flex:1;max-width:520px}
+.searchbar input{width:100%;height:46px;border-radius:13px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);font-size:15px;padding:0 16px 0 44px;outline:none;transition:.2s;font-family:var(--sans)}
+.searchbar input:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.searchbar .ico{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:16px;pointer-events:none}
+.searchbar .count{font-size:13px;color:var(--muted);white-space:nowrap}
+.searchbar .count b{color:var(--accent)}
+
+.tagfilter{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 20px;align-items:center}
+.tagfilter .lab{font-size:13px;color:var(--muted);font-weight:600;margin-right:2px}
+.tchip{font-size:13px;font-weight:600;padding:7px 16px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink-2);cursor:pointer;transition:.18s}
+.tchip:hover{border-color:var(--accent);color:var(--accent)}
+.tchip.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.ecard .tags{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}
+.ecard .tags .tagpill{margin:0;align-self:auto}
+.ecard .timepill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;
+  color:var(--muted);background:var(--surface-2);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+.ecard .tagpill{display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:700;
+  color:var(--teal);background:var(--accent-soft);padding:4px 12px;border-radius:999px;margin:0 0 10px;align-self:flex-start;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.ecard{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);
+  border-radius:20px;overflow:hidden;color:var(--ink);box-shadow:var(--shadow-sm);
+  transition:transform .22s var(--ease),box-shadow .22s var(--ease),border-color .22s var(--ease)}
+.ecard:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));text-decoration:none}
+.ecard.hidden{display:none}
+.ecard .thumbwrap{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000;
+  border-left:3px solid hsl(var(--cat,210) 60% 52% / .9)}
+.ecard .thumb{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.ecard:hover .thumb{transform:scale(1.045)}
+.ecard .thumbwrap::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.45))}
+.ecard .durbadge{position:absolute;top:10px;right:10px;z-index:2;background:rgba(8,10,16,.62);color:#fff;
+  font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;backdrop-filter:blur(3px);letter-spacing:.02em;
+  font-variant-numeric:tabular-nums;pointer-events:none}
+.ecard .tagpill .catdot{width:8px;height:8px;border-radius:50%;background:hsl(var(--cat,210) 65% 48%);display:inline-block;margin-right:6px;vertical-align:middle}
+.ecard .tagpill .catdot+.txt{margin-left:0}
+.ecard .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;
+  background:rgba(255,255,255,.92);box-shadow:0 6px 20px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font-size:19px;color:#0b1220;transition:.22s}
+.ecard:hover .play{background:var(--accent);color:#fff}
+.ecard .body{padding:18px 20px 22px;background:linear-gradient(180deg,var(--surface),var(--surface-2));flex:1;display:flex;flex-direction:column}
+.ecard .src{font-size:12px;letter-spacing:.04em;color:var(--teal);font-weight:700;text-transform:uppercase}
+.ecard h3{margin:8px 0 4px;font-size:18.5px;color:var(--ink);line-height:1.35}
+.ecard .en{margin:0;font-size:13.5px;color:var(--muted);font-style:italic;font-family:var(--serif)}
+.ecard .meta{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+.ecard .one{margin:10px 0 14px;font-size:14px;color:var(--ink-2);line-height:1.65}
+.ecard .cta{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:680;color:var(--accent);margin-top:auto;padding-top:6px}
+.noresult{display:none;text-align:center;color:var(--muted);padding:48px 0 36px}
+.noresult.show{display:flex;flex-direction:column;align-items:center;gap:14px}
+.noresult .nr-ico{width:64px;height:64px;color:var(--muted);opacity:.8}
+.noresult .nr-title{font-size:17px;font-weight:700;color:var(--ink);margin:0}
+.noresult .nr-sub{font-size:14px;color:var(--muted);margin:0;max-width:420px;line-height:1.7}
+.noresult .nr-btn{margin-top:4px;border:1px solid var(--line);background:var(--surface);color:var(--accent);
+  font-weight:650;font-size:13.5px;padding:9px 18px;border-radius:11px;cursor:pointer;transition:.18s}
+.noresult .nr-btn:hover{border-color:var(--accent);background:var(--accent-soft)}
+
+.relwrap{margin:30px 0 0}
+.relwrap h2{font-size:19px;margin:0 0 14px;color:var(--ink);padding-left:14px;border-left:4px solid var(--teal)}
+.relgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.relcard{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  color:var(--ink);box-shadow:var(--shadow-sm);transition:.2s}
+.relcard:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--accent) 40%,var(--line));text-decoration:none}
+.relcard .rw{aspect-ratio:16/9;overflow:hidden;background:#000}
+.relcard .rw img{width:100%;height:100%;object-fit:cover;display:block}
+.relcard .rb{padding:11px 13px 14px}
+.relcard .rs{font-size:11px;color:var(--teal);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.relcard .rt{font-size:14.5px;color:var(--ink);line-height:1.35;margin:4px 0 0;font-weight:600}
+
+.kwbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 22px;
+  background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.kwbar .lead{font-size:13px;color:var(--muted);font-weight:600}
+.kwbar .chip{font-size:12.5px;padding:4px 11px;border-radius:999px;background:var(--surface);
+  border:1px solid var(--line);color:var(--ink-2);cursor:pointer;transition:.15s}
+.kwbar .chip:hover{border-color:var(--accent);color:var(--accent)}
+.kwbar .toggle{margin-left:auto}
+
+.tbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 22px}
+.tbar .field{position:relative;flex:1;min-width:220px;max-width:460px}
+.tbar input{width:100%;height:44px;border-radius:12px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);font-size:14.5px;padding:0 14px 0 42px;outline:none;transition:.2s;font-family:var(--sans)}
+.tbar input:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.tbar .ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px;pointer-events:none}
+.seg-toggle{display:inline-flex;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg-toggle .tbtn{border:0;background:transparent;color:var(--ink-2);font-size:13px;font-weight:600;
+  padding:9px 15px;cursor:pointer;transition:.15s;font-family:var(--sans)}
+.seg-toggle .tbtn:hover{color:var(--accent)}
+.seg-toggle .tbtn.active{background:var(--accent);color:var(--accent-ink)}
+.tbar .count{font-size:13px;color:var(--muted);white-space:nowrap}
+.tbar .count b{color:var(--accent)}
+
+.fabwrap{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;align-items:center;gap:10px;
+  opacity:0;pointer-events:none;transform:translateY(8px);transition:.25s}
+.fabwrap.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.fab{height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);cursor:pointer;font-size:13.5px;font-weight:600;line-height:1;
+  display:inline-flex;align-items:center;gap:6px;box-shadow:var(--shadow);text-decoration:none;transition:.2s}
+.fab:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.fab:active{transform:translateY(-1px)}
+
+footer{color:var(--muted);font-size:13px;text-align:center;margin-top:40px;line-height:1.7}
+
+#wbToast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);
+  background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:12px;font-size:14px;font-weight:600;
+  box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:.25s;z-index:80}
+#wbToast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (prefers-reduced-motion: no-preference){
+  .ecard{opacity:0;transform:translateY(14px);animation:wbCardIn .55s var(--ease) both}
+  .ecard:nth-child(1){animation-delay:.04s}
+  .ecard:nth-child(2){animation-delay:.09s}
+  .ecard:nth-child(3){animation-delay:.14s}
+  .ecard:nth-child(4){animation-delay:.19s}
+  .ecard:nth-child(5){animation-delay:.24s}
+  .ecard:nth-child(6){animation-delay:.29s}
+  .ecard:nth-child(7){animation-delay:.34s}
+  .ecard:nth-child(8){animation-delay:.39s}
+  .ecard:nth-child(9){animation-delay:.44s}
+  .ecard:nth-child(10){animation-delay:.49s}
+  .ecard:nth-child(11){animation-delay:.54s}
+  .ecard:nth-child(12){animation-delay:.59s}
+  .ecard:nth-child(13){animation-delay:.64s}
+  .ecard:nth-child(14){animation-delay:.69s}
+  .ecard:nth-child(15){animation-delay:.74s}
+  .ecard:nth-child(16){animation-delay:.79s}
+  .ecard:nth-child(17){animation-delay:.84s}
+  .ecard:nth-child(18){animation-delay:.89s}
+}
+@keyframes wbCardIn{to{opacity:1;transform:none}}
+@media (max-width:860px){
+  .layout{flex-direction:column}
+  nav.toc{position:static;flex:none;width:100%;max-height:none}
+  .seg{grid-template-columns:74px 1fr;gap:12px}
+  .seg.no-ts{grid-template-columns:1fr}
+  main.content{padding:22px 18px}
+  .cover,.hero{padding:34px 24px}
+  .cover{flex-direction:column;align-items:stretch}
+  .cover .cover-media{flex:none;max-width:none;margin-top:18px}
+  .wrap{padding:26px 16px 70px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr}
+}
+</style><script>(function(){try{var t=localStorage.getItem('wb_theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script></head><body><div id="wbProgress"></div><div class="topnav"><a class="brand" href="../../index.html"><span class="mark"></span>🐑的收藏库</a><nav class="breadcrumb" aria-label="页面切换"><span class="sep">›</span><span class="cur">总结分析</span><span class="sep dot">·</span><a href="transcript.html">逐字稿</a></nav><span class="grow"></span><a class="navlink" href="https://ai.engineer/talks/jDwc0aXTAFg-your-company-has-no-model-itself-agents" target="_blank" rel="noopener">原文 ↗</a><button class="icon-btn" onclick="wbCopyLink()" aria-label="复制本页链接">🔗 复制链接</button><button id="wbThemeBtn" class="icon-btn theme-btn" onclick="wbToggleTheme()" aria-label="切换深浅色主题"></button></div><div class='wrap'><header class="cover"><div class="cover-text"><div class="kicker">AI Engineer · YouTube（João Wenzel，Citadel Securities）</div><h1>你的公司没有自己的模型：把机构记忆做成带日期的状态估计器，而不是搜索引擎</h1><p class="sub">Your Company Has No Model of Itself. Agents Can Build One - Joao Wenzel, Citadel Securities</p><div class="tags"><span class="tag">⏱ 18:56</span><span class="tag">👤 João Wenzel（页面写作 Joao Wenzel），Citadel Securities；所在公司自研技术一路到芯片层，三分之二以上员工写代码。讲题是用 agent 系统给公司建一层「关于自身的模型」，好让战略三问（现在在哪 / 接下来会怎样 / 怎么走到这里）有据可答</span><span class="tag">🗓 2026-11</span></div><div class="etabs"><a class="etab active" href="index.html">📊 总结分析</a><a class="etab" href="transcript.html">📝 逐字稿</a></div></div><div class="cover-media"><img src="cover.jpg" alt="cover"></div></header><div class="video-wrap" style="background:#0b1220"><img src="cover.jpg" alt="poster" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain"><a class="watchbtn" href="https://www.youtube.com/watch?v=jDwc0aXTAFg" target="_blank" rel="noopener">▶ 在 YouTube 观看</a></div><div class="layout"><nav class="toc"><h4>目录</h4><a href="#s0">导语</a><a href="#s1">一、问题不是没有数据，是数据互相矛盾</a><a href="#s2">二、把公司当机器人：状态估计器</a><a href="#s3">三、reported 与 evidence 必须分家</a><a href="#s4">四、每个事实都有半衰期</a><a href="#s5">五、用未来给现在打分</a><a href="#s6">六、Missing isn&#x27;t zero：传感器会坏</a><a href="#s7">七、问规则，不要问事实</a><a href="#s8">八、我的判断：哪一层能抄，哪一层抄不了</a><a href="#s9">数据核验与局限</a></nav><main class="content"><h1>你的公司没有自己的模型：把它当状态估计器来建，别当搜索引擎</h1>
+<blockquote>演讲：João Wenzel（Citadel Securities）</blockquote>
+<blockquote>来源：AI Engineer · YouTube（18:56）｜整理：verbatim 逐字稿 × 官方幻灯片记录交叉核对</blockquote>
+<blockquote>一句话：<strong>RAG 检索的是文本，世界模型维护的是「当前为真的信念状态」——后者必须带日期、带证据、带观测断档记录，否则它只会把五个月前的绿灯重复给你听。</strong></blockquote>
+<h2 id="s0">导语</h2>
+<p>每家公司都有一个人，熬过十七次重组，知道所有八卦和政治，总能预判大动作的结果。他是公司的世界模型——<strong>但他不 scale，而且没人把他说的写下来。</strong></p>
+<p>Citadel Securities 的 João Wenzel 讲的是他们怎么用 agent 系统逼近这个人。背景条件很硬：<strong>自研技术到芯片层，三分之二以上员工写代码</strong>，agent 早就在帮忙写代码了，于是领导层开始问一个更狠的问题——这些 harness 能不能帮我们<strong>定义和打磨战略</strong>？</p>
+<p>答案借 Tim Urban 那张图展开：战略就是三问——我们现在在哪、接下来会发生什么、我们怎么走到这里。要回答任何一个，agent 都得有公司的一份丰富画像。所以这场演讲本质上在讲<strong>怎么工程化一层机构记忆</strong>。</p>
+<p>真正的干货不在「用 agent 抽数据」，而在他们撞出来的那个 schema：reported / evidence / reason / as_of / moved，加上每个信源的 <code>last_tried</code> / <code>last_ok</code> / <code>state</code>。这套东西让「公司现在到底怎么样」变成一个<strong>可计算、可回测、可老化</strong>的状态，而不是一段可以被任意检索的文本。</p>
+<h2 id="s1">一、问题不是没有数据，是数据互相矛盾</h2>
+<p>自上而下那条路看着最靠谱：deck、战略文档、会议与状态报告，整齐干净。但有一层人类特有的扭曲——<strong>人喜欢把自己的想法灌进去，有时是故意的</strong>，于是有了「西瓜项目」：外面绿，里面红。</p>
+<p>自下而上那条路噪音极大：会议记录、Slack、代码变更、harness 的 session trace。信号多得惊人，但极难挖。</p>
+<p>有意思的是他们连「读一张状态幻灯片」都不轻松。</p>
+<figure class="slidecard" id="slide-slide05"><img loading="lazy" src="slides/slide05.webp" alt="slide"><figcaption class="slidecap"><p class="en">【3:36】The belief updates, and the uncertainty shrinks — belief[t] = update(belief[t-1], evidence[t]); weeks with nothing new widen the dashed circle.</p><p class="zh">【3:36】信念一更新，不确定性就收缩：belief[t] = update(belief[t-1], evidence[t])；几周没有新证据，虚线圈就会撑大。</p></figcaption></figure>
+<p>解析 PPT 的 XML，第一个问题就很哲学：<strong>什么叫绿色？绿色的 hex code 是多少？</strong> 一张表里三个格子都写「On track」，但它们的绿是三种不同的绿。换成截图丢给视觉模型也不行——那张图是被人复制粘贴回去的，模型只能眯着眼猜是 31 还是 81。</p>
+<p>他们的结论是这句话：<strong>优雅来自合成，来自把信息量加上去。</strong> XML 与视觉模型的输出合起来，才是真实图景。</p>
+<h2 id="s2">二、把公司当机器人：状态估计器</h2>
+<p>这是整场最漂亮的一次类比移植。</p>
+<p>机器人学里有个东西叫<strong>状态估计器</strong>：你对某个在意的东西先有一个信念；距离上次观测越久，你就越不敢信它，它变得越模糊；直到有新证据出现，把这个模糊「压塌」，确定性回升，于是产出一次更新。</p>
+<figure class="slidecard" id="slide-slide15"><img loading="lazy" src="slides/slide15.webp" alt="slide"><figcaption class="slidecap"><p class="en">【8:22】Keep what was claimed apart from what the evidence says — Northstar as of 16 Feb: reported green, evidence yellow because the clearing feed is still outstanding. About one in six green statuses got flagged.</p><p class="zh">【8:22】把「被报告的说法」和「证据说的话」分开：Northstar 截至 2 月 16 日报告为绿、证据为黄，因为清算 feed 还没到位。约<strong>六分之一</strong>的绿色状态会被打上 flag。</p></figcaption></figure>
+<p>于是「公司状态」不再是一个查询结果，而是一个<strong>带方差的估计量</strong>。它的更新要问三件事：</p>
+<ol><li>距上一次收到信号过了多久？</li><li>信号来自哪里，现在还值不值得信？</li><li>它是否与其他传感器大体一致？</li></ol>
+<p>这个框架一立起来，「为什么不用 RAG」的答案就自然了：<strong>RAG 检索的是文本，状态估计维护的是信念。</strong> 前者会把五个月前那句「yep, it&#x27;s green」原样递给你，后者会告诉你「这条绿是五天前的，且 Slack 已经三个月读不到了」。</p>
+<h2 id="s3">三、reported 与 evidence 必须分家</h2>
+<p>他们的记录 schema 是整场最值得抄的东西：</p>
+<figure class="slidecard" id="slide-slide17"><img loading="lazy" src="slides/slide17.webp" alt="slide"><figcaption class="slidecap"><p class="en">【9:01】This is what the update step writes — one ID with two names, and separate <code>reported</code> / <code>evidence</code> / <code>reason</code> fields. The model proposes, code applies; identity is an ID, never a name; never rewrite the past.</p><p class="zh">【9:01】更新步骤实际写下的记录：一个 ID 挂两个名字，<code>reported</code> / <code>evidence</code> / <code>reason</code> 三个字段分开。模型提议、代码落库；身份是 ID 而不是名字；永不改写历史。</p></figcaption></figure>
+<p><code>`</code>json { &quot;id&quot;: &quot;proj-2210&quot;, &quot;names&quot;: [&quot;Northstar&quot;, &quot;Atlas Ledger Migration&quot;], &quot;status&quot;: { &quot;reported&quot;: &quot;green&quot;, &quot;evidence&quot;: &quot;yellow&quot;, &quot;reason&quot;: &quot;clearing feed dependency outstanding&quot; }, &quot;go_live&quot;: &quot;2026-10&quot; } <code>`</code></p>
+<p>配套三条铁律，写在幻灯片右侧：</p>
+<ul><li><strong>模型提议，代码落库</strong>（the model proposes, code applies）——agent 没有写权限，它只有提案权；</li><li><strong>身份是 ID，永远不是名字</strong>——项目会自己改名，靠名字对齐必然出错；</li><li><strong>永不改写历史</strong>（never rewrite the past）。</li></ul>
+<p>第三条值得单独说，因为它是<strong>能不能做 eval 的前提</strong>。如果系统允许回头修正上个月的记录，你的回测就永远对不上 ground truth——你已经把答案改成了跟预测一致。他们选择「只向前修复」（heal forward）：这一期发现上期错了，就在这一期记下「它被报告成绿，但证据指向黄，原因是依赖未解决」，历史那一格不动。</p>
+<p>这也是为什么「18 个 flag 案例」这种回测能成立：<strong>历史是冻结的，预测是可评分的。</strong></p>
+<h2 id="s4">四、每个事实都有半衰期</h2>
+<figure class="slidecard" id="slide-slide18"><img loading="lazy" src="slides/slide18.webp" alt="slide"><figcaption class="slidecap"><p class="en">【9:32】Every fact has a half-life — of 100 delivery dates, half changed within 2 months; of 100 project stages, half changed within 3 months.</p><p class="zh">【9:32】每个事实都有半衰期：100 个交付日期里，一半在 2 个月内发生变化；100 个项目阶段里，一半在 3 个月内变化。</p></figcaption></figure>
+<p>三年来他们看交付日期：<strong>平均一半的交付日期在两个月内就会变，而这些变化里 90% 变成比原计划更晚的日期。</strong>（后者只有口述，图表未体现，见核验表。）</p>
+<p>所以他们给每条声称挂一个日期，让 agent 在被问到某个项目、某个人、甚至整个公司意图时，能引入<strong>近因偏置</strong>：</p>
+<p><code>`</code>json &quot;go_live&quot;: { &quot;value&quot;: &quot;2026-10&quot;, &quot;as_of&quot;: &quot;2026-03-10&quot;, &quot;moved&quot;: 2 } <code>`</code></p>
+<p><code>as_of</code> 和 <code>moved</code> 这两个字段是精髓。<strong>「10 月上线」这句话本身没有信息量，「10 月上线，这是 3 月 10 日的说法，已经滑过两次」才有。</strong> 这也是所有做 RAG 的知识库最常漏掉的两个字段。</p>
+<h2 id="s5">五、用未来给现在打分</h2>
+<p>世界模型本该能说「接下来会发生什么」。他们真的做了回测：把二月设为快照，跑一遍，再拿之后实际出现的标签去比。</p>
+<figure class="slidecard" id="slide-slide23"><img loading="lazy" src="slides/slide23.webp" alt="slide"><figcaption class="slidecap"><p class="en">【11:43】Flagged greens were about twice as likely to turn yellow or red — 18 out of 100 flagged projects turned within three months, versus 10 out of 100 unflagged.</p><p class="zh">【11:43】被 flag 的绿色确实更容易变坏：100 个被 flag 的项目里 18 个在三个月内转黄或红，未 flag 的 100 个里是 10 个。</p></figcaption></figure>
+<p>讲者说「about twice」，图表给的是 <strong>18% vs 10%，1.8 倍</strong>。方向上成立，措辞略乐观。</p>
+<p>而这里有个容易被演讲者自己带偏的口径：逐字稿里他说「you have <strong>18 different cases</strong> where you have a verdict from an agent」，听上去像「18 个案例」；图表写的其实是「<strong>每 100 个</strong>被 flag 的项目里有 18 个转坏」。一个是计数，一个是比率，差了一个量级。文字稿按图表校正。</p>
+<p>这个结果的价值要放对位置：<strong>它不是预测器，是注意力分配器。</strong> 「不预测具体哪里会出问题，但至少告诉你该去看哪里」——这句话讲者说得很实在。</p>
+<h2 id="s6">六、Missing isn&#x27;t zero：传感器会坏</h2>
+<figure class="slidecard" id="slide-slide30"><img loading="lazy" src="slides/slide30.webp" alt="slide"><figcaption class="slidecap"><p class="en">【15:08】Missing isn&#x27;t zero — the chart&#x27;s dotted bars mean &quot;couldn&#x27;t read&quot;, not zero; the record keeps last read 20 Feb and last tried 16 Mar.</p><p class="zh">【15:08】缺失不等于零：图里那些虚线柱子是「读不到」，不是零；记录里保留「上次读到 2 月 20 日」「上次尝试 3 月 16 日」。</p></figcaption></figure>
+<p>这是我认为整场最实用的一条工程纪律。</p>
+<p>类比很利落：<strong>你在高速上开车，速度表忽然消失，不代表你现在时速为零——那是信号坏了。</strong> 他们真的踩过这个坑：某个 channel 安静下来了，系统把它当成「没有进展」，实际只是那个传感器失效了。</p>
+<p>于是每个信源都带两个日期：</p>
+<p><code>`</code>json &quot;sources&quot;: { &quot;deck&quot;:  { &quot;last_tried&quot;: &quot;2026-03-10&quot;, &quot;last_ok&quot;: &quot;2026-03-10&quot; }, &quot;slack&quot;: { &quot;last_tried&quot;: &quot;2026-03-16&quot;, &quot;last_ok&quot;: &quot;2026-02-20&quot;, &quot;state&quot;: &quot;unseen&quot; } } <code>`</code></p>
+<p><code>last_tried</code> 与 <code>last_ok</code> 一旦分开，「沉默」和「无事」就被彻底区分开了。同一句提问，两种系统的回答截然不同：</p>
+<ul><li>检索式：「绿的，10 月上线。」</li><li>记录式：「不是。go-live 滑了两次，证据说该标黄，而且这个项目的 Slack 从二月起就读不到了。」</li></ul>
+<h2 id="s7">七、问规则，不要问事实</h2>
+<figure class="slidecard" id="slide-slide25"><img loading="lazy" src="slides/slide25.webp" alt="slide"><figcaption class="slidecap"><p class="en">【12:45】Ask people about rules, not facts — a fact fixes one output, a rule fixes every output it covers, now and into the future.</p><p class="zh">【12:45】问人规则，别问事实：一个事实只修一个输出，一条规则能修它覆盖的所有输出，现在和未来都算。</p></figcaption></figure>
+<p>这一段是把 LLM 系统接到人身上的关键设计，但它长得像产品问题而不是技术问题。</p>
+<p>两个原则：</p>
+<ol><li><strong>到人所在的地方去问。</strong> 不管是他用的 app、Slack 还是邮件——越近、机制越简单，流程越可扩展。</li><li><strong>问规则，不问事实。</strong> 问一个事实，你只修了一个输出；问一条规则，agent 学会模式之后能修它覆盖的<strong>每一个</strong>输出。</li></ol>
+<p>第二条的杠杆率差了一个数量级，而且它是唯一让「人工纠错」这件事随规模摊薄的办法。多数团队的做法恰好相反：做一个漂亮的「纠错」按钮，然后永远在修单点。</p>
+<p>顺带一个判断矩阵，讲者也给了：<strong>模型确定 + 赌注低 → 自动应用；赌注低 + 模型不确定 → 等更多证据；赌注高 → 问谁、何时问、怎么问全是学问。</strong></p>
+<h2 id="s8">八、我的判断：哪一层能抄，哪一层抄不了</h2>
+<ul><li><strong>真正被低估的是 schema，不是 agent。</strong> reported / evidence / reason / as_of / moved / sources{last_tried,last_ok,state} —— 这七个字段定义了一个「带时间戳的信念数据库」。agent 在这套系统里只是<strong>数据录入员 + 提案人</strong>，它的智能水平对结果的影响远小于 schema 设计得对不对。想抄这套东西的团队，90% 的精力应该花在这张表上，而不是 prompt 上。</li></ul>
+<ul><li><strong>「只向前修复」是被迫的架构选择，但它意外送了一个大礼。</strong> 不改历史，意味着任何时候都能拿某个历史快照做回测——这是他们能有 18% vs 10% 这种数字的唯一原因。绝大多数做「AI 知识库」的团队根本没法回答「你这套东西到底有没有用」，因为他们没有冻结的历史。</li></ul>
+<ul><li><strong>1/6 的 flag 覆盖率 + 18% 的命中率，说明它目前是注意力分配器，不是筛子。</strong> 把两张幻灯片放一起推一下：每 100 个绿状态里约 16.7 个被 flag，其中约 3 个真的会坏；未被 flag 的 83 个里还有约 10 个会坏。也就是说 flag <strong>只覆盖了不到四分之一的真实恶化</strong>。作为自动化决策依据完全不成立；作为「把 16 个项目推到会议桌最前面」的排序工具，它是划算的——因为它把命中率从 10% 抬到了 18%。<strong>定位错了就会得出「这东西没用」的错误结论。</strong></li></ul>
+<ul><li><strong>「世界模型」是个借来的词，别按 ML 的 world model 去理解。</strong> 这里没有潜空间、没有 rollout、没有预测下一帧。它是一份<strong>带时间戳和置信衰减的结构化记录</strong>，加一个能对「未来标签」做回测的评估机制。叫它「机构记忆 + 老化 + 回测」更准确，也更不容易让听众高估它的能力。</li></ul>
+<ul><li><strong>成本被完整地跳过了。</strong> 三个传感器、五种记录状态、六个阶段、每月全量滚动三年——这套东西的运维成本是随时间线性增长的（schema 演化、信源适配、人肉纠错）。18 分钟的演讲没有一句讲人力投入，而对多数公司来说，那才是决定生死的那一项。</li></ul>
+<ul><li><strong>不可迁移的部分要说清。</strong> Citadel Securities 有自研到芯片的技术栈、三分之二员工写代码、以及一个「战略问题值得建一套系统」的组织耐心。中小公司照抄这套五阶段环路，最可能的结果是建了一个没人维护的仪表盘。<strong>能抄的是那七个字段和「缺失不等于零」这条纪律；抄不了的是三年滚动和专职团队。</strong></li></ul>
+<hr>
+<h2 id="s9">数据核验与局限</h2>
+<p><strong>核验方式</strong>：以 verbatim 逐字稿（39 段、覆盖 00:12–18:56）为口述依据，以官方幻灯片记录（35 张）为图示依据。下表两栏并列，不混口径。</p>
+<table><thead><tr><th>数据点</th><th>口述（逐字稿）</th><th>图表（幻灯片）</th><th>结论</th></tr></thead><tbody><tr><td>交付日期半衰期</td><td>「一半在两个月内变」</td><td>slide18：100 个交付日期，一半在 2 个月内变</td><td>一致</td></tr><tr><td>变化方向</td><td>「90% 变成更晚的日期」</td><td>图表未体现</td><td><strong>仅口述</strong></td></tr><tr><td>项目阶段半衰期</td><td>未提</td><td>slide18：一半在 3 个月内变</td><td><strong>仅图表</strong></td></tr><tr><td>被 flag 的绿状态占比</td><td>未提</td><td>slide15：「约六分之一」</td><td><strong>仅图表</strong></td></tr><tr><td>flag 后恶化率</td><td>「about twice」</td><td>slide23：18/100 vs 10/100 = <strong>1.8 倍</strong></td><td>口述略乐观</td></tr><tr><td>「18 个案例」</td><td>「18 different cases」</td><td>实为「每 100 个被 flag 项目中的 18 个」</td><td><strong>口径不同，已按图表校正</strong></td></tr><tr><td>观察者工作流的收益</td><td>「有洞察的更新翻了一倍多」</td><td>slide20 仅结构图，无数字</td><td><strong>仅口述</strong></td></tr><tr><td>员工写代码比例</td><td>「over two-thirds」</td><td>无</td><td>仅口述</td></tr><tr><td>历史积累</td><td>「已经做了三年」</td><td>slide22 时间轴 2024–2026</td><td>一致</td></tr><tr><td>两个月内变化比例 50%</td><td>「on average, half」</td><td>100 点网格半数变色</td><td>一致</td></tr></tbody></table>
+<p><strong>局限</strong>：</p>
+<ol><li><strong>英文底稿来自 YouTube 自动字幕</strong>，已合并碎句并分段；修正了专名（Joao→<strong>João</strong> Wenzel）。口语停顿保留，个别句子的主谓在字幕里本就残缺（如「it, it, it&#x27;s not green」），未强行补全。</li><li><strong>讲者姓名</strong>：页面写作「Joao Wenzel」，讲者自述「João Wenzel」，本稿统一用带变音符的写法。</li><li><strong>演讲日期为推断</strong>（站点未标注；幻灯片页脚同批 talk 为 2026 年秋），本稿按 2026-11 记。</li><li><strong>幻灯片中的项目名与联系人姓名（Northstar、Atlas Ledger Migration、Dana Hollis、Soren Lindqvist、Talia Vantreight）应为脱敏或示例化后的名称</strong>，不宜当作真实客户或项目。所有日期（2026-02-06 / 2026-03-10 / 2026-03-16 等）同理，用于演示记录形态。</li><li><strong>「世界模型」按讲者口述理解</strong>，与强化学习/机器人学中的 world model 不是同一概念，本稿在判断部分专门指出。</li><li>配图为演讲幻灯片原图，来自 AI Engineer 站点公开资源，版权属讲者，此处仅作私人收藏与学习用途。</li></ol>
+<hr>
+<p>完整 35 张幻灯片已按时间轴插入逐字稿，涵盖 00:12–18:56 全部 39 段发言；正文配图只保留叙事需要的 5 张。</p></main></div><div class="pagelinks"><a class="btn" href="transcript.html">查看中英对照逐字稿 →</a></div><section class="relwrap"><h2>📚 更多收藏</h2><div class="relgrid"><a class="relcard" href="../jane-ai-developer-tools/index.html"><div class="rw"><img loading="lazy" src="../jane-ai-developer-tools/cover.jpg" alt=""></div><div class="rb"><div class="rs">AI Engineer · YouTube（John Crepezzi，Jane Street / AI Assistance 团队）</div><div class="rt">在一个只用 OCaml、67% 的人用 Emacs 的公司，怎么做 AI 开发工具</div></div></a><a class="relcard" href="../lauren-tan-all-code-is-slop/index.html"><div class="rw"><img loading="lazy" src="../lauren-tan-all-code-is-slop/cover.jpg" alt=""></div><div class="rb"><div class="rs">AI Engineer · YouTube（Lauren Tan / @poteto，SpaceXSI · Grok Bot 团队）</div><div class="rt">所有代码都是垃圾（除了我写的）：把 slop 变成金子的工程方法论</div></div></a><a class="relcard" href="../waabi-one-driver-trucks-robotaxis/index.html"><div class="rw"><img loading="lazy" src="../waabi-one-driver-trucks-robotaxis/cover.jpg" alt=""></div><div class="rb"><div class="rs">The Driverless Digest · Substack / YouTube</div><div class="rt">Waabi 创始人兼 CEO Raquel Urtasun：从卡车到 Robotaxi，一个 Driver 通吃所有车型</div></div></a><a class="relcard" href="../wayve-gaia-4-av-simulation/index.html"><div class="rw"><img loading="lazy" src="../wayve-gaia-4-av-simulation/cover.jpg" alt=""></div><div class="rb"><div class="rs">The Driverless Digest · Substack</div><div class="rt">Wayve 的 GAIA-4 与世界模型：自动驾驶仿真的未来</div></div></a></div></section><footer>本站点由 WorkBuddy 自动整理 · 英文为 Whisper 语音识别、中文为机器翻译并经专有名词校对，仅供学习与参考。</footer></div><div id="wbTop" class="fabwrap"><a class="fab" href="../../index.html" aria-label="返回主页">↩ 返回主页</a><button class="fab" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到顶部">↑ 回到顶部</button></div><script>
+function wbToggleTheme(){var h=document.documentElement;var c=h.getAttribute('data-theme');var n=c==='dark'?'light':'dark';h.setAttribute('data-theme',n);try{localStorage.setItem('wb_theme',n);}catch(e){}wbThemeIcon();}
+function wbThemeIcon(){var b=document.getElementById('wbThemeBtn');if(!b)return;var c=document.documentElement.getAttribute('data-theme');b.textContent=c==='dark'?'☀':'☾';}
+function wbCopyLink(){var u=location.href;var done=function(){wbToast('链接已复制到剪贴板');};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){wbFallbackCopy(u,done);});}else{wbFallbackCopy(u,done);}}
+function wbFallbackCopy(u,done){var t=document.createElement('textarea');t.value=u;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(t);done();}
+function wbToast(msg){var el=document.getElementById('wbToast');if(!el)return;el.textContent=msg;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('show');},1900);}
+function wbGoSlide(name){var el=document.getElementById(name);if(!el)return;el.scrollIntoView({behavior:'smooth',block:'center'});}
+wbThemeIcon();
+var wbBar=document.getElementById('wbProgress');
+if(wbBar){var wbUpd=function(){var d=document.documentElement;var s=d.scrollTop,mx=d.scrollHeight-d.clientHeight;wbBar.style.width=(mx>0?(s/mx*100):0)+'%';};window.addEventListener('scroll',wbUpd,{passive:true});wbUpd();}
+var wbTop=document.getElementById('wbTop');
+if(wbTop){var wbTopUp=function(){if(window.scrollY>600)wbTop.classList.add('show');else wbTop.classList.remove('show');};window.addEventListener('scroll',wbTopUp,{passive:true});wbTopUp();}
+</script><script>
+function wbTocSpy(){var links=[].slice.call(document.querySelectorAll('nav.toc a'));if(!links.length)return;var map={};links.forEach(function(a){var h=(a.getAttribute('href')||'').replace(/^#/,'');if(h)map[h]=a;});var heads=[].slice.call(document.querySelectorAll('main.content h2[id],main.content h3[id]'));if(!heads.length)return;function upd(){var y=window.scrollY+150,cur=heads[0].id;for(var i=0;i<heads.length;i++){if(heads[i].offsetTop<=y)cur=heads[i].id;}links.forEach(function(a){a.classList.remove('active');});if(map[cur])map[cur].classList.add('active');}window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd,{passive:true});upd();}
+wbTocSpy();
+</script><div id='wbToast'></div></body></html>
