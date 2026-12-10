@@ -1,0 +1,447 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>土耳其的 Robotaxi 算术：Marti 联合创始人 Cankut Durgun 论为何稀缺市场反而能跑通 · 总结分析</title><meta name='description' content='AV Market Strategist 对 Marti 联合创始人兼 COO Cankut Durgun 的深度访谈：在每千人仅一辆出租车、新车价格超过 50 倍月最低工资的伊斯坦布尔，robotaxi 为何可能不是最糟、反而是最先算得过来的市场。覆盖 Marti 能给自驾公司带来什么、Tensor（美国）与 CalmCar（中国）双线合作由谁买单、开放道路测试的监管关口与远程协助归属、为什么保险公司还无法给 robotaxi 定价、出租车协会诉讼裁决改变了什么，以及为何 robotaxi 会扩大而非削减人类司机队伍。'><meta property='og:title' content='土耳其的 Robotaxi 算术：Marti 联合创始人 Cankut Durgun 论为何稀缺市场反而能跑通 · 总结分析'><meta property='og:description' content='AV Market Strategist 对 Marti 联合创始人兼 COO Cankut Durgun 的深度访谈：在每千人仅一辆出租车、新车价格超过 50 倍月最低工资的伊斯坦布尔，robotaxi 为何可能不是最糟、反而是最先算得过来的市场。覆盖 Marti 能给自驾公司带来什么、Tensor（美国）与 CalmCar（中国）双线合作由谁买单、开放道路测试的监管关口与远程协助归属、为什么保险公司还无法给 robotaxi 定价、出租车协会诉讼裁决改变了什么，以及为何 robotaxi 会扩大而非削减人类司机队伍。'><meta property='og:type' content='website'><meta property='og:image' content='https://yangtongxueruc.github.io/yang-collection/ep/marti-turkiye-robotaxi-durgun/cover.jpg'><meta name='twitter:card' content='summary_large_image'><link rel='canonical' href='https://yangtongxueruc.github.io/yang-collection'><link rel='preconnect' href='https://fonts.googleapis.cn' crossorigin><link href='https://fonts.googleapis.cn/css2?family=Ubuntu:wght@400;500;700;800&display=swap' rel='stylesheet'><style>
+:root{
+  --bg:#f4f3f0; --surface:#ffffff; --surface-2:#f1f3f6;
+  --ink:#16181d; --ink-2:#3a3e47; --muted:#6b7280;
+  --line:#e5e8ec; --line-soft:#eef0f3;
+  --accent:#2f5fff; --accent-ink:#ffffff; --accent-soft:rgba(47,95,255,.10);
+  --teal:#0e9f9a; --amber:#b4730a;
+  --mark:#ffe08a; --mark-ink:#3a2c00;
+  --shadow-sm:0 1px 2px rgba(22,24,29,.05);
+  --shadow:0 1px 2px rgba(22,24,29,.04),0 12px 30px rgba(22,24,29,.07);
+  --shadow-lg:0 20px 50px rgba(22,24,29,.12);
+  --radius:18px; --radius-sm:12px;
+  --serif:"Iowan Old Style","Palatino Linotype",Georgia,"Songti SC","SimSun",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Helvetica,Arial,sans-serif;
+  --mono:"SFMono-Regular",ui-monospace,Menlo,Consolas,monospace;
+  --maxw:1200px;
+  --title-font:"Ubuntu",var(--sans);
+  --ease:cubic-bezier(.2,.7,.3,1);
+}
+[data-theme="dark"]{
+  --bg:#0b0e14; --surface:#12151b; --surface-2:#161a21;
+  --ink:#eceef2; --ink-2:#c8ccd4; --muted:#9aa3b2;
+  --line:#232833; --line-soft:#1c2029;
+  --accent:#6f8dff; --accent-ink:#0c0d10; --accent-soft:rgba(111,141,255,.16);
+  --teal:#34d6c8; --amber:#e0a64b;
+  --mark:#7a5b12; --mark-ink:#ffe9b0;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 30px rgba(0,0,0,.4);
+  --shadow-lg:0 20px 50px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:16.5px;line-height:1.8;-webkit-font-smoothing:antialiased;
+  transition:background .3s ease,color .3s ease}
+img{max-width:100%}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.ecard:focus-visible{outline-offset:3px}
+
+#wbProgress{position:fixed;top:0;left:0;height:3px;width:0;z-index:50;
+  background:linear-gradient(90deg,var(--accent),var(--teal));transition:width .1s linear}
+
+.topnav{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;
+  padding:12px 26px;background:color-mix(in srgb,var(--surface) 82%,transparent);
+  backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);
+  border-bottom:1px solid var(--line)}
+.topnav .brand{display:flex;align-items:center;gap:9px;color:var(--ink);font-weight:700;font-size:15px;text-decoration:none}
+.topnav .brand .mark{width:22px;height:22px;border-radius:7px;
+  background:linear-gradient(135deg,var(--accent),var(--teal));box-shadow:var(--shadow-sm)}
+.topnav .grow{flex:1}
+.topnav a.navlink{color:var(--ink-2);font-weight:600;font-size:14px;padding:6px 4px}
+.topnav a.navlink:hover{color:var(--accent);text-decoration:none}
+.topnav .breadcrumb{display:flex;align-items:center;gap:8px;font-size:13.5px;min-width:0;margin-left:4px}
+.topnav .breadcrumb .sep{color:var(--muted);opacity:.55;font-weight:400;flex:0 0 auto}
+.topnav .breadcrumb a{color:var(--ink-2);font-weight:600;text-decoration:none;white-space:nowrap;flex:0 0 auto}
+.topnav .breadcrumb a:hover{color:var(--accent);text-decoration:none}
+.topnav .breadcrumb .cur{color:var(--accent);font-weight:700;white-space:nowrap;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{flex:0 0 auto;height:38px;padding:0 13px;border-radius:11px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);cursor:pointer;font-size:13.5px;font-weight:600;line-height:1;
+  display:inline-flex;align-items:center;gap:6px;transition:.2s}
+.icon-btn:hover{border-color:var(--accent);transform:translateY(-1px);box-shadow:var(--shadow-sm);color:var(--accent)}
+.theme-btn{width:38px;padding:0;justify-content:center;font-size:16px}
+.etab{font-size:13.5px;font-weight:660;padding:7px 15px;border-radius:11px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink-2);text-decoration:none;transition:.18s;display:inline-flex;align-items:center;gap:6px}
+.etab:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.etab.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:40px 24px 90px}
+
+.cover{position:relative;overflow:hidden;border-radius:24px;padding:40px;margin-bottom:30px;
+  color:#fff;background:linear-gradient(135deg,#0b1220 0%,#1b2c5e 55%,#0b3b3a 100%);box-shadow:var(--shadow-lg);
+  display:flex;gap:34px;align-items:center}
+[data-theme="dark"] .cover{background:linear-gradient(135deg,#070b14 0%,#142246 55%,#082b2a 100%)}
+.cover::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(120% 120% at 85% -10%,rgba(52,214,200,.22),transparent 55%),
+             radial-gradient(90% 90% at 0% 120%,rgba(111,141,255,.20),transparent 50%);pointer-events:none}
+.cover>*{position:relative;z-index:1}
+.cover .cover-text{flex:1;min-width:0}
+.cover .cover-media{flex:0 0 36%;max-width:360px}
+.cover .cover-media img{width:100%;height:auto;border-radius:14px;display:block;
+  box-shadow:0 14px 40px rgba(0,0,0,.45);background:#0b1220}
+.cover .kicker{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:rgba(255,255,255,.72);margin-bottom:14px}
+.cover .kicker::before{content:"";width:22px;height:2px;background:var(--teal);display:inline-block}
+.cover h1{margin:0 0 10px;font-size:clamp(27px,4.4vw,42px);line-height:1.22;font-weight:780;letter-spacing:-.01em}
+.cover .sub{margin:0;font-size:clamp(15px,2vw,19px);color:rgba(255,255,255,.86);font-family:var(--serif);font-style:italic}
+.cover .tags{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.22);color:#fff;padding:5px 12px;border-radius:999px;font-size:13px;backdrop-filter:blur(4px)}
+.cover .etabs{margin-top:18px;display:flex;gap:9px;flex-wrap:wrap}
+.cover .etab{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff}
+.cover .etab:hover{border-color:var(--teal);color:#fff;text-decoration:none}
+.cover .etab.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+.layout{display:flex;gap:34px;align-items:flex-start}
+nav.toc{position:sticky;top:78px;flex:0 0 244px;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--radius-sm);padding:18px 16px;
+  max-height:calc(100vh - 100px);overflow:auto;box-shadow:var(--shadow-sm);
+  scrollbar-width:thin;scrollbar-color:var(--accent-soft) transparent}
+nav.toc h4{margin:0 0 12px;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+nav.toc a{display:block;color:var(--ink-2);text-decoration:none;padding:7px 10px;border-radius:9px;
+  font-size:13.5px;line-height:1.5;border-left:2px solid transparent;transition:.18s}
+nav.toc a:hover{background:var(--accent-soft);color:var(--accent);border-left-color:var(--accent);text-decoration:none}
+nav.toc a.active{background:var(--accent-soft);color:var(--accent);border-left-color:var(--accent);font-weight:700}
+main.content{flex:1;min-width:0;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:30px 34px;box-shadow:var(--shadow)}
+
+/* 滚动条美化（全局：适用于章节列表、逐字稿区、整页等所有滚动区域） */
+html{scrollbar-width:thin;scrollbar-color:rgba(125,150,170,.45) transparent}
+[data-theme="dark"] html{scrollbar-color:rgba(180,200,215,.28) transparent}
+html{overflow-y:scroll}
+html::-webkit-scrollbar{width:10px;height:10px}
+html::-webkit-scrollbar-track{background:transparent}
+html::-webkit-scrollbar-thumb{background:rgba(125,150,170,.35);border-radius:999px;
+  border:2px solid transparent;background-clip:content-box;transition:background .2s}
+html::-webkit-scrollbar-thumb:hover{background:rgba(52,214,200,.55);background-clip:content-box}
+[data-theme="dark"] html::-webkit-scrollbar-thumb{background:rgba(180,200,215,.22);background-clip:content-box}
+[data-theme="dark"] html::-webkit-scrollbar-thumb:hover{background:rgba(52,214,200,.55);background-clip:content-box}
+html::-webkit-scrollbar-corner{background:transparent}
+nav.toc::-webkit-scrollbar{width:8px;height:8px}
+nav.toc::-webkit-scrollbar-track{background:transparent}
+nav.toc::-webkit-scrollbar-thumb{background:rgba(125,150,170,.35);border-radius:999px;
+  border:2px solid transparent;background-clip:content-box;transition:background .2s}
+nav.toc::-webkit-scrollbar-thumb:hover{background:rgba(52,214,200,.60);background-clip:content-box}
+[data-theme="dark"] nav.toc::-webkit-scrollbar-thumb{background:rgba(180,200,215,.22);background-clip:content-box}
+[data-theme="dark"] nav.toc::-webkit-scrollbar-thumb:hover{background:rgba(52,214,200,.55);background-clip:content-box}
+
+.content h1{font-size:clamp(22px,2.4vw,27px);margin:0 0 14px;color:var(--ink);line-height:1.3}
+.content h2{font-size:clamp(20px,2.2vw,24px);margin:32px 0 12px;color:var(--ink);font-weight:720;
+  padding-left:14px;border-left:4px solid var(--accent);scroll-margin-top:84px;line-height:1.4}
+.content h3{font-size:clamp(16px,1.7vw,19px);margin:22px 0 8px;color:var(--accent);scroll-margin-top:84px}
+.content p{margin:12px 0;color:var(--ink-2)}
+.content strong{color:var(--ink);font-weight:700}
+.content code{font-family:var(--mono);font-size:.9em;background:var(--surface-2);
+  border:1px solid var(--line);padding:1px 6px;border-radius:6px;color:var(--accent)}
+.content blockquote{margin:16px 0;padding:12px 18px;border-left:4px solid var(--teal);
+  background:var(--surface-2);border-radius:0 12px 12px 0;color:var(--muted);font-style:italic}
+.content blockquote p{margin:0;color:var(--muted)}
+.content ul{margin:12px 0;padding-left:22px;color:var(--ink-2)}
+.content ol{margin:12px 0;padding-left:26px;color:var(--ink-2)}
+.content ol li{margin:11px 0;line-height:1.8}
+.content li{margin:6px 0}
+.content hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+.content table{border-collapse:collapse;width:100%;margin:18px 0;font-size:14.5px;overflow:hidden;border-radius:12px;box-shadow:var(--shadow-sm)}
+.content th,.content td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}
+.content th{background:var(--surface-2);color:var(--ink);font-weight:680}
+.content tr:nth-child(even) td{background:var(--surface-2)}
+
+.seg{display:grid;grid-template-columns:96px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line-soft);scroll-margin-top:84px}
+.seg.no-ts{grid-template-columns:1fr}
+.seg .ts{font-variant-numeric:tabular-nums;font-size:12.5px;font-weight:700;color:var(--accent);padding-top:3px;letter-spacing:.01em}
+.seg .ts[data-slide]{cursor:pointer;text-decoration:none;border-bottom:1px dashed var(--accent)}
+.seg .ts[data-slide]:hover{color:var(--teal);border-bottom-color:var(--teal)}
+.seg-body{display:flex;flex-direction:column;gap:8px;min-width:0}
+.seg .en{margin:0;font-size:14.5px;line-height:1.7;color:var(--muted)}
+.seg .zh{margin:0;font-size:16.5px;line-height:1.9;color:var(--ink)}
+mark.kw{background:var(--mark);color:var(--mark-ink);padding:0 3px;border-radius:4px;font-weight:600;box-shadow:0 0 0 1px rgba(0,0,0,.04)}
+body.no-kw mark.kw{background:transparent;color:inherit;box-shadow:none;padding:0}
+body.lang-zh .seg .en{display:none}
+body.lang-en .seg .zh{display:none}
+
+.video-wrap{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:16px;
+  margin:0 0 26px;box-shadow:var(--shadow);background:#000;border:1px solid var(--line)}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.watchbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--accent);color:var(--accent-ink);
+  padding:12px 22px;border-radius:12px;font-weight:700;font-size:15px;box-shadow:var(--shadow);text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+.watchbtn:hover{text-decoration:none;opacity:.92}
+.slidecard{margin:20px 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface-2);box-shadow:var(--shadow-sm);scroll-margin-top:84px}
+.slidecard img{display:block;width:100%;height:auto;background:#0b1220}
+.slidecap{padding:10px 16px 14px}
+.slidecap .en{margin:0;font-size:13px;color:var(--muted);font-style:italic}
+.slidecap .zh{margin:3px 0 0;font-size:15px;line-height:1.7;color:var(--ink-2)}
+
+.secnotecard{margin:22px 0;padding:18px 20px 16px;border:1px solid var(--line);border-left:4px solid var(--accent);
+  border-radius:12px;background:linear-gradient(180deg,var(--surface-2),var(--surface));box-shadow:var(--shadow-sm)}
+.secnote-title{font-weight:700;font-size:13.5px;letter-spacing:.5px;color:var(--accent);
+  text-transform:uppercase;margin-bottom:10px}
+.secnotecard ul{margin:0;padding-left:22px}
+.secnotecard ul li{margin:6px 0;line-height:1.75;font-size:15.2px;color:var(--ink-2)}
+.secnotecard ul li::marker{color:var(--accent)}
+
+.pagelinks{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);
+  text-decoration:none;padding:11px 18px;border-radius:12px;font-weight:680;font-size:14.5px;box-shadow:var(--shadow-sm);transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow);text-decoration:none;opacity:1}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.btn.ghost:hover{background:var(--accent-soft)}
+
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:50px 44px;margin-bottom:22px;color:#fff;
+  background:linear-gradient(135deg,#0b1220 0%,#1b2c5e 55%,#0b3b3a 100%);box-shadow:var(--shadow-lg)}
+[data-theme="dark"] .hero{background:linear-gradient(135deg,#070b14 0%,#142246 55%,#082b2a 100%)}
+.hero::before{content:"";position:absolute;inset:0;z-index:0;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.4px);background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(120deg,transparent,#000 40%,#000 70%,transparent);
+  mask-image:linear-gradient(120deg,transparent,#000 40%,#000 70%,transparent)}
+.hero::after{content:"";position:absolute;inset:0;z-index:0;
+  background:radial-gradient(120% 140% at 88% -20%,rgba(52,214,200,.30),transparent 55%),
+             radial-gradient(90% 120% at 0% 130%,rgba(111,141,255,.28),transparent 52%)}
+.hero>*{position:relative;z-index:1}
+.hero .hero-top{display:flex;align-items:center;gap:13px;margin-bottom:18px}
+.hero .hero-glyph{width:46px;height:46px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;
+  font-size:23px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.30);box-shadow:var(--shadow-sm);backdrop-filter:blur(4px)}
+.hero .kicker{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.78);margin-bottom:0}
+.hero h1{margin:0;font-size:clamp(30px,5vw,48px);line-height:1.12;font-weight:800;letter-spacing:-.015em;font-family:var(--title-font)}
+.hero p{margin:14px 0 0;font-size:clamp(15px,2vw,19px);color:rgba(255,255,255,.88);max-width:680px;font-family:var(--title-font)}
+.hero-stats{display:flex;gap:30px;margin-top:28px;flex-wrap:wrap}
+.hero-stat{display:flex;flex-direction:column;gap:3px}
+.hero-stat b{font-size:23px;font-weight:800;font-family:var(--title-font);letter-spacing:-.01em;color:#fff;line-height:1.1}
+.hero-stat span{font-size:12.5px;color:rgba(255,255,255,.72);letter-spacing:.04em}
+.hero-stat+.hero-stat{padding-left:30px;border-left:1px solid rgba(255,255,255,.18)}
+
+.searchbar{display:flex;align-items:center;gap:10px;margin:0 0 26px}
+.searchbar .field{position:relative;flex:1;max-width:520px}
+.searchbar input{width:100%;height:46px;border-radius:13px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);font-size:15px;padding:0 16px 0 44px;outline:none;transition:.2s;font-family:var(--sans)}
+.searchbar input:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.searchbar .ico{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:16px;pointer-events:none}
+.searchbar .count{font-size:13px;color:var(--muted);white-space:nowrap}
+.searchbar .count b{color:var(--accent)}
+
+.tagfilter{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 20px;align-items:center}
+.tagfilter .lab{font-size:13px;color:var(--muted);font-weight:600;margin-right:2px}
+.tchip{font-size:13px;font-weight:600;padding:7px 16px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink-2);cursor:pointer;transition:.18s}
+.tchip:hover{border-color:var(--accent);color:var(--accent)}
+.tchip.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.ecard .tags{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}
+.ecard .tags .tagpill{margin:0;align-self:auto}
+.ecard .timepill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;
+  color:var(--muted);background:var(--surface-2);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+.ecard .tagpill{display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:700;
+  color:var(--teal);background:var(--accent-soft);padding:4px 12px;border-radius:999px;margin:0 0 10px;align-self:flex-start;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.ecard{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);
+  border-radius:20px;overflow:hidden;color:var(--ink);box-shadow:var(--shadow-sm);
+  transition:transform .22s var(--ease),box-shadow .22s var(--ease),border-color .22s var(--ease)}
+.ecard:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));text-decoration:none}
+.ecard.hidden{display:none}
+.ecard .thumbwrap{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000;
+  border-left:3px solid hsl(var(--cat,210) 60% 52% / .9)}
+.ecard .thumb{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.ecard:hover .thumb{transform:scale(1.045)}
+.ecard .thumbwrap::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.45))}
+.ecard .durbadge{position:absolute;top:10px;right:10px;z-index:2;background:rgba(8,10,16,.62);color:#fff;
+  font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;backdrop-filter:blur(3px);letter-spacing:.02em;
+  font-variant-numeric:tabular-nums;pointer-events:none}
+.ecard .tagpill .catdot{width:8px;height:8px;border-radius:50%;background:hsl(var(--cat,210) 65% 48%);display:inline-block;margin-right:6px;vertical-align:middle}
+.ecard .tagpill .catdot+.txt{margin-left:0}
+.ecard .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;
+  background:rgba(255,255,255,.92);box-shadow:0 6px 20px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font-size:19px;color:#0b1220;transition:.22s}
+.ecard:hover .play{background:var(--accent);color:#fff}
+.ecard .body{padding:18px 20px 22px;background:linear-gradient(180deg,var(--surface),var(--surface-2));flex:1;display:flex;flex-direction:column}
+.ecard .src{font-size:12px;letter-spacing:.04em;color:var(--teal);font-weight:700;text-transform:uppercase}
+.ecard h3{margin:8px 0 4px;font-size:18.5px;color:var(--ink);line-height:1.35}
+.ecard .en{margin:0;font-size:13.5px;color:var(--muted);font-style:italic;font-family:var(--serif)}
+.ecard .meta{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+.ecard .one{margin:10px 0 14px;font-size:14px;color:var(--ink-2);line-height:1.65}
+.ecard .cta{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:680;color:var(--accent);margin-top:auto;padding-top:6px}
+.noresult{display:none;text-align:center;color:var(--muted);padding:48px 0 36px}
+.noresult.show{display:flex;flex-direction:column;align-items:center;gap:14px}
+.noresult .nr-ico{width:64px;height:64px;color:var(--muted);opacity:.8}
+.noresult .nr-title{font-size:17px;font-weight:700;color:var(--ink);margin:0}
+.noresult .nr-sub{font-size:14px;color:var(--muted);margin:0;max-width:420px;line-height:1.7}
+.noresult .nr-btn{margin-top:4px;border:1px solid var(--line);background:var(--surface);color:var(--accent);
+  font-weight:650;font-size:13.5px;padding:9px 18px;border-radius:11px;cursor:pointer;transition:.18s}
+.noresult .nr-btn:hover{border-color:var(--accent);background:var(--accent-soft)}
+
+.relwrap{margin:30px 0 0}
+.relwrap h2{font-size:19px;margin:0 0 14px;color:var(--ink);padding-left:14px;border-left:4px solid var(--teal)}
+.relgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.relcard{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  color:var(--ink);box-shadow:var(--shadow-sm);transition:.2s}
+.relcard:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--accent) 40%,var(--line));text-decoration:none}
+.relcard .rw{aspect-ratio:16/9;overflow:hidden;background:#000}
+.relcard .rw img{width:100%;height:100%;object-fit:cover;display:block}
+.relcard .rb{padding:11px 13px 14px}
+.relcard .rs{font-size:11px;color:var(--teal);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.relcard .rt{font-size:14.5px;color:var(--ink);line-height:1.35;margin:4px 0 0;font-weight:600}
+
+.kwbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 22px;
+  background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.kwbar .lead{font-size:13px;color:var(--muted);font-weight:600}
+.kwbar .chip{font-size:12.5px;padding:4px 11px;border-radius:999px;background:var(--surface);
+  border:1px solid var(--line);color:var(--ink-2);cursor:pointer;transition:.15s}
+.kwbar .chip:hover{border-color:var(--accent);color:var(--accent)}
+.kwbar .toggle{margin-left:auto}
+
+.tbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 22px}
+.tbar .field{position:relative;flex:1;min-width:220px;max-width:460px}
+.tbar input{width:100%;height:44px;border-radius:12px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);font-size:14.5px;padding:0 14px 0 42px;outline:none;transition:.2s;font-family:var(--sans)}
+.tbar input:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.tbar .ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px;pointer-events:none}
+.seg-toggle{display:inline-flex;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg-toggle .tbtn{border:0;background:transparent;color:var(--ink-2);font-size:13px;font-weight:600;
+  padding:9px 15px;cursor:pointer;transition:.15s;font-family:var(--sans)}
+.seg-toggle .tbtn:hover{color:var(--accent)}
+.seg-toggle .tbtn.active{background:var(--accent);color:var(--accent-ink)}
+.tbar .count{font-size:13px;color:var(--muted);white-space:nowrap}
+.tbar .count b{color:var(--accent)}
+
+.fabwrap{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;align-items:center;gap:10px;
+  opacity:0;pointer-events:none;transform:translateY(8px);transition:.25s}
+.fabwrap.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.fab{height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);cursor:pointer;font-size:13.5px;font-weight:600;line-height:1;
+  display:inline-flex;align-items:center;gap:6px;box-shadow:var(--shadow);text-decoration:none;transition:.2s}
+.fab:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.fab:active{transform:translateY(-1px)}
+
+footer{color:var(--muted);font-size:13px;text-align:center;margin-top:40px;line-height:1.7}
+
+#wbToast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);
+  background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:12px;font-size:14px;font-weight:600;
+  box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:.25s;z-index:80}
+#wbToast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (prefers-reduced-motion: no-preference){
+  .ecard{opacity:0;transform:translateY(14px);animation:wbCardIn .55s var(--ease) both}
+  .ecard:nth-child(1){animation-delay:.04s}
+  .ecard:nth-child(2){animation-delay:.09s}
+  .ecard:nth-child(3){animation-delay:.14s}
+  .ecard:nth-child(4){animation-delay:.19s}
+  .ecard:nth-child(5){animation-delay:.24s}
+  .ecard:nth-child(6){animation-delay:.29s}
+  .ecard:nth-child(7){animation-delay:.34s}
+  .ecard:nth-child(8){animation-delay:.39s}
+  .ecard:nth-child(9){animation-delay:.44s}
+  .ecard:nth-child(10){animation-delay:.49s}
+  .ecard:nth-child(11){animation-delay:.54s}
+  .ecard:nth-child(12){animation-delay:.59s}
+  .ecard:nth-child(13){animation-delay:.64s}
+  .ecard:nth-child(14){animation-delay:.69s}
+  .ecard:nth-child(15){animation-delay:.74s}
+  .ecard:nth-child(16){animation-delay:.79s}
+  .ecard:nth-child(17){animation-delay:.84s}
+  .ecard:nth-child(18){animation-delay:.89s}
+}
+@keyframes wbCardIn{to{opacity:1;transform:none}}
+@media (max-width:860px){
+  .layout{flex-direction:column}
+  nav.toc{position:static;flex:none;width:100%;max-height:none}
+  .seg{grid-template-columns:74px 1fr;gap:12px}
+  .seg.no-ts{grid-template-columns:1fr}
+  main.content{padding:22px 18px}
+  .cover,.hero{padding:34px 24px}
+  .cover{flex-direction:column;align-items:stretch}
+  .cover .cover-media{flex:none;max-width:none;margin-top:18px}
+  .wrap{padding:26px 16px 70px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr}
+}
+</style><script>(function(){try{var t=localStorage.getItem('wb_theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script></head><body><div id="wbProgress"></div><div class="topnav"><a class="brand" href="../../index.html"><span class="mark"></span>🐑的收藏库</a><nav class="breadcrumb" aria-label="页面切换"><span class="sep">›</span><span class="cur">总结分析</span><span class="sep dot">·</span><a href="transcript.html">逐字稿</a></nav><span class="grow"></span><a class="navlink" href="https://avmarketstrategist.substack.com/p/robotaxis-in-turkiye-why-marti-thinks" target="_blank" rel="noopener">原文 ↗</a><button class="icon-btn" onclick="wbCopyLink()" aria-label="复制本页链接">🔗 复制链接</button><button id="wbThemeBtn" class="icon-btn theme-btn" onclick="wbToggleTheme()" aria-label="切换深浅色主题"></button></div><div class='wrap'><header class="cover"><div class="cover-text"><div class="kicker">AV Market Strategist · Substack（Autonomy Insiders）</div><h1>土耳其的 Robotaxi 算术：Marti 联合创始人 Cankut Durgun 论为何稀缺市场反而能跑通</h1><p class="sub">Robotaxis in Türkiye: Why Marti Thinks the Math Can Work</p><div class="tags"><span class="tag">⏱ 39:25</span><span class="tag">👤 Cankut Durgun（Marti 联合创始人、总裁兼 COO）、Daniel Abreu Marques（AV Market Strategist / Autonomy Insiders 主持人）</span><span class="tag">🗓 2026-12</span></div><div class="etabs"><a class="etab active" href="index.html">📊 总结分析</a><a class="etab" href="transcript.html">📝 逐字稿</a></div></div><div class="cover-media"><img src="cover.jpg" alt="cover"></div></header><div class="video-wrap" style="background:#0b1220"><img src="cover.jpg" alt="poster" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain"><a class="watchbtn" href="https://www.youtube.com/watch?v=hYGB3yoLvgc" target="_blank" rel="noopener">▶ 在 YouTube 观看</a></div><div class="layout"><nav class="toc"><h4>目录</h4><a href="#s0">结论先行</a><a href="#s1">一、为什么是土耳其：把默认假设反过来</a><a href="#s2">二、进口税、Togg 与本土化的理由</a><a href="#s3">三、Marti 到底给自动驾驶公司什么：一站式商店</a><a href="#s4">四、高端 robocar 与每公里成本</a><a href="#s5">五、地缘政治：多源供应商的审慎组合</a><a href="#s6">六、伊斯坦布尔的路口与技术栈的学习曲线</a><a href="#s7">七、远程协助应该放在哪里：数据主权的先例</a><a href="#s8">八、监管：哪一部法规才是关口</a><a href="#s9">九、出租车协会诉讼：裁决改变了什么、没改变什么</a><a href="#s10">十、为什么现在给 robotaxi 上保险还太早</a><a href="#s11">十一、司机不会减少：19 倍峰谷差的经济学</a><a href="#s12">十二、五年展望与创始人领导</a><a href="#s13">存疑与局限</a></nav><main class="content"><h1>土耳其的 Robotaxi 算术：为什么 Marti 认为稀缺市场反而能跑通</h1>
+<blockquote>来源：*AV Market Strategist*（Autonomy Insiders 播客）· 对 Marti 联合创始人、总裁兼 COO Cankut Durgun 的访谈｜发布于 2026-12-09，时长 39:25</blockquote>
+<blockquote>原始链接：[avmarketstrategist.substack.com](https://avmarketstrategist.substack.com/p/robotaxis-in-turkiye-why-marti-thinks) ｜ [YouTube 收听](https://youtu.be/hYGB3yoLvgc)</blockquote>
+<blockquote></blockquote>
+<blockquote><strong>底稿说明</strong>：本期 Substack 未提供官方转录（posts API 中 <code>videoUpload.transcription</code> 与 <code>podcastUpload.transcription</code> 均为 <code>null</code>），YouTube 字幕因 bot 校验无法抓取；英文底稿由本地 faster-whisper <code>small.en</code> 语音识别生成（675 段 → 合并为 114 段，均带真实 <code>mm:ss</code> 时间戳），中文为逐段机器翻译并经专名归一。已按上下文校正明显误听，包括：Cancun Durgun → <strong>Cankut Durgun</strong>、Marty/Margie → <strong>Marti</strong>、TOG → <strong>Togg</strong>、Togloos → <strong>Togg&#x27;s</strong>、TrueTech → <strong>TRUTEK</strong>、Commcar/Konkar → <strong>CalmCar</strong>、Margie → <strong>Marti</strong>、Tuqia/Turkia/Tukeya → <strong>Türkiye</strong>、&quot;right telling business&quot; → <strong>ride-hailing business</strong>、&quot;recruit their investment cost&quot; → <strong>recoup their investment cost</strong>。章节时间依据官方节目简介提供的 17 个 CHAPTERS 时间戳，吸附到真实段落边界。个别句子 ASR 存在歧义（详见文末「存疑与局限」）。以下引文与数字均来自本期真实逐字稿。</blockquote>
+<hr>
+<h2 id="s0">结论先行</h2>
+<p>这期访谈的价值，在于它把「robotaxi 应该先在司机贵的市场落地」这条行业默认假设，用一个反例完整地拆开了。Durgun 的论证有一根清晰的主轴：</p>
+<ol><li><strong>稀缺市场改变的不是成本，而是需求结构</strong>。伊斯坦布尔约 2,000 万人、仅约 2 万辆牌照出租车（每千人 1 辆；巴黎约 25、纽约约 14），打车供给渗透率极低。robotaxi 在这里不是「替代出租车」，而是像网约车一样<strong>从零创造此前未被满足的需求</strong>——这是 Marti 四维论证里的第一维。</li><li><strong>另外三维是高利用率、监管灵活度与本土制造能力</strong>。伊斯坦布尔常年位居全球最拥堵城市前五 → 高利用率摊薄高前置资本投入；土耳其不是欧盟成员 → 能用不同节奏、为本地条件定制法规；Togg/TRUTEK 已证明本土能造电动车和自动驾驶 → 进口税可大幅下降。</li><li><strong>Marti 的角色是「一站式商店」而非技术方</strong>。它提供需求入口（自有 App 里的 RoboMart）、监管对接、停车/充电/维保运营，把自动驾驶技术栈留给伙伴；且双方<strong>非排他</strong>——已官宣美国 Tensor 与中国 CalmCar，并在与其他地区厂商深入洽谈。</li><li><strong>买单的是 Marti 自己</strong>：试点阶段车辆由 Marti 全额自购（不是第三方融资），一台两台、按监管批准推进；等规模化路径和经济性清晰后再开放给第三方融资平台。</li><li><strong>关键指标不是车价，是每公里成本</strong>。高端 robocar 虽贵，但跑得远、寿命长；Marti 会同时部署多家车辆，用真实数据比较每公里成本与维保要求再筛选。</li><li><strong>robotaxi 不会消灭司机，反而扩大队伍</strong>。需求峰谷差达 19 倍（工作日 18 点与凌晨 2–3 点），自动驾驶重资本、需高利用率，只覆盖基础需求；3 倍到 19 倍的剩余需求仍由人类司机满足。Durgun 称司机数会从今天约 59.7 万增至稳态超 100 万。</li></ol>
+<p>一句话：Marti 押注的不是「自动驾驶比人便宜」，而是「在一个供给极度稀缺的市场，自动驾驶能把蛋糕做大——大到需要更多的车，也需要更多的人来开车」。</p>
+<h2 id="s1">一、为什么是土耳其：把默认假设反过来</h2>
+<p>主持人在开场就把反差摆出来：</p>
+<blockquote>「多数 robotaxi 故事都始于司机昂贵的市场，而今天这个市场恰恰相反。在土耳其，一辆新车价格超过月最低工资的 50 倍，司机每公里收入比美国低 3 到 4 倍，而伊斯坦布尔这座约 2,000 万人口的城市，每千人只有约一辆出租车。」</blockquote>
+<p>按常规逻辑，人力便宜意味着自动驾驶的经济性更晚才成立。Durgun 承认这个判断「并非完全错」，但认为土耳其有四个因素让它反而可能成为先行者：</p>
+<blockquote>「土耳其市场有几个有利因素，说明我们其实可以成为自动驾驶推广的先行者。」</blockquote>
+<p><strong>第一维·稀缺</strong>。伊斯坦布尔约 2,000 万人、约 2 万辆牌照出租车。Marti 的网约车四年做到 59.7 万注册司机、服务 890 万用户（其中 510 万用过网约车），靠的正是出租车供给的低渗透：</p>
+<blockquote>「你们所做的，并不是替代一个既有选项……在土耳其，你们有机会——就像我们做网约车那样——让自动驾驶服务从零创造需求，满足现有供给未覆盖的部分。」</blockquote>
+<p><strong>第二维·高利用率</strong>。伊斯坦布尔「无论看哪个交通指数，大概都排在全球最拥堵城市的前一到五名」。密集城市造就高利用率，而高利用率是摊薄自动驾驶高前置资本投入的必要条件——Durgun 反复强调「是利用率让自动驾驶在经济上可行」。</p>
+<p><strong>第三维·监管灵活度</strong>。土耳其&quot;在欧洲也有它的一席之地&quot;，但不是欧盟成员，因此「有更大的灵活性，为市场具体条件设计法规，并以不同于更统一、更保守市场的节奏推进」。</p>
+<p><strong>第四维·本土制造与数据主权</strong>。见下节。</p>
+<h2 id="s2">二、进口税、Togg 与本土化的理由</h2>
+<p>主持人提出一个尖锐问题：燃油车进口税高，电动车也贵两倍——如果 robotaxi 在美国不补贴就能跑通，土耳其还需要更多成本下降才行。</p>
+<p>Durgun 用电动车先例回应：燃油车进口税高（视排量），但<strong>电动车显著更低、本土生产的电动车更低</strong>。土耳其有本土品牌 <strong>Togg</strong>（拼写 T-O-G-G），其自动驾驶子公司 <strong>TRUTEK</strong>（T-R-U-T-E-K）正在本土部署自动驾驶方案，先搭载在 Togg 电动车上。更关键的是，欧洲道路上很多车本就在土耳其生产——欧盟头部车企在布尔萨（Bursa，离伊斯坦布尔约两三小时车程）设有基地。</p>
+<blockquote>「土耳其具备工程诀窍、生产和制造能力……也有能力在本土生产自动驾驶技术。」</blockquote>
+<p>他进一步给出一条长期判断：出于安全要求和数据敏感性（乘客的家与工作地点、行踪），<strong>认真对待自动驾驶的国家会越来越倾向部署本土方案</strong>，而土耳其「无论整车制造能力，还是电动车与自动驾驶能力，都具备条件」。主持人顺势追问这会不会让土耳其成为「面向欧洲的 robotaxi 出口国」，Durgun 未否认这条路径。</p>
+<h2 id="s3">三、Marti 到底给自动驾驶公司什么：一站式商店</h2>
+<p>主持人以「假如我是一家 AV 公司的 CEO 想进土耳其」发问，Durgun 把 Marti 的价值拆成三块：</p>
+<table><thead><tr><th>提供什么</th><th>具体内容</th></tr></thead><tbody><tr><td>需求入口</td><td>自有 App 里的 <strong>RoboMart</strong>，承载任何伙伴的自动驾驶技术栈</td></tr><tr><td>监管对接</td><td>与负责牌照、地图条件、标识的监管机构沟通，确保试点审批</td></tr><tr><td>运营保障</td><td>停车、充电、维修、保养——来自七年多、数万台两轮电动车队的管理经验</td></tr></tbody></table>
+<blockquote>「用一个不太准确的说法，我们有点像是想进入土耳其市场的自动驾驶技术提供商的一站式商店。」</blockquote>
+<p>合作模式是<strong>双向非排他</strong>：「我们不要求合作方排他，合作方也不要求我们排他。」目的是成为各家进入土耳其时的首选伙伴。已官宣两家：<strong>Tensor</strong>（美国）与 <strong>CalmCar</strong>（中国）；还在与其他地区的技术方深入洽谈。</p>
+<p>关于谁买单，答案很直接：<strong>Marti 自购</strong>。「目前的融资方式是我们直接全额购买车辆。Tensor 是这样，CalmCar 合作也是。」试点阶段「一台两台，按监管批准的范围」，先在预设路线上证明有需求且安全。等经济性明确、利用率到位、规模化路径清晰后，「我确实认为它们会对第三方融资平台有吸引力」。</p>
+<h2 id="s4">四、高端 robocar 与每公里成本</h2>
+<p>主持人指出看似矛盾之处：Tensor 的 robocar 是高端私人拥有型车，但 Marti 自己的测算说土耳其需要比美国便宜得多的车才能盈亏平衡。Durgun 的回答把指标从「车价」换成了「每公里成本」：</p>
+<blockquote>「要看的重要指标不只是车辆的前置成本，而是每行驶公里的成本。高端车、以及为私人拥有而设计的车，优势之一是能跑更远的距离、使用寿命更长。」</blockquote>
+<p>做法是同时部署多家伙伴的车，用真实运营数据比较每公里成本、维修保养要求和运营成本，看「哪些车能提供在土耳其市场成功所必需的参数」。这与常被引用的「低价车才适合低收入市场」直觉相反——Marti 赌的是全生命周期成本，而非购车价。</p>
+<p>另一边，CalmCar 是中国玩家，「以驾驶辅助和量产车闻名，L4 机器人巴士也已在中国运营」，首辆车已在伊斯坦布尔。路径是三步走：<strong>闭环测试 → 开放道路测试 → 规模化</strong>，目前正等当局批准闭环测试。Durgun 强调：</p>
+<blockquote>「我们的最终目标不只是第一个引入车辆，而是第一个规模化。」</blockquote>
+<h2 id="s5">五、地缘政治：多源供应商的审慎组合</h2>
+<p>被问到「软件来自哪里是否重要」时，Durgun 把供应链多元化与地缘政治多元化并在一起：</p>
+<blockquote>「现阶段拥有来自不同地区的自动驾驶技术提供商是正确做法——既从跨公司分散供应链的角度，也从跨不同地缘政治伙伴分散供应链的角度。」</blockquote>
+<p>于是有了美国 Tensor + 中国 CalmCar + 其他地区深入洽谈的组合。他称土耳其「既与西方有紧密联系，也与东方有紧密联系，还与许多邻国联系紧密」，处于「世界物理地图的中心」。但他也预判本土方案终将出现，因此初期保持供应商多元、对本土合作开放是审慎之举。</p>
+<h2 id="s6">六、伊斯坦布尔的路口与技术栈的学习曲线</h2>
+<p>从合同转到街头。伊斯坦布尔「多山、被博斯普鲁斯海峡分割、大量摩托穿行」，是全球最拥堵城市之一。Durgun 认为土耳其驾驶条件与旧金山不同，但「与许多中国城市没那么不同」。最大的担忧是路口：</p>
+<blockquote>「你几乎不可能直接往前走，除非先示意自己要动了，从而吓住路口的其他车辆和行人——有时这是必要的。」</blockquote>
+<p>这在美国城市少见，但在一些中国城市与新兴市场常见。他因此判断「那些环境里的技术栈需要学习，预计其中一些在土耳其市场会有更快的学习曲线」——这正是多供应商策略的另一层理由。</p>
+<h2 id="s7">七、远程协助应该放在哪里：数据主权的先例</h2>
+<p>一个少被谈及的运营问题：每辆 robotaxi 背后都有远程安全员，该放在伊斯坦布尔、还是硅谷/深圳？Durgun 认为监管尚未定论，但「设在伊斯坦布尔是审慎的」，理由有二：<strong>安全上的近距离</strong>，以及<strong>责任认定</strong>——干预失败或不足时，位于本国境内更有利。</p>
+<p>他用土耳其微出行法规作类比：电动滑板车的用户、车辆与运营数据服务器必须留在境内，且一定比例车队需本土制造。由此推论，自动驾驶的「远程座舱功能应设在土耳其境内」。</p>
+<h2 id="s8">八、监管：哪一部法规才是关口</h2>
+<p>主持人梳理土耳其已有的监管拼图：国家 AI 行动计划（约四个月前由总统签署、工业与技术部起草，把 robotaxi 列为物理 AI 主要落地形式）、2024 年起镜像欧盟的自动驾驶系统型式认证路径、拟让内政部成为常设主管机构的自动驾驶法草案、带监管沙箱的 AI 计划。</p>
+<p>Durgun 的回答是「不是单一文件，而是跨部门协作」：AI 行动计划由工业与技术部负责，但车辆认证、客运、道路安全、本地运营还涉及内政部等多部门。欧盟型式认证方案对土耳其有效，是基线，但「先例表明我们也会有灵活性，以更快节奏推进」。这也是他强调「与本土伙伴合作是正确的路」的原因——本土伙伴能同时对接多个部门。</p>
+<h2 id="s9">九、出租车协会诉讼：裁决改变了什么、没改变什么</h2>
+<p>Marti 与出租车协会打了约四年官司。10 月 23 日，伊斯坦布尔地区上诉法院推翻一审，裁定其网约车不构成不正当竞争（<strong>尚未终审</strong>，出租车方将上诉至最高法院）。</p>
+<p>Durgun 的区分很清楚：</p>
+<ul><li><strong>改变了什么</strong>：运营环境「比过去更清晰」，是积极进展。</li><li><strong>没改变什么</strong>：诉讼只涉及汽车叫车与摩托车叫车，不含出租车叫车、微出行与快递；且<strong>自动驾驶从试点到规模化的监管路径是另一条独立路径</strong>，需从零推进。</li><li><strong>与出租车的关系</strong>：「在我们看来出租车是伙伴。」伊斯坦布尔 80% 的牌照出租车已注册在 Marti 平台，「我们不仅与他们合作，实际上也被他们所用，很多把我们的平台当需求来源」。他判断 robotaxi 与网约车一样是「演进而非替代」，将与出租车共存——因为供给可获得性才是主要约束，新供给是把市场做大，而非从既有玩家手里抢份额。</li></ul>
+<h2 id="s10">十、为什么现在给 robotaxi 上保险还太早</h2>
+<p>主持人指出保险往往决定试点推进速度。Durgun 的判断是「谈保险还太早」：</p>
+<blockquote>「要给风险定价我们需要数据，而自动驾驶汽车的数据根本不存在。试点会提供一部分，但要达到规模——需要数百万公里的行驶里程，才有足够数据定价。」</blockquote>
+<p>除里程外，还需要不同天气模式、不同城市的数据，以及技术方、运营商、制造商之间<strong>责任分配的清晰界定</strong>——这些在土耳其都尚未确定。因此必须先超越试点、积累规模化数据，保险定价才成立。</p>
+<h2 id="s11">十一、司机不会减少：19 倍峰谷差的经济学</h2>
+<p>这是全期最反直觉、也最扎实的一段。主持人问：面对近 60 万注册司机，和担心就业的土耳其政治家，你会说什么？</p>
+<blockquote>「我不认为 59.7 万名司机会因为自动驾驶而减少。」</blockquote>
+<p>Durgun 的推算有两步。<strong>其一，稳态规模</strong>：全球网约车平台注册司机约占一国劳动力的 2–4%；土耳其劳动力约 4,000 万，取中值意味着稳态下有「远超 100 万」名司机——远高于今天的 59.7 万。<strong>其二，峰谷结构</strong>：</p>
+<table><thead><tr><th>需求时段</th><th>相对低谷倍数</th></tr></thead><tbody><tr><td>工作日高峰（约 18 点）</td><td>19×</td></tr><tr><td>工作日低谷（凌晨 2–3 点）</td><td>1×（基准）</td></tr><tr><td>白天低谷（约 11 点）</td><td>仍有 5×</td></tr></tbody></table>
+<p>自动驾驶汽车是高额前置资本投入，需要极高利用率才能回本。若按满足高峰需求的数量部署，低谷时车辆就会闲置。因此「100% 依赖自动驾驶车队并不经济」。他的结论是一个分层方案：</p>
+<blockquote>「会有一个基础层级的需求——也许是一倍、两倍、三倍低谷量——由自动驾驶汽车满足；从三倍到十九倍的剩余六倍差额，仍由人类司机满足。」</blockquote>
+<p>所以 Marti 对外传达的是：<strong>未来不仅会有更多自动驾驶汽车，相对今天也会有更多人类司机</strong>。</p>
+<h2 id="s12">十二、五年展望与创始人领导</h2>
+<p>五年后，Durgun 预计 Marti 有 <strong>100–150 万人类司机</strong>，服务 nearly 全土耳其 8,500 万人口（今天已服务 890 万平台用户）。对自动驾驶，他判断：</p>
+<ul><li><strong>技术可行性与车辆可获得性清晰</strong>；经济可行性与监管路径明确后，稳态下土耳其会有「数万乃至数十万辆」自动驾驶汽车；</li><li>是否五年内发生「我不知道」，但「在稳态下，这一定会发生」。</li></ul>
+<p>他最后强调 Marti 是创始人领导的公司（自己 40 岁，合伙人 30 多岁），认为科技公司的创始人领导制有良好业绩记录，「非常投入，会在网约车和自动驾驶两个领域同时看到这一切展开」。</p>
+<h2 id="s13">存疑与局限</h2>
+<ul><li><strong>ASR 歧义</strong>：英文底稿为 Whisper 转录，个别句子存在误听或语法颠倒（如 &quot;Autonomy has always been on our mind&quot;、&quot;pre-2015 is the way to think about it&quot; 等处按上下文判读）。涉及关键结论的数字（19 倍/5 倍峰谷差、59.7 万/100–150 万司机、每千人 1 辆/2 万辆出租车、17 个章节时间）均来自真实转录与官方节目简介，可信度较高。</li><li><strong>数字均为公司自述</strong>：利用率、车型成本、司机规模等数据出自 Durgun 与 Marti 投资人材料，未经独立第三方验证。</li><li><strong>中译为机器翻译</strong>：中文为 Google/MyMemory 逐段机翻并经专名归一，个别措辞可能生硬；<strong>以英文原文为准</strong>。</li><li><strong>时间轴</strong>：章节时间依据官方简介的 17 个 CHAPTERS 时间戳吸附到真实段落边界；逐字稿时间戳来自本地 Whisper 转录，与视频实际时间可能有秒级误差。</li></ul>
+<hr>
+<p>*本站点由 WorkBuddy 自动整理 · 本期 Substack 未提供官方转录，英文底稿由 faster-whisper small.en 本地语音识别生成并经专名校对，中文为机器翻译 + 专名归一，仅供学习与参考。*</p></main></div><div class="pagelinks"><a class="btn" href="transcript.html">查看中英对照逐字稿 →</a></div><section class="relwrap"><h2>📚 更多收藏</h2><div class="relgrid"><a class="relcard" href="../pony-ai-scaling-robotaxis/index.html"><div class="rw"><img loading="lazy" src="../pony-ai-scaling-robotaxis/cover.jpg" alt=""></div><div class="rb"><div class="rs">AV Market Strategist · Substack（Autonomy Insiders）</div><div class="rt">小马智行的 Robotaxi 扩张手册：单位经济、车队所有权与盈亏平衡车队规模</div></div></a><a class="relcard" href="../tesla-robotaxi-unsupervised-templeton/index.html"><div class="rw"><img loading="lazy" src="../tesla-robotaxi-unsupervised-templeton/cover.jpg" alt=""></div><div class="rb"><div class="rs">Autonomy Insiders · The AV Market Strategist（Substack，主持人 Daniel Abreu Marques）</div><div class="rt">特斯拉的 Robotaxi 真的「无人」吗？Brad Templeton：真正的里程碑不是把人从车里拿掉，是不再需要人盯着</div></div></a><a class="relcard" href="../charterup-autonomous-group-transport-harris/index.html"><div class="rw"><img loading="lazy" src="../charterup-autonomous-group-transport-harris/cover.jpg" alt=""></div><div class="rb"><div class="rs">The Driverless Digest · Harry Campbell</div><div class="rt">CharterUP 的赌注：自动驾驶真正的第一桶金不在轿车，在「成组出行」</div></div></a><a class="relcard" href="../grab-autonomous-vehicle-playbook-ong/index.html"><div class="rw"><img loading="lazy" src="../grab-autonomous-vehicle-playbook-ong/cover.jpg" alt=""></div><div class="rb"><div class="rs">AV Market Strategist · Autonomy Insiders</div><div class="rt">Grab 的自动驾驶打法：东南亚不要「替代人」，要「编排人机混合车队」</div></div></a></div></section><footer>本站点由 WorkBuddy 自动整理 · 英文为 Whisper 语音识别、中文为机器翻译并经专有名词校对，仅供学习与参考。</footer></div><div id="wbTop" class="fabwrap"><a class="fab" href="../../index.html" aria-label="返回主页">↩ 返回主页</a><button class="fab" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到顶部">↑ 回到顶部</button></div><script>
+function wbToggleTheme(){var h=document.documentElement;var c=h.getAttribute('data-theme');var n=c==='dark'?'light':'dark';h.setAttribute('data-theme',n);try{localStorage.setItem('wb_theme',n);}catch(e){}wbThemeIcon();}
+function wbThemeIcon(){var b=document.getElementById('wbThemeBtn');if(!b)return;var c=document.documentElement.getAttribute('data-theme');b.textContent=c==='dark'?'☀':'☾';}
+function wbCopyLink(){var u=location.href;var done=function(){wbToast('链接已复制到剪贴板');};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){wbFallbackCopy(u,done);});}else{wbFallbackCopy(u,done);}}
+function wbFallbackCopy(u,done){var t=document.createElement('textarea');t.value=u;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(t);done();}
+function wbToast(msg){var el=document.getElementById('wbToast');if(!el)return;el.textContent=msg;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('show');},1900);}
+function wbGoSlide(name){var el=document.getElementById(name);if(!el)return;el.scrollIntoView({behavior:'smooth',block:'center'});}
+wbThemeIcon();
+var wbBar=document.getElementById('wbProgress');
+if(wbBar){var wbUpd=function(){var d=document.documentElement;var s=d.scrollTop,mx=d.scrollHeight-d.clientHeight;wbBar.style.width=(mx>0?(s/mx*100):0)+'%';};window.addEventListener('scroll',wbUpd,{passive:true});wbUpd();}
+var wbTop=document.getElementById('wbTop');
+if(wbTop){var wbTopUp=function(){if(window.scrollY>600)wbTop.classList.add('show');else wbTop.classList.remove('show');};window.addEventListener('scroll',wbTopUp,{passive:true});wbTopUp();}
+</script><script>
+function wbTocSpy(){var links=[].slice.call(document.querySelectorAll('nav.toc a'));if(!links.length)return;var map={};links.forEach(function(a){var h=(a.getAttribute('href')||'').replace(/^#/,'');if(h)map[h]=a;});var heads=[].slice.call(document.querySelectorAll('main.content h2[id],main.content h3[id]'));if(!heads.length)return;function upd(){var y=window.scrollY+150,cur=heads[0].id;for(var i=0;i<heads.length;i++){if(heads[i].offsetTop<=y)cur=heads[i].id;}links.forEach(function(a){a.classList.remove('active');});if(map[cur])map[cur].classList.add('active');}window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd,{passive:true});upd();}
+wbTocSpy();
+</script><div id='wbToast'></div></body></html>
