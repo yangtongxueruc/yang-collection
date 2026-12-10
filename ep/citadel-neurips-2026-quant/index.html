@@ -1,0 +1,445 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>市场是一串 Token，但通用大模型记着未来：Citadel 在 NeurIPS 2026 讲评测才是真壁垒 · 总结分析</title><meta name='description' content='两位讲者合起来给出同一判断：市场是几百万参与者适应出来的 Token 流（澳交所 1900 只股票、一年约 65 亿事件、全球每天 TB 级），通用大模型因为「记得未来」而无法直接用于回测——14 个模型猜新闻发布日期，知识截止前约 49% 精确到日，越界后归零。真正的壁垒是评测：历史只能精确重建一次，好的评测只能在领域里长出来。'><meta property='og:title' content='市场是一串 Token，但通用大模型记着未来：Citadel 在 NeurIPS 2026 讲评测才是真壁垒 · 总结分析'><meta property='og:description' content='两位讲者合起来给出同一判断：市场是几百万参与者适应出来的 Token 流（澳交所 1900 只股票、一年约 65 亿事件、全球每天 TB 级），通用大模型因为「记得未来」而无法直接用于回测——14 个模型猜新闻发布日期，知识截止前约 49% 精确到日，越界后归零。真正的壁垒是评测：历史只能精确重建一次，好的评测只能在领域里长出来。'><meta property='og:type' content='website'><meta property='og:image' content='https://yangtongxueruc.github.io/yang-collection/ep/citadel-neurips-2026-quant/slides/slide01.webp'><meta name='twitter:card' content='summary_large_image'><link rel='canonical' href='https://yangtongxueruc.github.io/yang-collection'><link rel='preconnect' href='https://fonts.googleapis.cn' crossorigin><link href='https://fonts.googleapis.cn/css2?family=Ubuntu:wght@400;500;700;800&display=swap' rel='stylesheet'><style>
+:root{
+  --bg:#f4f3f0; --surface:#ffffff; --surface-2:#f1f3f6;
+  --ink:#16181d; --ink-2:#3a3e47; --muted:#6b7280;
+  --line:#e5e8ec; --line-soft:#eef0f3;
+  --accent:#2f5fff; --accent-ink:#ffffff; --accent-soft:rgba(47,95,255,.10);
+  --teal:#0e9f9a; --amber:#b4730a;
+  --mark:#ffe08a; --mark-ink:#3a2c00;
+  --shadow-sm:0 1px 2px rgba(22,24,29,.05);
+  --shadow:0 1px 2px rgba(22,24,29,.04),0 12px 30px rgba(22,24,29,.07);
+  --shadow-lg:0 20px 50px rgba(22,24,29,.12);
+  --radius:18px; --radius-sm:12px;
+  --serif:"Iowan Old Style","Palatino Linotype",Georgia,"Songti SC","SimSun",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Helvetica,Arial,sans-serif;
+  --mono:"SFMono-Regular",ui-monospace,Menlo,Consolas,monospace;
+  --maxw:1200px;
+  --title-font:"Ubuntu",var(--sans);
+  --ease:cubic-bezier(.2,.7,.3,1);
+}
+[data-theme="dark"]{
+  --bg:#0b0e14; --surface:#12151b; --surface-2:#161a21;
+  --ink:#eceef2; --ink-2:#c8ccd4; --muted:#9aa3b2;
+  --line:#232833; --line-soft:#1c2029;
+  --accent:#6f8dff; --accent-ink:#0c0d10; --accent-soft:rgba(111,141,255,.16);
+  --teal:#34d6c8; --amber:#e0a64b;
+  --mark:#7a5b12; --mark-ink:#ffe9b0;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 30px rgba(0,0,0,.4);
+  --shadow-lg:0 20px 50px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:16.5px;line-height:1.8;-webkit-font-smoothing:antialiased;
+  transition:background .3s ease,color .3s ease}
+img{max-width:100%}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.ecard:focus-visible{outline-offset:3px}
+
+#wbProgress{position:fixed;top:0;left:0;height:3px;width:0;z-index:50;
+  background:linear-gradient(90deg,var(--accent),var(--teal));transition:width .1s linear}
+
+.topnav{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;
+  padding:12px 26px;background:color-mix(in srgb,var(--surface) 82%,transparent);
+  backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);
+  border-bottom:1px solid var(--line)}
+.topnav .brand{display:flex;align-items:center;gap:9px;color:var(--ink);font-weight:700;font-size:15px;text-decoration:none}
+.topnav .brand .mark{width:22px;height:22px;border-radius:7px;
+  background:linear-gradient(135deg,var(--accent),var(--teal));box-shadow:var(--shadow-sm)}
+.topnav .grow{flex:1}
+.topnav a.navlink{color:var(--ink-2);font-weight:600;font-size:14px;padding:6px 4px}
+.topnav a.navlink:hover{color:var(--accent);text-decoration:none}
+.topnav .breadcrumb{display:flex;align-items:center;gap:8px;font-size:13.5px;min-width:0;margin-left:4px}
+.topnav .breadcrumb .sep{color:var(--muted);opacity:.55;font-weight:400;flex:0 0 auto}
+.topnav .breadcrumb a{color:var(--ink-2);font-weight:600;text-decoration:none;white-space:nowrap;flex:0 0 auto}
+.topnav .breadcrumb a:hover{color:var(--accent);text-decoration:none}
+.topnav .breadcrumb .cur{color:var(--accent);font-weight:700;white-space:nowrap;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{flex:0 0 auto;height:38px;padding:0 13px;border-radius:11px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);cursor:pointer;font-size:13.5px;font-weight:600;line-height:1;
+  display:inline-flex;align-items:center;gap:6px;transition:.2s}
+.icon-btn:hover{border-color:var(--accent);transform:translateY(-1px);box-shadow:var(--shadow-sm);color:var(--accent)}
+.theme-btn{width:38px;padding:0;justify-content:center;font-size:16px}
+.etab{font-size:13.5px;font-weight:660;padding:7px 15px;border-radius:11px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink-2);text-decoration:none;transition:.18s;display:inline-flex;align-items:center;gap:6px}
+.etab:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.etab.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:40px 24px 90px}
+
+.cover{position:relative;overflow:hidden;border-radius:24px;padding:40px;margin-bottom:30px;
+  color:#fff;background:linear-gradient(135deg,#0b1220 0%,#1b2c5e 55%,#0b3b3a 100%);box-shadow:var(--shadow-lg);
+  display:flex;gap:34px;align-items:center}
+[data-theme="dark"] .cover{background:linear-gradient(135deg,#070b14 0%,#142246 55%,#082b2a 100%)}
+.cover::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(120% 120% at 85% -10%,rgba(52,214,200,.22),transparent 55%),
+             radial-gradient(90% 90% at 0% 120%,rgba(111,141,255,.20),transparent 50%);pointer-events:none}
+.cover>*{position:relative;z-index:1}
+.cover .cover-text{flex:1;min-width:0}
+.cover .cover-media{flex:0 0 36%;max-width:360px}
+.cover .cover-media img{width:100%;height:auto;border-radius:14px;display:block;
+  box-shadow:0 14px 40px rgba(0,0,0,.45);background:#0b1220}
+.cover .kicker{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:rgba(255,255,255,.72);margin-bottom:14px}
+.cover .kicker::before{content:"";width:22px;height:2px;background:var(--teal);display:inline-block}
+.cover h1{margin:0 0 10px;font-size:clamp(27px,4.4vw,42px);line-height:1.22;font-weight:780;letter-spacing:-.01em}
+.cover .sub{margin:0;font-size:clamp(15px,2vw,19px);color:rgba(255,255,255,.86);font-family:var(--serif);font-style:italic}
+.cover .tags{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.22);color:#fff;padding:5px 12px;border-radius:999px;font-size:13px;backdrop-filter:blur(4px)}
+.cover .etabs{margin-top:18px;display:flex;gap:9px;flex-wrap:wrap}
+.cover .etab{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff}
+.cover .etab:hover{border-color:var(--teal);color:#fff;text-decoration:none}
+.cover .etab.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+.layout{display:flex;gap:34px;align-items:flex-start}
+nav.toc{position:sticky;top:78px;flex:0 0 244px;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--radius-sm);padding:18px 16px;
+  max-height:calc(100vh - 100px);overflow:auto;box-shadow:var(--shadow-sm);
+  scrollbar-width:thin;scrollbar-color:var(--accent-soft) transparent}
+nav.toc h4{margin:0 0 12px;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+nav.toc a{display:block;color:var(--ink-2);text-decoration:none;padding:7px 10px;border-radius:9px;
+  font-size:13.5px;line-height:1.5;border-left:2px solid transparent;transition:.18s}
+nav.toc a:hover{background:var(--accent-soft);color:var(--accent);border-left-color:var(--accent);text-decoration:none}
+nav.toc a.active{background:var(--accent-soft);color:var(--accent);border-left-color:var(--accent);font-weight:700}
+main.content{flex:1;min-width:0;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:30px 34px;box-shadow:var(--shadow)}
+
+/* 滚动条美化（全局：适用于章节列表、逐字稿区、整页等所有滚动区域） */
+html{scrollbar-width:thin;scrollbar-color:rgba(125,150,170,.45) transparent}
+[data-theme="dark"] html{scrollbar-color:rgba(180,200,215,.28) transparent}
+html{overflow-y:scroll}
+html::-webkit-scrollbar{width:10px;height:10px}
+html::-webkit-scrollbar-track{background:transparent}
+html::-webkit-scrollbar-thumb{background:rgba(125,150,170,.35);border-radius:999px;
+  border:2px solid transparent;background-clip:content-box;transition:background .2s}
+html::-webkit-scrollbar-thumb:hover{background:rgba(52,214,200,.55);background-clip:content-box}
+[data-theme="dark"] html::-webkit-scrollbar-thumb{background:rgba(180,200,215,.22);background-clip:content-box}
+[data-theme="dark"] html::-webkit-scrollbar-thumb:hover{background:rgba(52,214,200,.55);background-clip:content-box}
+html::-webkit-scrollbar-corner{background:transparent}
+nav.toc::-webkit-scrollbar{width:8px;height:8px}
+nav.toc::-webkit-scrollbar-track{background:transparent}
+nav.toc::-webkit-scrollbar-thumb{background:rgba(125,150,170,.35);border-radius:999px;
+  border:2px solid transparent;background-clip:content-box;transition:background .2s}
+nav.toc::-webkit-scrollbar-thumb:hover{background:rgba(52,214,200,.60);background-clip:content-box}
+[data-theme="dark"] nav.toc::-webkit-scrollbar-thumb{background:rgba(180,200,215,.22);background-clip:content-box}
+[data-theme="dark"] nav.toc::-webkit-scrollbar-thumb:hover{background:rgba(52,214,200,.55);background-clip:content-box}
+
+.content h1{font-size:clamp(22px,2.4vw,27px);margin:0 0 14px;color:var(--ink);line-height:1.3}
+.content h2{font-size:clamp(20px,2.2vw,24px);margin:32px 0 12px;color:var(--ink);font-weight:720;
+  padding-left:14px;border-left:4px solid var(--accent);scroll-margin-top:84px;line-height:1.4}
+.content h3{font-size:clamp(16px,1.7vw,19px);margin:22px 0 8px;color:var(--accent);scroll-margin-top:84px}
+.content p{margin:12px 0;color:var(--ink-2)}
+.content strong{color:var(--ink);font-weight:700}
+.content code{font-family:var(--mono);font-size:.9em;background:var(--surface-2);
+  border:1px solid var(--line);padding:1px 6px;border-radius:6px;color:var(--accent)}
+.content blockquote{margin:16px 0;padding:12px 18px;border-left:4px solid var(--teal);
+  background:var(--surface-2);border-radius:0 12px 12px 0;color:var(--muted);font-style:italic}
+.content blockquote p{margin:0;color:var(--muted)}
+.content ul{margin:12px 0;padding-left:22px;color:var(--ink-2)}
+.content ol{margin:12px 0;padding-left:26px;color:var(--ink-2)}
+.content ol li{margin:11px 0;line-height:1.8}
+.content li{margin:6px 0}
+.content hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+.content table{border-collapse:collapse;width:100%;margin:18px 0;font-size:14.5px;overflow:hidden;border-radius:12px;box-shadow:var(--shadow-sm)}
+.content th,.content td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}
+.content th{background:var(--surface-2);color:var(--ink);font-weight:680}
+.content tr:nth-child(even) td{background:var(--surface-2)}
+
+.seg{display:grid;grid-template-columns:96px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line-soft);scroll-margin-top:84px}
+.seg.no-ts{grid-template-columns:1fr}
+.seg .ts{font-variant-numeric:tabular-nums;font-size:12.5px;font-weight:700;color:var(--accent);padding-top:3px;letter-spacing:.01em}
+.seg .ts[data-slide]{cursor:pointer;text-decoration:none;border-bottom:1px dashed var(--accent)}
+.seg .ts[data-slide]:hover{color:var(--teal);border-bottom-color:var(--teal)}
+.seg-body{display:flex;flex-direction:column;gap:8px;min-width:0}
+.seg .en{margin:0;font-size:14.5px;line-height:1.7;color:var(--muted)}
+.seg .zh{margin:0;font-size:16.5px;line-height:1.9;color:var(--ink)}
+mark.kw{background:var(--mark);color:var(--mark-ink);padding:0 3px;border-radius:4px;font-weight:600;box-shadow:0 0 0 1px rgba(0,0,0,.04)}
+body.no-kw mark.kw{background:transparent;color:inherit;box-shadow:none;padding:0}
+body.lang-zh .seg .en{display:none}
+body.lang-en .seg .zh{display:none}
+
+.video-wrap{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:16px;
+  margin:0 0 26px;box-shadow:var(--shadow);background:#000;border:1px solid var(--line)}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.watchbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--accent);color:var(--accent-ink);
+  padding:12px 22px;border-radius:12px;font-weight:700;font-size:15px;box-shadow:var(--shadow);text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+.watchbtn:hover{text-decoration:none;opacity:.92}
+.slidecard{margin:20px 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface-2);box-shadow:var(--shadow-sm);scroll-margin-top:84px}
+.slidecard img{display:block;width:100%;height:auto;background:#0b1220}
+.slidecap{padding:10px 16px 14px}
+.slidecap .en{margin:0;font-size:13px;color:var(--muted);font-style:italic}
+.slidecap .zh{margin:3px 0 0;font-size:15px;line-height:1.7;color:var(--ink-2)}
+
+.secnotecard{margin:22px 0;padding:18px 20px 16px;border:1px solid var(--line);border-left:4px solid var(--accent);
+  border-radius:12px;background:linear-gradient(180deg,var(--surface-2),var(--surface));box-shadow:var(--shadow-sm)}
+.secnote-title{font-weight:700;font-size:13.5px;letter-spacing:.5px;color:var(--accent);
+  text-transform:uppercase;margin-bottom:10px}
+.secnotecard ul{margin:0;padding-left:22px}
+.secnotecard ul li{margin:6px 0;line-height:1.75;font-size:15.2px;color:var(--ink-2)}
+.secnotecard ul li::marker{color:var(--accent)}
+
+.pagelinks{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);
+  text-decoration:none;padding:11px 18px;border-radius:12px;font-weight:680;font-size:14.5px;box-shadow:var(--shadow-sm);transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow);text-decoration:none;opacity:1}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.btn.ghost:hover{background:var(--accent-soft)}
+
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:50px 44px;margin-bottom:22px;color:#fff;
+  background:linear-gradient(135deg,#0b1220 0%,#1b2c5e 55%,#0b3b3a 100%);box-shadow:var(--shadow-lg)}
+[data-theme="dark"] .hero{background:linear-gradient(135deg,#070b14 0%,#142246 55%,#082b2a 100%)}
+.hero::before{content:"";position:absolute;inset:0;z-index:0;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.4px);background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(120deg,transparent,#000 40%,#000 70%,transparent);
+  mask-image:linear-gradient(120deg,transparent,#000 40%,#000 70%,transparent)}
+.hero::after{content:"";position:absolute;inset:0;z-index:0;
+  background:radial-gradient(120% 140% at 88% -20%,rgba(52,214,200,.30),transparent 55%),
+             radial-gradient(90% 120% at 0% 130%,rgba(111,141,255,.28),transparent 52%)}
+.hero>*{position:relative;z-index:1}
+.hero .hero-top{display:flex;align-items:center;gap:13px;margin-bottom:18px}
+.hero .hero-glyph{width:46px;height:46px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;
+  font-size:23px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.30);box-shadow:var(--shadow-sm);backdrop-filter:blur(4px)}
+.hero .kicker{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.78);margin-bottom:0}
+.hero h1{margin:0;font-size:clamp(30px,5vw,48px);line-height:1.12;font-weight:800;letter-spacing:-.015em;font-family:var(--title-font)}
+.hero p{margin:14px 0 0;font-size:clamp(15px,2vw,19px);color:rgba(255,255,255,.88);max-width:680px;font-family:var(--title-font)}
+.hero-stats{display:flex;gap:30px;margin-top:28px;flex-wrap:wrap}
+.hero-stat{display:flex;flex-direction:column;gap:3px}
+.hero-stat b{font-size:23px;font-weight:800;font-family:var(--title-font);letter-spacing:-.01em;color:#fff;line-height:1.1}
+.hero-stat span{font-size:12.5px;color:rgba(255,255,255,.72);letter-spacing:.04em}
+.hero-stat+.hero-stat{padding-left:30px;border-left:1px solid rgba(255,255,255,.18)}
+
+.searchbar{display:flex;align-items:center;gap:10px;margin:0 0 26px}
+.searchbar .field{position:relative;flex:1;max-width:520px}
+.searchbar input{width:100%;height:46px;border-radius:13px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);font-size:15px;padding:0 16px 0 44px;outline:none;transition:.2s;font-family:var(--sans)}
+.searchbar input:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.searchbar .ico{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:16px;pointer-events:none}
+.searchbar .count{font-size:13px;color:var(--muted);white-space:nowrap}
+.searchbar .count b{color:var(--accent)}
+
+.tagfilter{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 20px;align-items:center}
+.tagfilter .lab{font-size:13px;color:var(--muted);font-weight:600;margin-right:2px}
+.tchip{font-size:13px;font-weight:600;padding:7px 16px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink-2);cursor:pointer;transition:.18s}
+.tchip:hover{border-color:var(--accent);color:var(--accent)}
+.tchip.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.ecard .tags{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}
+.ecard .tags .tagpill{margin:0;align-self:auto}
+.ecard .timepill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;
+  color:var(--muted);background:var(--surface-2);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+.ecard .tagpill{display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:700;
+  color:var(--teal);background:var(--accent-soft);padding:4px 12px;border-radius:999px;margin:0 0 10px;align-self:flex-start;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.ecard{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);
+  border-radius:20px;overflow:hidden;color:var(--ink);box-shadow:var(--shadow-sm);
+  transition:transform .22s var(--ease),box-shadow .22s var(--ease),border-color .22s var(--ease)}
+.ecard:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));text-decoration:none}
+.ecard.hidden{display:none}
+.ecard .thumbwrap{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000;
+  border-left:3px solid hsl(var(--cat,210) 60% 52% / .9)}
+.ecard .thumb{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.ecard:hover .thumb{transform:scale(1.045)}
+.ecard .thumbwrap::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.45))}
+.ecard .durbadge{position:absolute;top:10px;right:10px;z-index:2;background:rgba(8,10,16,.62);color:#fff;
+  font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;backdrop-filter:blur(3px);letter-spacing:.02em;
+  font-variant-numeric:tabular-nums;pointer-events:none}
+.ecard .tagpill .catdot{width:8px;height:8px;border-radius:50%;background:hsl(var(--cat,210) 65% 48%);display:inline-block;margin-right:6px;vertical-align:middle}
+.ecard .tagpill .catdot+.txt{margin-left:0}
+.ecard .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;
+  background:rgba(255,255,255,.92);box-shadow:0 6px 20px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font-size:19px;color:#0b1220;transition:.22s}
+.ecard:hover .play{background:var(--accent);color:#fff}
+.ecard .body{padding:18px 20px 22px;background:linear-gradient(180deg,var(--surface),var(--surface-2));flex:1;display:flex;flex-direction:column}
+.ecard .src{font-size:12px;letter-spacing:.04em;color:var(--teal);font-weight:700;text-transform:uppercase}
+.ecard h3{margin:8px 0 4px;font-size:18.5px;color:var(--ink);line-height:1.35}
+.ecard .en{margin:0;font-size:13.5px;color:var(--muted);font-style:italic;font-family:var(--serif)}
+.ecard .meta{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+.ecard .one{margin:10px 0 14px;font-size:14px;color:var(--ink-2);line-height:1.65}
+.ecard .cta{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:680;color:var(--accent);margin-top:auto;padding-top:6px}
+.noresult{display:none;text-align:center;color:var(--muted);padding:48px 0 36px}
+.noresult.show{display:flex;flex-direction:column;align-items:center;gap:14px}
+.noresult .nr-ico{width:64px;height:64px;color:var(--muted);opacity:.8}
+.noresult .nr-title{font-size:17px;font-weight:700;color:var(--ink);margin:0}
+.noresult .nr-sub{font-size:14px;color:var(--muted);margin:0;max-width:420px;line-height:1.7}
+.noresult .nr-btn{margin-top:4px;border:1px solid var(--line);background:var(--surface);color:var(--accent);
+  font-weight:650;font-size:13.5px;padding:9px 18px;border-radius:11px;cursor:pointer;transition:.18s}
+.noresult .nr-btn:hover{border-color:var(--accent);background:var(--accent-soft)}
+
+.relwrap{margin:30px 0 0}
+.relwrap h2{font-size:19px;margin:0 0 14px;color:var(--ink);padding-left:14px;border-left:4px solid var(--teal)}
+.relgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.relcard{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  color:var(--ink);box-shadow:var(--shadow-sm);transition:.2s}
+.relcard:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--accent) 40%,var(--line));text-decoration:none}
+.relcard .rw{aspect-ratio:16/9;overflow:hidden;background:#000}
+.relcard .rw img{width:100%;height:100%;object-fit:cover;display:block}
+.relcard .rb{padding:11px 13px 14px}
+.relcard .rs{font-size:11px;color:var(--teal);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.relcard .rt{font-size:14.5px;color:var(--ink);line-height:1.35;margin:4px 0 0;font-weight:600}
+
+.kwbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 22px;
+  background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.kwbar .lead{font-size:13px;color:var(--muted);font-weight:600}
+.kwbar .chip{font-size:12.5px;padding:4px 11px;border-radius:999px;background:var(--surface);
+  border:1px solid var(--line);color:var(--ink-2);cursor:pointer;transition:.15s}
+.kwbar .chip:hover{border-color:var(--accent);color:var(--accent)}
+.kwbar .toggle{margin-left:auto}
+
+.tbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 22px}
+.tbar .field{position:relative;flex:1;min-width:220px;max-width:460px}
+.tbar input{width:100%;height:44px;border-radius:12px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);font-size:14.5px;padding:0 14px 0 42px;outline:none;transition:.2s;font-family:var(--sans)}
+.tbar input:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.tbar .ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px;pointer-events:none}
+.seg-toggle{display:inline-flex;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg-toggle .tbtn{border:0;background:transparent;color:var(--ink-2);font-size:13px;font-weight:600;
+  padding:9px 15px;cursor:pointer;transition:.15s;font-family:var(--sans)}
+.seg-toggle .tbtn:hover{color:var(--accent)}
+.seg-toggle .tbtn.active{background:var(--accent);color:var(--accent-ink)}
+.tbar .count{font-size:13px;color:var(--muted);white-space:nowrap}
+.tbar .count b{color:var(--accent)}
+
+.fabwrap{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;align-items:center;gap:10px;
+  opacity:0;pointer-events:none;transform:translateY(8px);transition:.25s}
+.fabwrap.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.fab{height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);cursor:pointer;font-size:13.5px;font-weight:600;line-height:1;
+  display:inline-flex;align-items:center;gap:6px;box-shadow:var(--shadow);text-decoration:none;transition:.2s}
+.fab:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.fab:active{transform:translateY(-1px)}
+
+footer{color:var(--muted);font-size:13px;text-align:center;margin-top:40px;line-height:1.7}
+
+#wbToast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);
+  background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:12px;font-size:14px;font-weight:600;
+  box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:.25s;z-index:80}
+#wbToast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (prefers-reduced-motion: no-preference){
+  .ecard{opacity:0;transform:translateY(14px);animation:wbCardIn .55s var(--ease) both}
+  .ecard:nth-child(1){animation-delay:.04s}
+  .ecard:nth-child(2){animation-delay:.09s}
+  .ecard:nth-child(3){animation-delay:.14s}
+  .ecard:nth-child(4){animation-delay:.19s}
+  .ecard:nth-child(5){animation-delay:.24s}
+  .ecard:nth-child(6){animation-delay:.29s}
+  .ecard:nth-child(7){animation-delay:.34s}
+  .ecard:nth-child(8){animation-delay:.39s}
+  .ecard:nth-child(9){animation-delay:.44s}
+  .ecard:nth-child(10){animation-delay:.49s}
+  .ecard:nth-child(11){animation-delay:.54s}
+  .ecard:nth-child(12){animation-delay:.59s}
+  .ecard:nth-child(13){animation-delay:.64s}
+  .ecard:nth-child(14){animation-delay:.69s}
+  .ecard:nth-child(15){animation-delay:.74s}
+  .ecard:nth-child(16){animation-delay:.79s}
+  .ecard:nth-child(17){animation-delay:.84s}
+  .ecard:nth-child(18){animation-delay:.89s}
+}
+@keyframes wbCardIn{to{opacity:1;transform:none}}
+@media (max-width:860px){
+  .layout{flex-direction:column}
+  nav.toc{position:static;flex:none;width:100%;max-height:none}
+  .seg{grid-template-columns:74px 1fr;gap:12px}
+  .seg.no-ts{grid-template-columns:1fr}
+  main.content{padding:22px 18px}
+  .cover,.hero{padding:34px 24px}
+  .cover{flex-direction:column;align-items:stretch}
+  .cover .cover-media{flex:none;max-width:none;margin-top:18px}
+  .wrap{padding:26px 16px 70px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr}
+}
+</style><script>(function(){try{var t=localStorage.getItem('wb_theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script></head><body><div id="wbProgress"></div><div class="topnav"><a class="brand" href="../../index.html"><span class="mark"></span>🐑的收藏库</a><nav class="breadcrumb" aria-label="页面切换"><span class="sep">›</span><span class="cur">总结分析</span><span class="sep dot">·</span><a href="transcript.html">逐字稿</a></nav><span class="grow"></span><a class="navlink" href="https://mp.weixin.qq.com/s/wv32uzFrczesfNUHoIUlJQ" target="_blank" rel="noopener">原文 ↗</a><button class="icon-btn" onclick="wbCopyLink()" aria-label="复制本页链接">🔗 复制链接</button><button id="wbThemeBtn" class="icon-btn theme-btn" onclick="wbToggleTheme()" aria-label="切换深浅色主题"></button></div><div class='wrap'><header class="cover"><div class="cover-text"><div class="kicker">微信公众号 · 子衿人力Covalent Careers（整理与中译）｜Citadel 悉尼现场分享（上篇 Wu Yiming / 下篇 Richard Zhang）</div><h1>市场是一串 Token，但通用大模型记着未来：Citadel 在 NeurIPS 2026 讲评测才是真壁垒</h1><p class="sub">NeurIPS 2026 | Citadel on Markets as Tokens, Evaluation as the Moat</p><div class="tags"><span class="tag">👤 Wu Yiming（Citadel Securities 高级量化研究员，深度学习团队）、Richard Zhang（Citadel 资产管理 GQS，中频量化投资）</span><span class="tag">🗓 2026-12-08</span></div><div class="etabs"><a class="etab active" href="index.html">📊 总结分析</a><a class="etab" href="transcript.html">📝 逐字稿</a></div></div><div class="cover-media"><img src="slides/slide01.webp" alt="cover"></div></header><div class="video-wrap" style="background:#0b1220"><img src="slides/slide01.webp" alt="poster" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain"><a class="watchbtn" href="https://mp.weixin.qq.com/s/wv32uzFrczesfNUHoIUlJQ" target="_blank" rel="noopener">↗ 阅读原文</a></div><div class="layout"><nav class="toc"><h4>目录</h4><a href="#s0">导语</a><a href="#s1">一、市场是一串 Token，而且多到溢出</a><a href="#s2">二、为什么不能直接套通用大模型：市场不是同一个物理世界</a><a href="#s3">三、真正的壁垒：进步 = 技术 × 评测</a><a href="#s4">四、下篇换视角：中频交易赚的是信息的钱</a><a href="#s5">五、英伟达的例子：预测标题数字 ≠ 预测市场反应</a><a href="#s6">六、五道先天困难 + 一个致命缺陷：大模型&quot;记得未来&quot;</a><a href="#s7">七、四个建模目标：准确、正交、可货币化、可盈利</a><a href="#s8">我的判断：哪些可迁移，哪些别照抄</a><a href="#s9">数据核验与局限</a></nav><main class="content"><h1>市场是一串 Token，但通用大模型&quot;记得未来&quot;：Citadel 说真正的壁垒是评测</h1>
+<blockquote>讲者：Wu Yiming（Citadel Securities 高级量化研究员，深度学习团队）、Richard Zhang（Citadel 资产管理 GQS，中频量化投资）</blockquote>
+<blockquote>来源：NeurIPS 2026 悉尼现场分享（上篇 2026-12-06 / 下篇 2026-12-08），子衿人力 Covalent Careers 整理与中译</blockquote>
+<blockquote>一句话：<strong>金融市场是最不缺 Token 的领域，却是最不能直接套通用大模型的领域——因为历史只发生过一次，而模型&quot;记得未来&quot;；所以胜负手不在模型，在评测。</strong></blockquote>
+<h2 id="s0">导语</h2>
+<p>这是同一场 Citadel 分享的上下两篇，两位讲者从两端夹击同一个问题：<strong>为什么交易公司是应用现代机器学习最合适的地方？</strong></p>
+<ul><li><strong>上篇 Wu Yiming</strong>（做市商视角）从订单簿讲起，把市场看成一串 Token，论证它为什么对 AI 是一道&quot;困难而独特&quot;的题，并给出答案：进步需要<strong>技术</strong>和<strong>评测</strong>两条轴一起抬升，而后者只能在领域里长出来；</li><li><strong>下篇 Richard Zhang</strong>（中频投资视角）拆开一条完整流水线（预测 → 交易成本 → 货币化），用一个漂亮的实验证明通用大模型有&quot;<strong>记得未来</strong>&quot;的致命缺陷，最后落到四个建模目标。</li></ul>
+<p>两篇合起来，恰好构成一条完整论证：<strong>数据不是瓶颈（Token 多到溢出），模型也不是瓶颈（能力很强），瓶颈是&quot;你无法可信地衡量进步&quot;</strong>——而这正是交易公司握着问题、数据和真实市场即时反馈的地方。</p>
+<hr>
+<h2 id="s1">一、市场是一串 Token，而且多到溢出</h2>
+<p>Wu Yiming 先把&quot;交易什么&quot;讲清楚：现代金融市场运行在<strong>订单簿</strong>上——买方挂单按价格从高到低排，卖方挂单从低到高排；有人报价、撤单、两边价格对上就成交。这些动作他统称为<strong>订单簿事件</strong>。</p>
+<figure class="slidecard" id="slide-slide01"><img loading="lazy" src="slides/slide01.webp" alt="slide"><figcaption class="slidecap"><p class="en">Quotes, cancellations and trades occur sequentially along a timeline.</p><p class="zh">报价、撤单、成交沿时间轴依次发生。</p></figcaption></figure>
+<p>关键的一句话：<strong>每一次报价、撤单、成交都是一个数据结构，数据结构可以看成 Token。所以市场是一条极长的时间序列</strong>——这是他们 2026 年的看法。</p>
+<p>量级有多大？他拿会场隔壁的澳交所举例：</p>
+<figure class="slidecard" id="slide-slide02"><img loading="lazy" src="slides/slide02.webp" alt="slide"><figcaption class="slidecap"><p class="en">Left: the same physical world; right: continuously evolving participants.</p><p class="zh">左边是「同一个物理世界」，右边是持续演化的参与者。</p></figcaption></figure>
+<ul><li>约 <strong>1,900 只</strong>上市股票；</li><li>一年约 <strong>65 亿个事件</strong>；</li><li>而且<strong>只是澳大利亚、只是股票现货</strong>。</li></ul>
+<p>全球所有市场相乘——Citadel 在大部分市场做市——金融市场 <strong>7×24 小时</strong>产生 Token，量级是<strong>每天 TB</strong>。&quot;这个领域最不缺 Token。而在座各位恰好知道，什么东西最擅长处理海量 Token。&quot;</p>
+<h2 id="s2">二、为什么不能直接套通用大模型：市场不是同一个物理世界</h2>
+<p>&quot;有文本是一长串 Token，有市场也是一长串 Token，那为什么不直接用一个通用大语言模型？我的判断是：大概率不行。&quot;</p>
+<figure class="slidecard" id="slide-slide03"><img loading="lazy" src="slides/slide03.webp" alt="slide"><figcaption class="slidecap"><p class="en">Dense clock, event bursts, sparse useful signal.</p><p class="zh">时钟很密、事件成串、有用信号稀疏。</p></figcaption></figure>
+<p>他给了三条理由，第一条最根本：</p>
+<ol><li><strong>市场是几百万（甚至几十亿）参与者适应出来的结果。</strong> 文本、图像、视频的多模态之所以成立，是因为它们描述的是<strong>同一个物理世界</strong>；市场不是——它是互相竞争、互相适应之后的产物，分布和语言、图像天然不同。</li><li><strong>市场不平稳。</strong> 范式不断出现也不断消失。他自己举例：现场有位听众回去开了交易账户，市场就多了一个参与者、一种新范式就成立了。</li><li><strong>三个被文献反复讲过的问题</strong>：事件到达不规则（时钟在走，但事件不按固定间隔发生）、噪声大（有用信号占比很低）、对抗性（竞争对手会变，且会针对你的行为反应）。</li></ol>
+<p><strong>一个漂亮的旁证：天气预报。</strong> 大气状态同样是一长串 Token，但过去几年真正赢下来的不是通用语言模型，而是<strong>用现代机器学习做的专用天气模型</strong>（Science 2023、Nature 2024）。</p>
+<figure class="slidecard" id="slide-slide04"><img loading="lazy" src="slides/slide04.webp" alt="slide"><figcaption class="slidecap"><p class="en">Specialized weather models won (Science 2023, Nature 2024).</p><p class="zh">天气预报的专用模型（Science 2023、Nature 2024）。</p></figcaption></figure>
+<blockquote>&quot;如果天气预报靠天气模型赢，金融大概也需要一个金融模型。&quot;</blockquote>
+<h2 id="s3">三、真正的壁垒：进步 = 技术 × 评测</h2>
+<p>这是上篇的核心论点。Wu Yiming 用一张四象限图表达：<strong>这个领域的进步，需要技术和评测同时抬升</strong>。</p>
+<figure class="slidecard" id="slide-slide05"><img loading="lazy" src="slides/slide05.webp" alt="slide"><figcaption class="slidecap"><p class="en">Four quadrants: unsolvable, stuck, unclear, real progress.</p><p class="zh">四个象限——无法解决、卡住、说不清、真正的进步。</p></figcaption></figure>
+<ul><li>只有技术、没有好评测 → 你不知道模型在不在进步；</li><li>只有评测、没有技术 → 你解决不了问题；</li><li>两者都缺 → 卡住；</li><li><strong>只有两条轴一起走，才叫进步。</strong></li></ul>
+<p>他用 coding agent 做类比：容易的评测是&quot;能不能编译、能不能过单元测试&quot;；接近真实工作的评测是&quot;这段代码在生产环境能跑吗？可维护吗？真的解决了用户的问题吗？&quot;</p>
+<p><strong>金融里搭评测难在哪？</strong> 第一层：<strong>历史只发生过一次</strong>。假设模型在历史某一刻探索了一条新路径，你怎么知道模拟器准确反映了结果？那条路当时从未发生，市场会怎么反应，你不知道。既然不可能完全准确，那&quot;足够准确&quot;到底是多少？——这个问题，交易公司在 AI 出现之前已经研究了很多年。</p>
+<figure class="slidecard" id="slide-slide06"><img loading="lazy" src="slides/slide06.webp" alt="slide"><figcaption class="slidecap"><p class="en">History can be reconstructed exactly once; afterwards it is an unwritten world.</p><p class="zh">历史只能被精确重建一次，之后是「没发生过的世界」。</p></figcaption></figure>
+<p>第二层，也是他认为所有领域共有的最难问题：<strong>定义一个好评测，比搭建评测更难</strong>。好的评测至少满足两条——<strong>对齐目标</strong>（服务客户、提升市场效率，或赚钱）和<strong>经得起时间</strong>（市场在变，曾经好用的评测会慢慢偏离目标）。</p>
+<figure class="slidecard" id="slide-slide07"><img loading="lazy" src="slides/slide07.webp" alt="slide"><figcaption class="slidecap"><p class="en">Evaluation drift, correction to stability, always aligned.</p><p class="zh">评测漂移、修正后稳定、始终对齐。</p></figcaption></figure>
+<blockquote>&quot;好的领域评测只能在领域里长出来，也只能在市场历史里被检验。&quot;</blockquote>
+<h2 id="s4">四、下篇换视角：中频交易赚的是信息的钱</h2>
+<p>Richard Zhang 把镜头从做市切到中频。他所在的 GQS（Citadel 资产管理全球量化策略）成立于 2012 年底，是 Citadel 五大核心策略里最年轻的一支，约 <strong>70 名</strong>投资专业人士，分布在纽约、香港、伦敦、新加坡。</p>
+<figure class="slidecard" id="slide-slide10"><img loading="lazy" src="slides/slide10.webp" alt="slide"><figcaption class="slidecap"><p class="en">Team scale, geographic footprint and the three-stage methodology.</p><p class="zh">团队规模、地域分布与三段式方法论。</p></figcaption></figure>
+<p>他们的流程分三段：</p>
+<table><thead><tr><th>阶段</th><th>做什么</th></tr></thead><tbody><tr><td><strong>预测</strong></td><td>把格式、稀疏度、信噪比各异的数据，用统计模型 + 现代 ML 合成可交易信号</td></tr><tr><td><strong>交易成本</strong></td><td>付出的成本，以及自己在市场上留下的痕迹——最好不要被竞争对手识别</td></tr><tr><td><strong>货币化</strong></td><td>信号变仓位、仓位变盈亏，用随机动态控制处理多时间尺度与组合约束</td></tr></tbody></table>
+<figure class="slidecard" id="slide-slide11"><img loading="lazy" src="slides/slide11.webp" alt="slide"><figcaption class="slidecap"><p class="en">High frequency vs mid frequency: order book in the center, multi-source data around it.</p><p class="zh">高频与中频的对照，订单簿在中间，四周是多源数据。</p></figcaption></figure>
+<p>核心分工：<strong>高频赚机制性的钱</strong>（数据包从芝加哥到纽约多久、挂单能拿到什么补偿），<strong>中频赚信息流动的钱</strong>。所以行情只是输入中的一支——他们同时处理盈利与指引、卖方研究、新闻事件、他人的资金流与仓位、商业活动（信用卡消费，有时还有天气）。</p>
+<h2 id="s5">五、英伟达的例子：预测标题数字 ≠ 预测市场反应</h2>
+<p>同一标的会有六类文本同时生成：卖方评级与目标价（ example 里是&quot;半导体与半导体设备行业，230 美元，维持买入&quot;）、公司财报、X 上的社交媒体、十一月电话会、监管文件……有的来自公司本身，有的来自别人。</p>
+<figure class="slidecard" id="slide-slide12"><img loading="lazy" src="slides/slide12.webp" alt="slide"><figcaption class="slidecap"><p class="en">Six classes of financial text for the same ticker.</p><p class="zh">同一标的的六类金融文本。</p></figcaption></figure>
+<p>然后他给了一个反直觉的例子：某公司季度收入 <strong>23.1 亿美元</strong>（同比 +96%，预期 21.8 亿），下季度指引 <strong>26.49–26.53 亿</strong>（预期 24.6 亿）——标题全面超预期，<strong>股价却跌了</strong>。</p>
+<figure class="slidecard" id="slide-slide13"><img loading="lazy" src="slides/slide13.webp" alt="slide"><figcaption class="slidecap"><p class="en">Predicting headline numbers and predicting market reaction are two different problems.</p><p class="zh">预测标题数字与预测市场反应是两件事。</p></figcaption></figure>
+<p>通常两个原因：投资人原本预期更高，或者 EPS 不是唯一看的指标——例子里是<strong>已签约合同额同比增速从 150% 掉到 10%</strong>。收入代表过去，签约额代表未来。</p>
+<blockquote>&quot;预测标题数字，和预测市场反应，是两个不同的问题。&quot;</blockquote>
+<h2 id="s6">六、五道先天困难 + 一个致命缺陷：大模型&quot;记得未来&quot;</h2>
+<p>Richard 列出中频预测的五道先天困难：<strong>R² 低到学术界会震惊</strong>（一）；<strong>数据极稀疏</strong>（一家公司一年只报四次财报）（二）；<strong>需要行业与部门知识</strong>才能读懂财报/电话会（三）；<strong>数据会迟到</strong>，到手时可能已被 price in（四）；<strong>市场一直变且按主题变</strong>（2025 是关税、2026 是 AI），而且<strong>对抗</strong>——一个信号被足够多人交易后性质会变，最终消失（五）。</p>
+<figure class="slidecard" id="slide-slide14"><img loading="lazy" src="slides/slide14.webp" alt="slide"><figcaption class="slidecap"><p class="en">Low signal, sparse data, domain knowledge, late text, shifting and adversarial markets.</p><p class="zh">低信噪比、数据稀疏、行业知识、文本迟到、市场在变、市场对抗。</p></figcaption></figure>
+<p>然后是最有价值的实验。他们取美股新闻、<strong>去掉发布日期</strong>，让模型猜这篇新闻是哪天发的，<strong>14 个模型</strong>参加：</p>
+<figure class="slidecard" id="slide-slide15"><img loading="lazy" src="slides/slide15.webp" alt="slide"><figcaption class="slidecap"><p class="en">Fourteen models guess a news article&#x27;s publication date.</p><p class="zh">14 个模型猜新闻发布日期。</p></figcaption></figure>
+<ul><li>在<strong>知识截止日之前</strong>：几乎每个模型都能做，最新的做得很好——约<strong>一半情况精确到日</strong>（GPT-6 Sol 约 <strong>49%</strong>，Opus 5.5 约 <strong>46%</strong>）；<strong>一个月内</strong>准确率约 <strong>85%</strong>；小模型差得多（Gemma 4 E2B 一个月内不到 10%）。规模越大越准。</li><li>一旦<strong>越过知识截止日</strong>：这项能力基本<strong>坍塌</strong>。换成&quot;连股票代码也去掉，猜是哪只票&quot;，同样断崖。</li></ul>
+<figure class="slidecard" id="slide-slide16"><img loading="lazy" src="slides/slide16.webp" alt="slide"><figcaption class="slidecap"><p class="en">Past the knowledge cutoff, predictive power collapses to zero.</p><p class="zh">越过知识截止日，「预测力」就归零。</p></figcaption></figure>
+<p><strong>这对回测是致命的</strong>：你无法判断模型给出的信息是读懂了文本，还是<strong>记得未来</strong>；而生产中，你永远在它的知识之外。他们试过温和做法——&quot;请假装不知道后来发生了什么&quot;——模型不听，仍然告诉你它记得的结局。</p>
+<h2 id="s7">七、四个建模目标：准确、正交、可货币化、可盈利</h2>
+<p>Richard 用四个词收尾他们的目标：把<strong>多模态文本</strong>（新闻、电话会、财报）和<strong>结构化数据</strong>（行情、基本面、信用卡、天气）放在一起——</p>
+<figure class="slidecard" id="slide-slide17"><img loading="lazy" src="slides/slide17.webp" alt="slide"><figcaption class="slidecap"><p class="en">Data and four modeling objectives.</p><p class="zh">数据与四个建模目标。</p></figcaption></figure>
+<ol><li><strong>准确</strong>的预测；</li><li>最好是<strong>正交</strong>的——落在市场与竞争对手尚未形成共识的子空间；</li><li><strong>可货币化</strong>——扣掉交易成本与冲击成本后仍成立；</li><li><strong>可盈利</strong>——不是每个下注都等价，仓位大小与调整规模决定盈亏。</li></ol>
+<hr>
+<h2 id="s8">我的判断：哪些可迁移，哪些别照抄</h2>
+<p><strong>可迁移的三条：</strong></p>
+<ol><li><strong>&quot;评测比模型更值钱&quot;适用于所有做 AI 的团队。</strong> 当能力趋同，能不能定义一个不漂移、对齐真实目标的评测，才是复利的来源。Wu Yiming 的&quot;技术 × 评测四象限&quot;可以直接拿去做内部复盘。</li><li><strong>&quot;记得未来&quot;是任何用预训练模型做历史分析的通用陷阱。</strong> 不限于金融——用 LLM 复盘历史舆情、用预训练模型做 A/B 归因，都要问一句：它的答案是推理出来的，还是训练集里见过的？做法上 ott：给模型的信息要按<strong>时点</strong>严格裁剪。</li><li><strong>&quot;预测标题数字 ≠ 预测市场/用户反应&quot;是产品与投研共同的坑。</strong> 指标好看了但结果反向，往往是因为你预测的是中间量，而不是最终目标。</li></ol>
+<p><strong>别照抄的三条：</strong></p>
+<ol><li><strong>不要照搬&quot;数据多到溢出&quot;这个前提。</strong> 这是 Citadel 这种覆盖全球市场的机构才有；多数团队的数据量远不够，&quot;小数据 + 强先验&quot;才是常态。</li><li><strong>不要把&quot;通用大模型不行&quot;读成&quot;ML 不行&quot;。</strong> 两位讲者都明确支持用<strong>现代机器学习 + 专用模型</strong>，反对的只是无脑套通用 LLM——这个区别很关键。</li><li><strong>对实验数字保持口径意识。</strong> &quot;GPT-6 Sol 49% / Opus 5.5 46% / 一个月内 85%&quot;来自讲者口述的实验概述，样本、新闻类别、判定标准都未公开，本文不做外推。</li></ol>
+<h2 id="s9">数据核验与局限</h2>
+<table><thead><tr><th>数据点</th><th>原文表述</th><th>性质</th></tr></thead><tbody><tr><td>澳交所规模</td><td>约 1,900 只上市股票，一年约 65 亿个事件</td><td>讲者口述，仅股票现货</td></tr><tr><td>全球数据量级</td><td>7×24 产生 Token，量级每天 TB</td><td>讲者概述，无精确口径</td></tr><tr><td>天气模型</td><td>Science 2023、Nature 2024</td><td>讲者引用的文献年份</td></tr><tr><td>评测实验</td><td>14 个模型猜新闻发布日期；截止前约一半精确到日（GPT-6 Sol 49%、Opus 5.5 46%）；一月内约 85%；Gemma 4 E2B &lt;10%</td><td>讲者口述内部实验，无样本/判定细节</td></tr><tr><td>英伟达例子</td><td>收入 23.1 亿（+96%，预期 21.8 亿）；指引 26.49–26.53 亿（预期 24.6 亿）；签约额增速 150%→10%</td><td>原文图中示例，公司未点名</td></tr><tr><td>GQS</td><td>成立 2012 年底，约 70 名投资专业人士，4 个城市</td><td>讲者自述</td></tr><tr><td>一家公司一年</td><td>只报四次财报</td><td>常识性概述</td></tr></tbody></table>
+<p>局限说明：</p>
+<ol><li><strong>这是公众号的整理与中译稿</strong>（上下两篇），不是官方逐字稿或英文原文；经过二次编辑，引用时以原始来源为准。</li><li>两篇来自<strong>同一场分享但两位讲者</strong>，本文按共同论点重组，讲者观点已分别标注；圆桌提问部分原文未收录。</li><li>数字多为<strong>口述取整或图中示例</strong>（如英伟达案例未点名公司），本文不扩大解读。</li><li>&quot;GPT-6 Sol / Opus 5.5 / Gemma 4 E2B&quot;等模型名按原文译写，未核实其官方版本与发布时间。</li><li>原文配图上下篇共 <strong>17 张</strong>，已全部按出现顺序插入逐字稿；本文选用其中承载实质内容的 15 张（略去两张纯过渡页）。</li></ol>
+<hr>
+<p>完整 17 张幻灯片已按出现顺序插入[逐字稿](transcript.html)。原文链接：[上篇](https://mp.weixin.qq.com/s/wv32uzFrczesfNUHoIUlJQ) · [下篇](https://mp.weixin.qq.com/s/yhXSqoLHrN3afjdGvzDAsA)。</p></main></div><div class="pagelinks"><a class="btn" href="transcript.html">查看中英对照逐字稿 →</a></div><section class="relwrap"><h2>📚 更多收藏</h2><div class="relgrid"><a class="relcard" href="../jump-trading-neurips-2026-quant/index.html"><div class="rw"><img loading="lazy" src="../jump-trading-neurips-2026-quant/slides/slide01.webp" alt=""></div><div class="rb"><div class="rs">微信公众号 · 子衿人力Covalent Careers（整理与中译）｜Jump Trading 悉尼现场分享</div><div class="rt">从订单簿到时点检验：Jump Trading 在 NeurIPS 2026 讲清楚量化在做什么</div></div></a><a class="relcard" href="../hrt-ai-odd-lots/index.html"><div class="rw"><img loading="lazy" src="../hrt-ai-odd-lots/cover.jpg" alt=""></div><div class="rb"><div class="rs">Bloomberg Odd Lots · YouTube</div><div class="rt">Hudson River Trading 究竟如何用 AI</div></div></a><a class="relcard" href="../optiver-same-day-ai-models-tokgozoglu/index.html"><div class="rw"><img loading="lazy" src="https://img.youtube.com/vi/aGIUg8zKI8A/hqdefault.jpg" alt=""></div><div class="rb"><div class="rs">AI Engineer · YouTube</div><div class="rt">交易公司如何做到新模型当天上线：Optiver 的 AI 工程负责人拆解「P&amp;L 在线」的规模化方法论</div></div></a><a class="relcard" href="../janestreet-signal-in-noise-ml/index.html"><div class="rw"><img loading="lazy" src="../janestreet-signal-in-noise-ml/cover.jpg" alt=""></div><div class="rb"><div class="rs">Signals and Threads · Jane Street · YouTube</div><div class="rt">Jane Street：在噪声里寻找信号</div></div></a></div></section><footer>本站点由 WorkBuddy 自动整理 · 英文为 Whisper 语音识别、中文为机器翻译并经专有名词校对，仅供学习与参考。</footer></div><div id="wbTop" class="fabwrap"><a class="fab" href="../../index.html" aria-label="返回主页">↩ 返回主页</a><button class="fab" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到顶部">↑ 回到顶部</button></div><script>
+function wbToggleTheme(){var h=document.documentElement;var c=h.getAttribute('data-theme');var n=c==='dark'?'light':'dark';h.setAttribute('data-theme',n);try{localStorage.setItem('wb_theme',n);}catch(e){}wbThemeIcon();}
+function wbThemeIcon(){var b=document.getElementById('wbThemeBtn');if(!b)return;var c=document.documentElement.getAttribute('data-theme');b.textContent=c==='dark'?'☀':'☾';}
+function wbCopyLink(){var u=location.href;var done=function(){wbToast('链接已复制到剪贴板');};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){wbFallbackCopy(u,done);});}else{wbFallbackCopy(u,done);}}
+function wbFallbackCopy(u,done){var t=document.createElement('textarea');t.value=u;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(t);done();}
+function wbToast(msg){var el=document.getElementById('wbToast');if(!el)return;el.textContent=msg;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('show');},1900);}
+function wbGoSlide(name){var el=document.getElementById(name);if(!el)return;el.scrollIntoView({behavior:'smooth',block:'center'});}
+wbThemeIcon();
+var wbBar=document.getElementById('wbProgress');
+if(wbBar){var wbUpd=function(){var d=document.documentElement;var s=d.scrollTop,mx=d.scrollHeight-d.clientHeight;wbBar.style.width=(mx>0?(s/mx*100):0)+'%';};window.addEventListener('scroll',wbUpd,{passive:true});wbUpd();}
+var wbTop=document.getElementById('wbTop');
+if(wbTop){var wbTopUp=function(){if(window.scrollY>600)wbTop.classList.add('show');else wbTop.classList.remove('show');};window.addEventListener('scroll',wbTopUp,{passive:true});wbTopUp();}
+</script><script>
+function wbTocSpy(){var links=[].slice.call(document.querySelectorAll('nav.toc a'));if(!links.length)return;var map={};links.forEach(function(a){var h=(a.getAttribute('href')||'').replace(/^#/,'');if(h)map[h]=a;});var heads=[].slice.call(document.querySelectorAll('main.content h2[id],main.content h3[id]'));if(!heads.length)return;function upd(){var y=window.scrollY+150,cur=heads[0].id;for(var i=0;i<heads.length;i++){if(heads[i].offsetTop<=y)cur=heads[i].id;}links.forEach(function(a){a.classList.remove('active');});if(map[cur])map[cur].classList.add('active');}window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd,{passive:true});upd();}
+wbTocSpy();
+</script><div id='wbToast'></div></body></html>
