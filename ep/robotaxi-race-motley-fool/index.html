@@ -1,0 +1,412 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>谁会赢下 Robotaxi 这场仗？一年后再看 Waymo、特斯拉与自动驾驶的经济账 · 总结分析</title><meta name='description' content='一年过去，Waymo 周订单从 25 万翻到 50 万、运营城市从 5 个到 15 个，但 Alphabet「其他赌注」仍每季亏约 20 亿美元、营收仅 3.7 亿。三位主持人把「谁赢」拆成三层：技术接近解决但长尾未清、单位经济尚未跑通、以及最尖锐的一问——为什么叫一辆 Waymo 非得经过 Uber？结论更接近「专用车辆 + 赢者不通吃」，而非马斯克十年前预言的赢家通吃。'><meta property='og:title' content='谁会赢下 Robotaxi 这场仗？一年后再看 Waymo、特斯拉与自动驾驶的经济账 · 总结分析'><meta property='og:description' content='一年过去，Waymo 周订单从 25 万翻到 50 万、运营城市从 5 个到 15 个，但 Alphabet「其他赌注」仍每季亏约 20 亿美元、营收仅 3.7 亿。三位主持人把「谁赢」拆成三层：技术接近解决但长尾未清、单位经济尚未跑通、以及最尖锐的一问——为什么叫一辆 Waymo 非得经过 Uber？结论更接近「专用车辆 + 赢者不通吃」，而非马斯克十年前预言的赢家通吃。'><meta property='og:type' content='website'><meta property='og:image' content='https://yangtongxueruc.github.io/yang-collection/ep/robotaxi-race-motley-fool/cover.jpg'><meta name='twitter:card' content='summary_large_image'><link rel='canonical' href='https://yangtongxueruc.github.io/yang-collection'><link rel='preconnect' href='https://fonts.googleapis.cn' crossorigin><link href='https://fonts.googleapis.cn/css2?family=Ubuntu:wght@400;500;700;800&display=swap' rel='stylesheet'><style>
+:root{
+  --bg:#f4f3f0; --surface:#ffffff; --surface-2:#f1f3f6;
+  --ink:#16181d; --ink-2:#3a3e47; --muted:#6b7280;
+  --line:#e5e8ec; --line-soft:#eef0f3;
+  --accent:#2f5fff; --accent-ink:#ffffff; --accent-soft:rgba(47,95,255,.10);
+  --teal:#0e9f9a; --amber:#b4730a;
+  --mark:#ffe08a; --mark-ink:#3a2c00;
+  --shadow-sm:0 1px 2px rgba(22,24,29,.05);
+  --shadow:0 1px 2px rgba(22,24,29,.04),0 12px 30px rgba(22,24,29,.07);
+  --shadow-lg:0 20px 50px rgba(22,24,29,.12);
+  --radius:18px; --radius-sm:12px;
+  --serif:"Iowan Old Style","Palatino Linotype",Georgia,"Songti SC","SimSun",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Helvetica,Arial,sans-serif;
+  --mono:"SFMono-Regular",ui-monospace,Menlo,Consolas,monospace;
+  --maxw:1200px;
+  --title-font:"Ubuntu",var(--sans);
+  --ease:cubic-bezier(.2,.7,.3,1);
+}
+[data-theme="dark"]{
+  --bg:#0b0e14; --surface:#12151b; --surface-2:#161a21;
+  --ink:#eceef2; --ink-2:#c8ccd4; --muted:#9aa3b2;
+  --line:#232833; --line-soft:#1c2029;
+  --accent:#6f8dff; --accent-ink:#0c0d10; --accent-soft:rgba(111,141,255,.16);
+  --teal:#34d6c8; --amber:#e0a64b;
+  --mark:#7a5b12; --mark-ink:#ffe9b0;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 30px rgba(0,0,0,.4);
+  --shadow-lg:0 20px 50px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:16.5px;line-height:1.8;-webkit-font-smoothing:antialiased;
+  transition:background .3s ease,color .3s ease}
+img{max-width:100%}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.ecard:focus-visible{outline-offset:3px}
+
+#wbProgress{position:fixed;top:0;left:0;height:3px;width:0;z-index:50;
+  background:linear-gradient(90deg,var(--accent),var(--teal));transition:width .1s linear}
+
+.topnav{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;
+  padding:12px 26px;background:color-mix(in srgb,var(--surface) 82%,transparent);
+  backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);
+  border-bottom:1px solid var(--line)}
+.topnav .brand{display:flex;align-items:center;gap:9px;color:var(--ink);font-weight:700;font-size:15px;text-decoration:none}
+.topnav .brand .mark{width:22px;height:22px;border-radius:7px;
+  background:linear-gradient(135deg,var(--accent),var(--teal));box-shadow:var(--shadow-sm)}
+.topnav .grow{flex:1}
+.topnav a.navlink{color:var(--ink-2);font-weight:600;font-size:14px;padding:6px 4px}
+.topnav a.navlink:hover{color:var(--accent);text-decoration:none}
+.topnav .breadcrumb{display:flex;align-items:center;gap:8px;font-size:13.5px;min-width:0;margin-left:4px}
+.topnav .breadcrumb .sep{color:var(--muted);opacity:.55;font-weight:400;flex:0 0 auto}
+.topnav .breadcrumb a{color:var(--ink-2);font-weight:600;text-decoration:none;white-space:nowrap;flex:0 0 auto}
+.topnav .breadcrumb a:hover{color:var(--accent);text-decoration:none}
+.topnav .breadcrumb .cur{color:var(--accent);font-weight:700;white-space:nowrap;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{flex:0 0 auto;height:38px;padding:0 13px;border-radius:11px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);cursor:pointer;font-size:13.5px;font-weight:600;line-height:1;
+  display:inline-flex;align-items:center;gap:6px;transition:.2s}
+.icon-btn:hover{border-color:var(--accent);transform:translateY(-1px);box-shadow:var(--shadow-sm);color:var(--accent)}
+.theme-btn{width:38px;padding:0;justify-content:center;font-size:16px}
+.etab{font-size:13.5px;font-weight:660;padding:7px 15px;border-radius:11px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink-2);text-decoration:none;transition:.18s;display:inline-flex;align-items:center;gap:6px}
+.etab:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.etab.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:40px 24px 90px}
+
+.cover{position:relative;overflow:hidden;border-radius:24px;padding:40px;margin-bottom:30px;
+  color:#fff;background:linear-gradient(135deg,#0b1220 0%,#1b2c5e 55%,#0b3b3a 100%);box-shadow:var(--shadow-lg);
+  display:flex;gap:34px;align-items:center}
+[data-theme="dark"] .cover{background:linear-gradient(135deg,#070b14 0%,#142246 55%,#082b2a 100%)}
+.cover::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(120% 120% at 85% -10%,rgba(52,214,200,.22),transparent 55%),
+             radial-gradient(90% 90% at 0% 120%,rgba(111,141,255,.20),transparent 50%);pointer-events:none}
+.cover>*{position:relative;z-index:1}
+.cover .cover-text{flex:1;min-width:0}
+.cover .cover-media{flex:0 0 36%;max-width:360px}
+.cover .cover-media img{width:100%;height:auto;border-radius:14px;display:block;
+  box-shadow:0 14px 40px rgba(0,0,0,.45);background:#0b1220}
+.cover .kicker{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:rgba(255,255,255,.72);margin-bottom:14px}
+.cover .kicker::before{content:"";width:22px;height:2px;background:var(--teal);display:inline-block}
+.cover h1{margin:0 0 10px;font-size:clamp(27px,4.4vw,42px);line-height:1.22;font-weight:780;letter-spacing:-.01em}
+.cover .sub{margin:0;font-size:clamp(15px,2vw,19px);color:rgba(255,255,255,.86);font-family:var(--serif);font-style:italic}
+.cover .tags{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.22);color:#fff;padding:5px 12px;border-radius:999px;font-size:13px;backdrop-filter:blur(4px)}
+.cover .etabs{margin-top:18px;display:flex;gap:9px;flex-wrap:wrap}
+.cover .etab{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff}
+.cover .etab:hover{border-color:var(--teal);color:#fff;text-decoration:none}
+.cover .etab.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+.layout{display:flex;gap:34px;align-items:flex-start}
+nav.toc{position:sticky;top:78px;flex:0 0 244px;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--radius-sm);padding:18px 16px;
+  max-height:calc(100vh - 100px);overflow:auto;box-shadow:var(--shadow-sm);
+  scrollbar-width:thin;scrollbar-color:var(--accent-soft) transparent}
+nav.toc h4{margin:0 0 12px;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+nav.toc a{display:block;color:var(--ink-2);text-decoration:none;padding:7px 10px;border-radius:9px;
+  font-size:13.5px;line-height:1.5;border-left:2px solid transparent;transition:.18s}
+nav.toc a:hover{background:var(--accent-soft);color:var(--accent);border-left-color:var(--accent);text-decoration:none}
+nav.toc a.active{background:var(--accent-soft);color:var(--accent);border-left-color:var(--accent);font-weight:700}
+main.content{flex:1;min-width:0;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:30px 34px;box-shadow:var(--shadow)}
+
+/* 滚动条美化（全局：适用于章节列表、逐字稿区、整页等所有滚动区域） */
+html{scrollbar-width:thin;scrollbar-color:rgba(125,150,170,.45) transparent}
+[data-theme="dark"] html{scrollbar-color:rgba(180,200,215,.28) transparent}
+html{overflow-y:scroll}
+html::-webkit-scrollbar{width:10px;height:10px}
+html::-webkit-scrollbar-track{background:transparent}
+html::-webkit-scrollbar-thumb{background:rgba(125,150,170,.35);border-radius:999px;
+  border:2px solid transparent;background-clip:content-box;transition:background .2s}
+html::-webkit-scrollbar-thumb:hover{background:rgba(52,214,200,.55);background-clip:content-box}
+[data-theme="dark"] html::-webkit-scrollbar-thumb{background:rgba(180,200,215,.22);background-clip:content-box}
+[data-theme="dark"] html::-webkit-scrollbar-thumb:hover{background:rgba(52,214,200,.55);background-clip:content-box}
+html::-webkit-scrollbar-corner{background:transparent}
+nav.toc::-webkit-scrollbar{width:8px;height:8px}
+nav.toc::-webkit-scrollbar-track{background:transparent}
+nav.toc::-webkit-scrollbar-thumb{background:rgba(125,150,170,.35);border-radius:999px;
+  border:2px solid transparent;background-clip:content-box;transition:background .2s}
+nav.toc::-webkit-scrollbar-thumb:hover{background:rgba(52,214,200,.60);background-clip:content-box}
+[data-theme="dark"] nav.toc::-webkit-scrollbar-thumb{background:rgba(180,200,215,.22);background-clip:content-box}
+[data-theme="dark"] nav.toc::-webkit-scrollbar-thumb:hover{background:rgba(52,214,200,.55);background-clip:content-box}
+
+.content h1{font-size:clamp(22px,2.4vw,27px);margin:0 0 14px;color:var(--ink);line-height:1.3}
+.content h2{font-size:clamp(20px,2.2vw,24px);margin:32px 0 12px;color:var(--ink);font-weight:720;
+  padding-left:14px;border-left:4px solid var(--accent);scroll-margin-top:84px;line-height:1.4}
+.content h3{font-size:clamp(16px,1.7vw,19px);margin:22px 0 8px;color:var(--accent);scroll-margin-top:84px}
+.content p{margin:12px 0;color:var(--ink-2)}
+.content strong{color:var(--ink);font-weight:700}
+.content code{font-family:var(--mono);font-size:.9em;background:var(--surface-2);
+  border:1px solid var(--line);padding:1px 6px;border-radius:6px;color:var(--accent)}
+.content blockquote{margin:16px 0;padding:12px 18px;border-left:4px solid var(--teal);
+  background:var(--surface-2);border-radius:0 12px 12px 0;color:var(--muted);font-style:italic}
+.content blockquote p{margin:0;color:var(--muted)}
+.content ul{margin:12px 0;padding-left:22px;color:var(--ink-2)}
+.content ol{margin:12px 0;padding-left:26px;color:var(--ink-2)}
+.content ol li{margin:11px 0;line-height:1.8}
+.content li{margin:6px 0}
+.content hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+.content table{border-collapse:collapse;width:100%;margin:18px 0;font-size:14.5px;overflow:hidden;border-radius:12px;box-shadow:var(--shadow-sm)}
+.content th,.content td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}
+.content th{background:var(--surface-2);color:var(--ink);font-weight:680}
+.content tr:nth-child(even) td{background:var(--surface-2)}
+
+.seg{display:grid;grid-template-columns:96px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line-soft);scroll-margin-top:84px}
+.seg.no-ts{grid-template-columns:1fr}
+.seg .ts{font-variant-numeric:tabular-nums;font-size:12.5px;font-weight:700;color:var(--accent);padding-top:3px;letter-spacing:.01em}
+.seg .ts[data-slide]{cursor:pointer;text-decoration:none;border-bottom:1px dashed var(--accent)}
+.seg .ts[data-slide]:hover{color:var(--teal);border-bottom-color:var(--teal)}
+.seg-body{display:flex;flex-direction:column;gap:8px;min-width:0}
+.seg .en{margin:0;font-size:14.5px;line-height:1.7;color:var(--muted)}
+.seg .zh{margin:0;font-size:16.5px;line-height:1.9;color:var(--ink)}
+mark.kw{background:var(--mark);color:var(--mark-ink);padding:0 3px;border-radius:4px;font-weight:600;box-shadow:0 0 0 1px rgba(0,0,0,.04)}
+body.no-kw mark.kw{background:transparent;color:inherit;box-shadow:none;padding:0}
+body.lang-zh .seg .en{display:none}
+body.lang-en .seg .zh{display:none}
+
+.video-wrap{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:16px;
+  margin:0 0 26px;box-shadow:var(--shadow);background:#000;border:1px solid var(--line)}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.watchbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--accent);color:var(--accent-ink);
+  padding:12px 22px;border-radius:12px;font-weight:700;font-size:15px;box-shadow:var(--shadow);text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+.watchbtn:hover{text-decoration:none;opacity:.92}
+.slidecard{margin:20px 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface-2);box-shadow:var(--shadow-sm);scroll-margin-top:84px}
+.slidecard img{display:block;width:100%;height:auto;background:#0b1220}
+.slidecap{padding:10px 16px 14px}
+.slidecap .en{margin:0;font-size:13px;color:var(--muted);font-style:italic}
+.slidecap .zh{margin:3px 0 0;font-size:15px;line-height:1.7;color:var(--ink-2)}
+
+.secnotecard{margin:22px 0;padding:18px 20px 16px;border:1px solid var(--line);border-left:4px solid var(--accent);
+  border-radius:12px;background:linear-gradient(180deg,var(--surface-2),var(--surface));box-shadow:var(--shadow-sm)}
+.secnote-title{font-weight:700;font-size:13.5px;letter-spacing:.5px;color:var(--accent);
+  text-transform:uppercase;margin-bottom:10px}
+.secnotecard ul{margin:0;padding-left:22px}
+.secnotecard ul li{margin:6px 0;line-height:1.75;font-size:15.2px;color:var(--ink-2)}
+.secnotecard ul li::marker{color:var(--accent)}
+
+.pagelinks{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);
+  text-decoration:none;padding:11px 18px;border-radius:12px;font-weight:680;font-size:14.5px;box-shadow:var(--shadow-sm);transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow);text-decoration:none;opacity:1}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.btn.ghost:hover{background:var(--accent-soft)}
+
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:50px 44px;margin-bottom:22px;color:#fff;
+  background:linear-gradient(135deg,#0b1220 0%,#1b2c5e 55%,#0b3b3a 100%);box-shadow:var(--shadow-lg)}
+[data-theme="dark"] .hero{background:linear-gradient(135deg,#070b14 0%,#142246 55%,#082b2a 100%)}
+.hero::before{content:"";position:absolute;inset:0;z-index:0;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.4px);background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(120deg,transparent,#000 40%,#000 70%,transparent);
+  mask-image:linear-gradient(120deg,transparent,#000 40%,#000 70%,transparent)}
+.hero::after{content:"";position:absolute;inset:0;z-index:0;
+  background:radial-gradient(120% 140% at 88% -20%,rgba(52,214,200,.30),transparent 55%),
+             radial-gradient(90% 120% at 0% 130%,rgba(111,141,255,.28),transparent 52%)}
+.hero>*{position:relative;z-index:1}
+.hero .hero-top{display:flex;align-items:center;gap:13px;margin-bottom:18px}
+.hero .hero-glyph{width:46px;height:46px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;
+  font-size:23px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.30);box-shadow:var(--shadow-sm);backdrop-filter:blur(4px)}
+.hero .kicker{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.78);margin-bottom:0}
+.hero h1{margin:0;font-size:clamp(30px,5vw,48px);line-height:1.12;font-weight:800;letter-spacing:-.015em;font-family:var(--title-font)}
+.hero p{margin:14px 0 0;font-size:clamp(15px,2vw,19px);color:rgba(255,255,255,.88);max-width:680px;font-family:var(--title-font)}
+.hero-stats{display:flex;gap:30px;margin-top:28px;flex-wrap:wrap}
+.hero-stat{display:flex;flex-direction:column;gap:3px}
+.hero-stat b{font-size:23px;font-weight:800;font-family:var(--title-font);letter-spacing:-.01em;color:#fff;line-height:1.1}
+.hero-stat span{font-size:12.5px;color:rgba(255,255,255,.72);letter-spacing:.04em}
+.hero-stat+.hero-stat{padding-left:30px;border-left:1px solid rgba(255,255,255,.18)}
+
+.searchbar{display:flex;align-items:center;gap:10px;margin:0 0 26px}
+.searchbar .field{position:relative;flex:1;max-width:520px}
+.searchbar input{width:100%;height:46px;border-radius:13px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);font-size:15px;padding:0 16px 0 44px;outline:none;transition:.2s;font-family:var(--sans)}
+.searchbar input:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.searchbar .ico{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:16px;pointer-events:none}
+.searchbar .count{font-size:13px;color:var(--muted);white-space:nowrap}
+.searchbar .count b{color:var(--accent)}
+
+.tagfilter{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 20px;align-items:center}
+.tagfilter .lab{font-size:13px;color:var(--muted);font-weight:600;margin-right:2px}
+.tchip{font-size:13px;font-weight:600;padding:7px 16px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink-2);cursor:pointer;transition:.18s}
+.tchip:hover{border-color:var(--accent);color:var(--accent)}
+.tchip.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.ecard .tags{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}
+.ecard .tags .tagpill{margin:0;align-self:auto}
+.ecard .timepill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;
+  color:var(--muted);background:var(--surface-2);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+.ecard .tagpill{display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:700;
+  color:var(--teal);background:var(--accent-soft);padding:4px 12px;border-radius:999px;margin:0 0 10px;align-self:flex-start;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.ecard{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);
+  border-radius:20px;overflow:hidden;color:var(--ink);box-shadow:var(--shadow-sm);
+  transition:transform .22s var(--ease),box-shadow .22s var(--ease),border-color .22s var(--ease)}
+.ecard:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));text-decoration:none}
+.ecard.hidden{display:none}
+.ecard .thumbwrap{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000;
+  border-left:3px solid hsl(var(--cat,210) 60% 52% / .9)}
+.ecard .thumb{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.ecard:hover .thumb{transform:scale(1.045)}
+.ecard .thumbwrap::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.45))}
+.ecard .durbadge{position:absolute;top:10px;right:10px;z-index:2;background:rgba(8,10,16,.62);color:#fff;
+  font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;backdrop-filter:blur(3px);letter-spacing:.02em;
+  font-variant-numeric:tabular-nums;pointer-events:none}
+.ecard .tagpill .catdot{width:8px;height:8px;border-radius:50%;background:hsl(var(--cat,210) 65% 48%);display:inline-block;margin-right:6px;vertical-align:middle}
+.ecard .tagpill .catdot+.txt{margin-left:0}
+.ecard .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;
+  background:rgba(255,255,255,.92);box-shadow:0 6px 20px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font-size:19px;color:#0b1220;transition:.22s}
+.ecard:hover .play{background:var(--accent);color:#fff}
+.ecard .body{padding:18px 20px 22px;background:linear-gradient(180deg,var(--surface),var(--surface-2));flex:1;display:flex;flex-direction:column}
+.ecard .src{font-size:12px;letter-spacing:.04em;color:var(--teal);font-weight:700;text-transform:uppercase}
+.ecard h3{margin:8px 0 4px;font-size:18.5px;color:var(--ink);line-height:1.35}
+.ecard .en{margin:0;font-size:13.5px;color:var(--muted);font-style:italic;font-family:var(--serif)}
+.ecard .meta{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+.ecard .one{margin:10px 0 14px;font-size:14px;color:var(--ink-2);line-height:1.65}
+.ecard .cta{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:680;color:var(--accent);margin-top:auto;padding-top:6px}
+.noresult{display:none;text-align:center;color:var(--muted);padding:48px 0 36px}
+.noresult.show{display:flex;flex-direction:column;align-items:center;gap:14px}
+.noresult .nr-ico{width:64px;height:64px;color:var(--muted);opacity:.8}
+.noresult .nr-title{font-size:17px;font-weight:700;color:var(--ink);margin:0}
+.noresult .nr-sub{font-size:14px;color:var(--muted);margin:0;max-width:420px;line-height:1.7}
+.noresult .nr-btn{margin-top:4px;border:1px solid var(--line);background:var(--surface);color:var(--accent);
+  font-weight:650;font-size:13.5px;padding:9px 18px;border-radius:11px;cursor:pointer;transition:.18s}
+.noresult .nr-btn:hover{border-color:var(--accent);background:var(--accent-soft)}
+
+.relwrap{margin:30px 0 0}
+.relwrap h2{font-size:19px;margin:0 0 14px;color:var(--ink);padding-left:14px;border-left:4px solid var(--teal)}
+.relgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.relcard{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  color:var(--ink);box-shadow:var(--shadow-sm);transition:.2s}
+.relcard:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--accent) 40%,var(--line));text-decoration:none}
+.relcard .rw{aspect-ratio:16/9;overflow:hidden;background:#000}
+.relcard .rw img{width:100%;height:100%;object-fit:cover;display:block}
+.relcard .rb{padding:11px 13px 14px}
+.relcard .rs{font-size:11px;color:var(--teal);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.relcard .rt{font-size:14.5px;color:var(--ink);line-height:1.35;margin:4px 0 0;font-weight:600}
+
+.kwbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 22px;
+  background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.kwbar .lead{font-size:13px;color:var(--muted);font-weight:600}
+.kwbar .chip{font-size:12.5px;padding:4px 11px;border-radius:999px;background:var(--surface);
+  border:1px solid var(--line);color:var(--ink-2);cursor:pointer;transition:.15s}
+.kwbar .chip:hover{border-color:var(--accent);color:var(--accent)}
+.kwbar .toggle{margin-left:auto}
+
+.tbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 22px}
+.tbar .field{position:relative;flex:1;min-width:220px;max-width:460px}
+.tbar input{width:100%;height:44px;border-radius:12px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);font-size:14.5px;padding:0 14px 0 42px;outline:none;transition:.2s;font-family:var(--sans)}
+.tbar input:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.tbar .ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px;pointer-events:none}
+.seg-toggle{display:inline-flex;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg-toggle .tbtn{border:0;background:transparent;color:var(--ink-2);font-size:13px;font-weight:600;
+  padding:9px 15px;cursor:pointer;transition:.15s;font-family:var(--sans)}
+.seg-toggle .tbtn:hover{color:var(--accent)}
+.seg-toggle .tbtn.active{background:var(--accent);color:var(--accent-ink)}
+.tbar .count{font-size:13px;color:var(--muted);white-space:nowrap}
+.tbar .count b{color:var(--accent)}
+
+.fabwrap{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;align-items:center;gap:10px;
+  opacity:0;pointer-events:none;transform:translateY(8px);transition:.25s}
+.fabwrap.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.fab{height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);cursor:pointer;font-size:13.5px;font-weight:600;line-height:1;
+  display:inline-flex;align-items:center;gap:6px;box-shadow:var(--shadow);text-decoration:none;transition:.2s}
+.fab:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.fab:active{transform:translateY(-1px)}
+
+footer{color:var(--muted);font-size:13px;text-align:center;margin-top:40px;line-height:1.7}
+
+#wbToast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);
+  background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:12px;font-size:14px;font-weight:600;
+  box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:.25s;z-index:80}
+#wbToast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (prefers-reduced-motion: no-preference){
+  .ecard{opacity:0;transform:translateY(14px);animation:wbCardIn .55s var(--ease) both}
+  .ecard:nth-child(1){animation-delay:.04s}
+  .ecard:nth-child(2){animation-delay:.09s}
+  .ecard:nth-child(3){animation-delay:.14s}
+  .ecard:nth-child(4){animation-delay:.19s}
+  .ecard:nth-child(5){animation-delay:.24s}
+  .ecard:nth-child(6){animation-delay:.29s}
+  .ecard:nth-child(7){animation-delay:.34s}
+  .ecard:nth-child(8){animation-delay:.39s}
+  .ecard:nth-child(9){animation-delay:.44s}
+  .ecard:nth-child(10){animation-delay:.49s}
+  .ecard:nth-child(11){animation-delay:.54s}
+  .ecard:nth-child(12){animation-delay:.59s}
+  .ecard:nth-child(13){animation-delay:.64s}
+  .ecard:nth-child(14){animation-delay:.69s}
+  .ecard:nth-child(15){animation-delay:.74s}
+  .ecard:nth-child(16){animation-delay:.79s}
+  .ecard:nth-child(17){animation-delay:.84s}
+  .ecard:nth-child(18){animation-delay:.89s}
+}
+@keyframes wbCardIn{to{opacity:1;transform:none}}
+@media (max-width:860px){
+  .layout{flex-direction:column}
+  nav.toc{position:static;flex:none;width:100%;max-height:none}
+  .seg{grid-template-columns:74px 1fr;gap:12px}
+  .seg.no-ts{grid-template-columns:1fr}
+  main.content{padding:22px 18px}
+  .cover,.hero{padding:34px 24px}
+  .cover{flex-direction:column;align-items:stretch}
+  .cover .cover-media{flex:none;max-width:none;margin-top:18px}
+  .wrap{padding:26px 16px 70px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr}
+}
+</style><script>(function(){try{var t=localStorage.getItem('wb_theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script></head><body><div id="wbProgress"></div><div class="topnav"><a class="brand" href="../../index.html"><span class="mark"></span>🐑的收藏库</a><nav class="breadcrumb" aria-label="页面切换"><span class="sep">›</span><span class="cur">总结分析</span><span class="sep dot">·</span><a href="transcript.html">逐字稿</a></nav><span class="grow"></span><a class="navlink" href="https://www.youtube.com/watch?v=b0txy5eejQQ" target="_blank" rel="noopener">原文 ↗</a><button class="icon-btn" onclick="wbCopyLink()" aria-label="复制本页链接">🔗 复制链接</button><button id="wbThemeBtn" class="icon-btn theme-btn" onclick="wbToggleTheme()" aria-label="切换深浅色主题"></button></div><div class='wrap'><header class="cover"><div class="cover-text"><div class="kicker">YouTube · Motley Fool Hidden Gems Investing（主持人 Travis Hoium）</div><h1>谁会赢下 Robotaxi 这场仗？一年后再看 Waymo、特斯拉与自动驾驶的经济账</h1><p class="sub">Who Will Win the Robotaxi Race?</p><div class="tags"><span class="tag">⏱ 16:02</span><span class="tag">👤 主持人 Travis Hoium；嘉宾 Lou Whiteman、Rachel Warren（Motley Fool 撰稿人）</span><span class="tag">🗓 2026-11-25</span></div><div class="etabs"><a class="etab active" href="index.html">📊 总结分析</a><a class="etab" href="transcript.html">📝 逐字稿</a></div></div><div class="cover-media"><img src="cover.jpg" alt="cover"></div></header><div class="video-wrap" style="background:#0b1220"><img src="cover.jpg" alt="poster" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain"><a class="watchbtn" href="https://www.youtube.com/watch?v=b0txy5eejQQ" target="_blank" rel="noopener">▶ 在 YouTube 观看</a></div><div class="layout"><nav class="toc"><h4>目录</h4><a href="#s0">导语：一年里最硬的四组数字</a><a href="#s1">一、技术：不是「解决没解决」，而是「哪一个 99.999%」</a><a href="#s2">二、钱包：20 亿美元的季度亏损，卡在哪</a><a href="#s3">三、最尖锐的一问：叫一辆 Waymo，为什么非要经过 Uber</a><a href="#s4">四、赢者通吃？嘉宾们押的是「专用车辆 + 不通吃」</a><a href="#s5">我的判断：哪些可迁移，哪些别照抄</a><a href="#s6">数据核验与局限</a></nav><main class="content"><h1>谁会赢下 Robotaxi 这场仗？三个主持人吵出的答案，比「Waymo 还是特斯拉」更值钱</h1>
+<blockquote>来源：YouTube · Motley Fool Hidden Gems Investing｜2026-11-25｜主持 Travis Hoium，嘉宾 Lou Whiteman、Rachel Warren｜时长约 16:02</blockquote>
+<p>这是一期「回看型」的圆桌：2025 年 9 月三人聊过一次自动驾驶，一年多后重新坐下来，只问两件事——<strong>什么变了，什么没变</strong>。它的价值不在于给出「谁赢」的确定性答案（嘉宾自己反复说「还太早」），而在于把「赢」这个模糊词拆成了三个可以被分别追踪的层次：<strong>技术有没有解决、单位经济有没有跑通、以及中间商会不会存在</strong>。把这三个问题分开看，很多流行的多空叙事会立刻现出原形。</p>
+<h2 id="s0">导语：一年里最硬的四组数字</h2>
+<p>这一期抛出的、可直接复核的数字并不多，但每一个都指向要害：</p>
+<ul><li><strong>周订单 25 万 → 50 万</strong>：Waymo 一年翻倍，仍是衡量「需求侧起来了没有」最直观的指标。</li><li><strong>运营城市 5 → 15</strong>：扩张速度，但 Travis 立刻补了一刀——城市数不等于规模，特斯拉在 6 城运营，「真正算数的也许只有奥斯汀，而且运营区域还很小」。</li><li><strong>每季亏约 20 亿美元 vs 营收约 3.7 亿美元</strong>：Alphabet「其他赌注」（Waymo 所在板块）的窟窿，是整期最刺眼的一组对比。</li><li><strong>超 2.7 亿英里纯无人安全数据</strong>：Waymo 在消费者信任与监管批准上的护城河，被主持人视为真实先发优势。</li></ul>
+<p>一句话概括三人的共识与分歧：<strong>共识是技术接近终点、生意刚起步；分歧是这份生意最终归车队运营商，还是归聚合平台与卖铲子的人。</strong></p>
+<h2 id="s1">一、技术：不是「解决没解决」，而是「哪一个 99.999%」</h2>
+<p>Travis 开场就抛出那个 Everyone wants an answer 的问题：自动驾驶技术是不是基本解决了？Lou 的回答很克制——<strong>没有完全解决，但比一年前更接近终点</strong>。他把「解决了」这件事拆成两半：</p>
+<ul><li><strong>城市与郊区的核心 autonomy</strong>：大体解决。</li><li><strong>边缘案例（edge case）</strong>：远未解决。证据是「就在上周，Waymo 因事故暂时暂停了多个市场的高速公路行程、审查安全协议，调查仍在进行」。</li></ul>
+<p>Travis 用一句话把这句话的技术含量讲透了：99% 甚至 99.999% 的驾驶都okay了，<strong>真正的问题是「六个西格玛」「八个九」</strong>——施工区、学校附近这类场景。这是理解自动驾驶商业化最重要的思维模型：从 99% 到 99.999% 是量变，从 99.999% 到 99.99999% 是另一条曲线，而乘客的容忍度、监管的容忍度恰恰卡在后面这条曲线上。</p>
+<p><strong>传感器路线之争仍未定论。</strong> 争论了十年的问题是 LiDAR：Lou 明确表态，他不认为「纯摄像头就够了」已经是被证实的科学定论。Rachel 补了一句关键的修正——争的不只是 LiDAR，还有<strong>雷达</strong>：有新的雷达技术能绕开雾、雪、雨这些让摄像头难受的条件。这段对话的信息量在于：即便到了 2026 年，行业连「用什么传感器」都还没收敛，所谓「技术已解决」至少在硬件层面站不住脚。</p>
+<h2 id="s2">二、钱包：20 亿美元的季度亏损，卡在哪</h2>
+<p>如果技术只是「快解决了」，那钱去哪了？Lou 把 Waymo 的亏损拆成一串<strong>资本密集的现实</strong>：建停车库（depot）、两单之间洗车、维护昂贵的传感器、需求在高峰时段集中爆发、低谷时车辆闲置。这些是第一眼看不到的运营成本。</p>
+<p>Rachel 顺着这条线，给出了<strong>盈利需要同时成立的三个前提</strong>：</p>
+<ol><li><strong>车辆硬件成本下降</strong>（Waymo 单车约 10 万美元）；</li><li><strong>远程人工监控成本下降</strong>；</li><li><strong>日常利用率维持高位</strong>。</li></ol>
+<p>她的判断是：三者都成立「也许五年甚至更久以后」才看得到，「不是明年，也不是后年」。这是整期对「Robotaxi 什么时候赚钱」最诚实的一句话——它把时间表从「明年就盈利」的叙事里拉回到了工程与经济约束的地面上。</p>
+<p>值得注意的是，两人对<strong>谁在这场生意里赚钱</strong>给出了不同侧重：</p>
+<ul><li><strong>Rachel 的近端清单</strong>：抽成并与车企合作的 Uber/Lyft、靠训练模型收钱的云厂商、把订阅卖到「消费者已经买下并自己上了保险的车」上的整车厂。</li><li><strong>Lou 的偏好</strong>：他更喜欢「Waymo 们」而不是「Uber 们」，理由见下一节。</li></ul>
+<p>一个是「卖铲子」逻辑，一个是「 owning the stack 」逻辑。这不必然矛盾——它们对应不同时间尺度：近端卖铲子更确定，远端自营车队的上行空间更大。</p>
+<h2 id="s3">三、最尖锐的一问：叫一辆 Waymo，为什么非要经过 Uber</h2>
+<p>这期真正精彩的部分，是 Lou 那段带着火气的「Airbnb 思想实验」（他自己先打招呼「我知道这话会惹你生气」）：</p>
+<blockquote>零利率时代有一种「魔法粉末」，把不是科技公司的东西包装成科技公司，喊着「新范式」，宣称盈利规则被永久改写。但 Airbnb 说到底是一个<strong>非常好的万豪</strong>——轻资产的住宿供应商，不配享有软件级利润率。</blockquote>
+<p>他把同一个刃口对准 Robotaxi：<strong>出租车从来就不是一门高毛利的类科技生意</strong>，即便换了自动驾驶的壳，你也不该期待它突然长出软件级的利润率。如果它真看起来像了，那才该惊讶。</p>
+<p>由此推出他的核心质问：<strong>为什么叫一辆 Waymo 非得经过 Uber？</strong> 如果不能，为什么不能在 Google Maps 上直接叫一辆 Waymo，绕开中间商？Travis 立刻反驳（「除非 Uber 手里有硬件」），两人在这个点上没有真正分出胜负——但这个问题本身，就是投资决策的分水岭：</p>
+<ul><li>若<strong>中间商是必要的</strong>（聚合需求、调度、牌照、客户入口有真实价值）→ Uber/Lyft 的抽成模式成立；</li><li>若<strong>中间商可被绕过</strong>（自有 App + 地图入口直达）→ 价值回流到车队运营商，平台只是过渡形态。</li></ul>
+<p>Lou 自己的结论偏向后者，但他也留了余地：「这是一门真实的生意，会增长到盈利，只是利润率略高、底层经济逻辑和老生意没本质不同。」</p>
+<h2 id="s4">四、赢者通吃？嘉宾们押的是「专用车辆 + 不通吃」</h2>
+<p>一年前 Elon Musk 式的叙事是：数据优势会带来赢家通吃。这期里，两位嘉宾从不同角度削弱了这个判断：</p>
+<ul><li><strong>Lou</strong>：数据优势确实存在，但「短期不会尘埃落定」；而且行业正更快走向<strong>用途导向的专用车辆</strong>（Waymo、Cybercab 这类），至于「你自己的车按个按钮就从洛杉矶睡到纽约」，时间表反而越推越远。</li><li><strong>Rachel</strong>：市场有太多切片，长尾玩家各有增长故事，不必然削弱龙头。她点名了几家「不被谈论但重要」的公司——<strong>WeRide</strong>（靠全球监管推进速度拉开差距，已在阿布扎比、迪拜 through Uber 跑商业无人驾驶，计划 2027 年前在海湾扩到至少 1,200 辆，并将在苏黎世、马德里上线）、<strong>AV Ride</strong>（与 Uber Eats 的人行道配送双用途，达拉斯有载人自动驾驶）、<strong>Mobileye</strong>（芯片为全球数百万辆车提供辅助驾驶）。</li></ul>
+<p>「赢者不通吃」的另一半证据，是 Travis 翻出的旧账：一年前 Lou 把 <strong>Model 2 即将推出</strong> 列为潜在颠覆点，结果<strong>Model 2 变成了 Cybercab</strong>——「只是换了个名字」。而现实中，Cybercab「名义上能买，但不能载别人、不能自己开，只能在很小运营区跑订阅」。最后那句自嘲「这就是听 CEO 的话、还把他们的话当真的问题」，是对整个行业叙事可信度的一次降温。</p>
+<h2 id="s5">我的判断：哪些可迁移，哪些别照抄</h2>
+<p><strong>可迁移的：</strong></p>
+<ol><li><strong>把「赢」拆层的方法论</strong>。技术、单位经济、平台结构三层分开追踪，比押注单一公司更稳健。这三层各有各的验证指标（周订单 / 每季亏损与硬件成本 / 是否必须经过聚合平台）。</li><li><strong>「六个九」思维</strong>。评估任何自动驾驶公司，先问它解决的是 99% 还是 99.999% 的场景，再问它拿什么指标证明后者。</li><li><strong>卖铲子的确定性优于赌赢家</strong>。云厂商、芯片、订阅、聚合抽成——这些在「谁最终赢」未定之前就有现金流，逻辑上更抗风险。</li></ol>
+<p><strong>别照抄的：</strong></p>
+<ol><li><strong>别把口述数字当财报</strong>。20 亿美元亏损、3.7 亿营收、2.7 亿英里等均为嘉宾口述取整、且指「其他赌注」整个板块而非 Waymo 单体，不能直接当成 Waymo 的独立财务口径。</li><li><strong>别迷信「一年翻倍」的线性外推</strong>。周订单从 25 万到 50 万很亮眼，但扩张伴随的是亏损扩大与高速停运，规模与安全、成本是耦合的。</li><li><strong>Airbnb 类比有边界</strong>。它是很好的「估值祛魅」工具，但 robotaxi 的监管、安全责任与安全冗余成本结构与住宿平台并不相同，「不会被高科技化」不等于「不会比出租车利润率高」。</li><li><strong>这期是投资节目，不是技术评审</strong>。嘉宾均为 Motley Fool 撰稿人、节目开头结尾有持仓与推荐披露；观点带立场，需要交叉验证。</li></ol>
+<h2 id="s6">数据核验与局限</h2>
+<table><thead><tr><th>数据点</th><th>口述（本期逐字稿）</th><th>说明 / 口径</th></tr></thead><tbody><tr><td>Waymo 周订单</td><td>一年前约 25 万 → 现在 50 万</td><td>主持人口述，翻倍；未给具体统计周</td></tr><tr><td>Waymo 运营城市</td><td>5 → 15</td><td>主持人口述；城市数≠规模（本人已提示）</td></tr><tr><td>特斯拉运营城市</td><td>至少 6 城，「真正算数的也许只有奥斯汀」</td><td>主持人口述，含主观判断</td></tr><tr><td>累计纯无人里程</td><td>超 2.7 亿英里 rider-only</td><td>用于安全数据/监管信任口径</td></tr><tr><td>Alphabet「其他赌注」</td><td>每季亏约 20 亿美元，营收约 3.7 亿美元</td><td><strong>板块口径</strong>，非 Waymo 单体财报</td></tr><tr><td>Waymo 单车成本</td><td>约 10 万美元</td><td>主持人口述取整</td></tr><tr><td>WeRide 海湾扩张</td><td>到 2027 年至少 1,200 辆 robotaxi</td><td>嘉宾口述计划值</td></tr><tr><td>盈利时间表</td><td>「五年甚至更久」</td><td>嘉宾主观判断，非公司指引</td></tr></tbody></table>
+<p><strong>局限说明</strong>：（1）数字均为口述取整，不等于审计口径；（2）「其他赌注」板块数字包含 Waymo 之外的其他业务，不可等同于 Waymo 单体；（3）发布日期取自 Motley Fool 官方节目页（2026-11-25），本视频为提前录制的感恩节前瞻期；（4）底稿为 YouTube 自动字幕，专有名词（WeRide / Mobileye / Lyft / Lou Whiteman 等）已人工校正，但个别口语连接词可能仍有出入；（5）这是一期观点型投资圆桌，不是技术尽调，所有结论请自行交叉验证。</p>
+<p>完整 24 段中英对照逐字稿已按时间轴收录，含三位发言人的完整交锋与结尾免责声明。</p></main></div><div class="pagelinks"><a class="btn" href="transcript.html">查看中英对照逐字稿 →</a></div><section class="relwrap"><h2>📚 更多收藏</h2><div class="relgrid"><a class="relcard" href="../europe-robotaxi-reality-check-friedel/index.html"><div class="rw"><img loading="lazy" src="../europe-robotaxi-reality-check-friedel/cover.jpg" alt=""></div><div class="rb"><div class="rs">The Driverless Digest Podcast</div><div class="rt">欧洲 Robotaxi 的现实检验：不缺试点，缺「平台」——Uber、Bolt 与走出去的价值链</div></div></a><a class="relcard" href="../tesla-robotaxi-unsupervised-templeton/index.html"><div class="rw"><img loading="lazy" src="../tesla-robotaxi-unsupervised-templeton/cover.jpg" alt=""></div><div class="rb"><div class="rs">Autonomy Insiders · The AV Market Strategist（Substack，主持人 Daniel Abreu Marques）</div><div class="rt">特斯拉的 Robotaxi 真的「无人」吗？Brad Templeton：真正的里程碑不是把人从车里拿掉，是不再需要人盯着</div></div></a><a class="relcard" href="../pony-ai-scaling-robotaxis/index.html"><div class="rw"><img loading="lazy" src="../pony-ai-scaling-robotaxis/cover.jpg" alt=""></div><div class="rb"><div class="rs">AV Market Strategist · Substack（Autonomy Insiders）</div><div class="rt">小马智行的 Robotaxi 扩张手册：单位经济、车队所有权与盈亏平衡车队规模</div></div></a><a class="relcard" href="../grab-autonomous-vehicle-playbook-ong/index.html"><div class="rw"><img loading="lazy" src="../grab-autonomous-vehicle-playbook-ong/cover.jpg" alt=""></div><div class="rb"><div class="rs">AV Market Strategist · Autonomy Insiders</div><div class="rt">Grab 的自动驾驶打法：东南亚不要「替代人」，要「编排人机混合车队」</div></div></a></div></section><footer>本站点由 WorkBuddy 自动整理 · 英文为 Whisper 语音识别、中文为机器翻译并经专有名词校对，仅供学习与参考。</footer></div><div id="wbTop" class="fabwrap"><a class="fab" href="../../index.html" aria-label="返回主页">↩ 返回主页</a><button class="fab" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到顶部">↑ 回到顶部</button></div><script>
+function wbToggleTheme(){var h=document.documentElement;var c=h.getAttribute('data-theme');var n=c==='dark'?'light':'dark';h.setAttribute('data-theme',n);try{localStorage.setItem('wb_theme',n);}catch(e){}wbThemeIcon();}
+function wbThemeIcon(){var b=document.getElementById('wbThemeBtn');if(!b)return;var c=document.documentElement.getAttribute('data-theme');b.textContent=c==='dark'?'☀':'☾';}
+function wbCopyLink(){var u=location.href;var done=function(){wbToast('链接已复制到剪贴板');};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){wbFallbackCopy(u,done);});}else{wbFallbackCopy(u,done);}}
+function wbFallbackCopy(u,done){var t=document.createElement('textarea');t.value=u;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(t);done();}
+function wbToast(msg){var el=document.getElementById('wbToast');if(!el)return;el.textContent=msg;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('show');},1900);}
+function wbGoSlide(name){var el=document.getElementById(name);if(!el)return;el.scrollIntoView({behavior:'smooth',block:'center'});}
+wbThemeIcon();
+var wbBar=document.getElementById('wbProgress');
+if(wbBar){var wbUpd=function(){var d=document.documentElement;var s=d.scrollTop,mx=d.scrollHeight-d.clientHeight;wbBar.style.width=(mx>0?(s/mx*100):0)+'%';};window.addEventListener('scroll',wbUpd,{passive:true});wbUpd();}
+var wbTop=document.getElementById('wbTop');
+if(wbTop){var wbTopUp=function(){if(window.scrollY>600)wbTop.classList.add('show');else wbTop.classList.remove('show');};window.addEventListener('scroll',wbTopUp,{passive:true});wbTopUp();}
+</script><script>
+function wbTocSpy(){var links=[].slice.call(document.querySelectorAll('nav.toc a'));if(!links.length)return;var map={};links.forEach(function(a){var h=(a.getAttribute('href')||'').replace(/^#/,'');if(h)map[h]=a;});var heads=[].slice.call(document.querySelectorAll('main.content h2[id],main.content h3[id]'));if(!heads.length)return;function upd(){var y=window.scrollY+150,cur=heads[0].id;for(var i=0;i<heads.length;i++){if(heads[i].offsetTop<=y)cur=heads[i].id;}links.forEach(function(a){a.classList.remove('active');});if(map[cur])map[cur].classList.add('active');}window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd,{passive:true});upd();}
+wbTocSpy();
+</script><div id='wbToast'></div></body></html>

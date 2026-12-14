@@ -1,0 +1,486 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>谁会赢下 Robotaxi 这场仗？一年后再看 Waymo、特斯拉与自动驾驶的经济账 · 逐字稿</title><meta name='description' content='一年过去，Waymo 周订单从 25 万翻到 50 万、运营城市从 5 个到 15 个，但 Alphabet「其他赌注」仍每季亏约 20 亿美元、营收仅 3.7 亿。三位主持人把「谁赢」拆成三层：技术接近解决但长尾未清、单位经济尚未跑通、以及最尖锐的一问——为什么叫一辆 Waymo 非得经过 Uber？结论更接近「专用车辆 + 赢者不通吃」，而非马斯克十年前预言的赢家通吃。'><meta property='og:title' content='谁会赢下 Robotaxi 这场仗？一年后再看 Waymo、特斯拉与自动驾驶的经济账 · 逐字稿'><meta property='og:description' content='一年过去，Waymo 周订单从 25 万翻到 50 万、运营城市从 5 个到 15 个，但 Alphabet「其他赌注」仍每季亏约 20 亿美元、营收仅 3.7 亿。三位主持人把「谁赢」拆成三层：技术接近解决但长尾未清、单位经济尚未跑通、以及最尖锐的一问——为什么叫一辆 Waymo 非得经过 Uber？结论更接近「专用车辆 + 赢者不通吃」，而非马斯克十年前预言的赢家通吃。'><meta property='og:type' content='website'><meta property='og:image' content='https://yangtongxueruc.github.io/yang-collection/ep/robotaxi-race-motley-fool/cover.jpg'><meta name='twitter:card' content='summary_large_image'><link rel='canonical' href='https://yangtongxueruc.github.io/yang-collection'><link rel='preconnect' href='https://fonts.googleapis.cn' crossorigin><link href='https://fonts.googleapis.cn/css2?family=Ubuntu:wght@400;500;700;800&display=swap' rel='stylesheet'><style>
+:root{
+  --bg:#f4f3f0; --surface:#ffffff; --surface-2:#f1f3f6;
+  --ink:#16181d; --ink-2:#3a3e47; --muted:#6b7280;
+  --line:#e5e8ec; --line-soft:#eef0f3;
+  --accent:#2f5fff; --accent-ink:#ffffff; --accent-soft:rgba(47,95,255,.10);
+  --teal:#0e9f9a; --amber:#b4730a;
+  --mark:#ffe08a; --mark-ink:#3a2c00;
+  --shadow-sm:0 1px 2px rgba(22,24,29,.05);
+  --shadow:0 1px 2px rgba(22,24,29,.04),0 12px 30px rgba(22,24,29,.07);
+  --shadow-lg:0 20px 50px rgba(22,24,29,.12);
+  --radius:18px; --radius-sm:12px;
+  --serif:"Iowan Old Style","Palatino Linotype",Georgia,"Songti SC","SimSun",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Helvetica,Arial,sans-serif;
+  --mono:"SFMono-Regular",ui-monospace,Menlo,Consolas,monospace;
+  --maxw:1200px;
+  --title-font:"Ubuntu",var(--sans);
+  --ease:cubic-bezier(.2,.7,.3,1);
+}
+[data-theme="dark"]{
+  --bg:#0b0e14; --surface:#12151b; --surface-2:#161a21;
+  --ink:#eceef2; --ink-2:#c8ccd4; --muted:#9aa3b2;
+  --line:#232833; --line-soft:#1c2029;
+  --accent:#6f8dff; --accent-ink:#0c0d10; --accent-soft:rgba(111,141,255,.16);
+  --teal:#34d6c8; --amber:#e0a64b;
+  --mark:#7a5b12; --mark-ink:#ffe9b0;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 30px rgba(0,0,0,.4);
+  --shadow-lg:0 20px 50px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:16.5px;line-height:1.8;-webkit-font-smoothing:antialiased;
+  transition:background .3s ease,color .3s ease}
+img{max-width:100%}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.ecard:focus-visible{outline-offset:3px}
+
+#wbProgress{position:fixed;top:0;left:0;height:3px;width:0;z-index:50;
+  background:linear-gradient(90deg,var(--accent),var(--teal));transition:width .1s linear}
+
+.topnav{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;
+  padding:12px 26px;background:color-mix(in srgb,var(--surface) 82%,transparent);
+  backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);
+  border-bottom:1px solid var(--line)}
+.topnav .brand{display:flex;align-items:center;gap:9px;color:var(--ink);font-weight:700;font-size:15px;text-decoration:none}
+.topnav .brand .mark{width:22px;height:22px;border-radius:7px;
+  background:linear-gradient(135deg,var(--accent),var(--teal));box-shadow:var(--shadow-sm)}
+.topnav .grow{flex:1}
+.topnav a.navlink{color:var(--ink-2);font-weight:600;font-size:14px;padding:6px 4px}
+.topnav a.navlink:hover{color:var(--accent);text-decoration:none}
+.topnav .breadcrumb{display:flex;align-items:center;gap:8px;font-size:13.5px;min-width:0;margin-left:4px}
+.topnav .breadcrumb .sep{color:var(--muted);opacity:.55;font-weight:400;flex:0 0 auto}
+.topnav .breadcrumb a{color:var(--ink-2);font-weight:600;text-decoration:none;white-space:nowrap;flex:0 0 auto}
+.topnav .breadcrumb a:hover{color:var(--accent);text-decoration:none}
+.topnav .breadcrumb .cur{color:var(--accent);font-weight:700;white-space:nowrap;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{flex:0 0 auto;height:38px;padding:0 13px;border-radius:11px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);cursor:pointer;font-size:13.5px;font-weight:600;line-height:1;
+  display:inline-flex;align-items:center;gap:6px;transition:.2s}
+.icon-btn:hover{border-color:var(--accent);transform:translateY(-1px);box-shadow:var(--shadow-sm);color:var(--accent)}
+.theme-btn{width:38px;padding:0;justify-content:center;font-size:16px}
+.etab{font-size:13.5px;font-weight:660;padding:7px 15px;border-radius:11px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink-2);text-decoration:none;transition:.18s;display:inline-flex;align-items:center;gap:6px}
+.etab:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.etab.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:40px 24px 90px}
+
+.cover{position:relative;overflow:hidden;border-radius:24px;padding:40px;margin-bottom:30px;
+  color:#fff;background:linear-gradient(135deg,#0b1220 0%,#1b2c5e 55%,#0b3b3a 100%);box-shadow:var(--shadow-lg);
+  display:flex;gap:34px;align-items:center}
+[data-theme="dark"] .cover{background:linear-gradient(135deg,#070b14 0%,#142246 55%,#082b2a 100%)}
+.cover::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(120% 120% at 85% -10%,rgba(52,214,200,.22),transparent 55%),
+             radial-gradient(90% 90% at 0% 120%,rgba(111,141,255,.20),transparent 50%);pointer-events:none}
+.cover>*{position:relative;z-index:1}
+.cover .cover-text{flex:1;min-width:0}
+.cover .cover-media{flex:0 0 36%;max-width:360px}
+.cover .cover-media img{width:100%;height:auto;border-radius:14px;display:block;
+  box-shadow:0 14px 40px rgba(0,0,0,.45);background:#0b1220}
+.cover .kicker{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:rgba(255,255,255,.72);margin-bottom:14px}
+.cover .kicker::before{content:"";width:22px;height:2px;background:var(--teal);display:inline-block}
+.cover h1{margin:0 0 10px;font-size:clamp(27px,4.4vw,42px);line-height:1.22;font-weight:780;letter-spacing:-.01em}
+.cover .sub{margin:0;font-size:clamp(15px,2vw,19px);color:rgba(255,255,255,.86);font-family:var(--serif);font-style:italic}
+.cover .tags{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.22);color:#fff;padding:5px 12px;border-radius:999px;font-size:13px;backdrop-filter:blur(4px)}
+.cover .etabs{margin-top:18px;display:flex;gap:9px;flex-wrap:wrap}
+.cover .etab{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff}
+.cover .etab:hover{border-color:var(--teal);color:#fff;text-decoration:none}
+.cover .etab.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+.layout{display:flex;gap:34px;align-items:flex-start}
+nav.toc{position:sticky;top:78px;flex:0 0 244px;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--radius-sm);padding:18px 16px;
+  max-height:calc(100vh - 100px);overflow:auto;box-shadow:var(--shadow-sm);
+  scrollbar-width:thin;scrollbar-color:var(--accent-soft) transparent}
+nav.toc h4{margin:0 0 12px;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+nav.toc a{display:block;color:var(--ink-2);text-decoration:none;padding:7px 10px;border-radius:9px;
+  font-size:13.5px;line-height:1.5;border-left:2px solid transparent;transition:.18s}
+nav.toc a:hover{background:var(--accent-soft);color:var(--accent);border-left-color:var(--accent);text-decoration:none}
+nav.toc a.active{background:var(--accent-soft);color:var(--accent);border-left-color:var(--accent);font-weight:700}
+main.content{flex:1;min-width:0;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:30px 34px;box-shadow:var(--shadow)}
+
+/* 滚动条美化（全局：适用于章节列表、逐字稿区、整页等所有滚动区域） */
+html{scrollbar-width:thin;scrollbar-color:rgba(125,150,170,.45) transparent}
+[data-theme="dark"] html{scrollbar-color:rgba(180,200,215,.28) transparent}
+html{overflow-y:scroll}
+html::-webkit-scrollbar{width:10px;height:10px}
+html::-webkit-scrollbar-track{background:transparent}
+html::-webkit-scrollbar-thumb{background:rgba(125,150,170,.35);border-radius:999px;
+  border:2px solid transparent;background-clip:content-box;transition:background .2s}
+html::-webkit-scrollbar-thumb:hover{background:rgba(52,214,200,.55);background-clip:content-box}
+[data-theme="dark"] html::-webkit-scrollbar-thumb{background:rgba(180,200,215,.22);background-clip:content-box}
+[data-theme="dark"] html::-webkit-scrollbar-thumb:hover{background:rgba(52,214,200,.55);background-clip:content-box}
+html::-webkit-scrollbar-corner{background:transparent}
+nav.toc::-webkit-scrollbar{width:8px;height:8px}
+nav.toc::-webkit-scrollbar-track{background:transparent}
+nav.toc::-webkit-scrollbar-thumb{background:rgba(125,150,170,.35);border-radius:999px;
+  border:2px solid transparent;background-clip:content-box;transition:background .2s}
+nav.toc::-webkit-scrollbar-thumb:hover{background:rgba(52,214,200,.60);background-clip:content-box}
+[data-theme="dark"] nav.toc::-webkit-scrollbar-thumb{background:rgba(180,200,215,.22);background-clip:content-box}
+[data-theme="dark"] nav.toc::-webkit-scrollbar-thumb:hover{background:rgba(52,214,200,.55);background-clip:content-box}
+
+.content h1{font-size:clamp(22px,2.4vw,27px);margin:0 0 14px;color:var(--ink);line-height:1.3}
+.content h2{font-size:clamp(20px,2.2vw,24px);margin:32px 0 12px;color:var(--ink);font-weight:720;
+  padding-left:14px;border-left:4px solid var(--accent);scroll-margin-top:84px;line-height:1.4}
+.content h3{font-size:clamp(16px,1.7vw,19px);margin:22px 0 8px;color:var(--accent);scroll-margin-top:84px}
+.content p{margin:12px 0;color:var(--ink-2)}
+.content strong{color:var(--ink);font-weight:700}
+.content code{font-family:var(--mono);font-size:.9em;background:var(--surface-2);
+  border:1px solid var(--line);padding:1px 6px;border-radius:6px;color:var(--accent)}
+.content blockquote{margin:16px 0;padding:12px 18px;border-left:4px solid var(--teal);
+  background:var(--surface-2);border-radius:0 12px 12px 0;color:var(--muted);font-style:italic}
+.content blockquote p{margin:0;color:var(--muted)}
+.content ul{margin:12px 0;padding-left:22px;color:var(--ink-2)}
+.content ol{margin:12px 0;padding-left:26px;color:var(--ink-2)}
+.content ol li{margin:11px 0;line-height:1.8}
+.content li{margin:6px 0}
+.content hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+.content table{border-collapse:collapse;width:100%;margin:18px 0;font-size:14.5px;overflow:hidden;border-radius:12px;box-shadow:var(--shadow-sm)}
+.content th,.content td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}
+.content th{background:var(--surface-2);color:var(--ink);font-weight:680}
+.content tr:nth-child(even) td{background:var(--surface-2)}
+
+.seg{display:grid;grid-template-columns:96px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line-soft);scroll-margin-top:84px}
+.seg.no-ts{grid-template-columns:1fr}
+.seg .ts{font-variant-numeric:tabular-nums;font-size:12.5px;font-weight:700;color:var(--accent);padding-top:3px;letter-spacing:.01em}
+.seg .ts[data-slide]{cursor:pointer;text-decoration:none;border-bottom:1px dashed var(--accent)}
+.seg .ts[data-slide]:hover{color:var(--teal);border-bottom-color:var(--teal)}
+.seg-body{display:flex;flex-direction:column;gap:8px;min-width:0}
+.seg .en{margin:0;font-size:14.5px;line-height:1.7;color:var(--muted)}
+.seg .zh{margin:0;font-size:16.5px;line-height:1.9;color:var(--ink)}
+mark.kw{background:var(--mark);color:var(--mark-ink);padding:0 3px;border-radius:4px;font-weight:600;box-shadow:0 0 0 1px rgba(0,0,0,.04)}
+body.no-kw mark.kw{background:transparent;color:inherit;box-shadow:none;padding:0}
+body.lang-zh .seg .en{display:none}
+body.lang-en .seg .zh{display:none}
+
+.video-wrap{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:16px;
+  margin:0 0 26px;box-shadow:var(--shadow);background:#000;border:1px solid var(--line)}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.watchbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--accent);color:var(--accent-ink);
+  padding:12px 22px;border-radius:12px;font-weight:700;font-size:15px;box-shadow:var(--shadow);text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+.watchbtn:hover{text-decoration:none;opacity:.92}
+.slidecard{margin:20px 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface-2);box-shadow:var(--shadow-sm);scroll-margin-top:84px}
+.slidecard img{display:block;width:100%;height:auto;background:#0b1220}
+.slidecap{padding:10px 16px 14px}
+.slidecap .en{margin:0;font-size:13px;color:var(--muted);font-style:italic}
+.slidecap .zh{margin:3px 0 0;font-size:15px;line-height:1.7;color:var(--ink-2)}
+
+.secnotecard{margin:22px 0;padding:18px 20px 16px;border:1px solid var(--line);border-left:4px solid var(--accent);
+  border-radius:12px;background:linear-gradient(180deg,var(--surface-2),var(--surface));box-shadow:var(--shadow-sm)}
+.secnote-title{font-weight:700;font-size:13.5px;letter-spacing:.5px;color:var(--accent);
+  text-transform:uppercase;margin-bottom:10px}
+.secnotecard ul{margin:0;padding-left:22px}
+.secnotecard ul li{margin:6px 0;line-height:1.75;font-size:15.2px;color:var(--ink-2)}
+.secnotecard ul li::marker{color:var(--accent)}
+
+.pagelinks{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);
+  text-decoration:none;padding:11px 18px;border-radius:12px;font-weight:680;font-size:14.5px;box-shadow:var(--shadow-sm);transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow);text-decoration:none;opacity:1}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.btn.ghost:hover{background:var(--accent-soft)}
+
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:50px 44px;margin-bottom:22px;color:#fff;
+  background:linear-gradient(135deg,#0b1220 0%,#1b2c5e 55%,#0b3b3a 100%);box-shadow:var(--shadow-lg)}
+[data-theme="dark"] .hero{background:linear-gradient(135deg,#070b14 0%,#142246 55%,#082b2a 100%)}
+.hero::before{content:"";position:absolute;inset:0;z-index:0;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.4px);background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(120deg,transparent,#000 40%,#000 70%,transparent);
+  mask-image:linear-gradient(120deg,transparent,#000 40%,#000 70%,transparent)}
+.hero::after{content:"";position:absolute;inset:0;z-index:0;
+  background:radial-gradient(120% 140% at 88% -20%,rgba(52,214,200,.30),transparent 55%),
+             radial-gradient(90% 120% at 0% 130%,rgba(111,141,255,.28),transparent 52%)}
+.hero>*{position:relative;z-index:1}
+.hero .hero-top{display:flex;align-items:center;gap:13px;margin-bottom:18px}
+.hero .hero-glyph{width:46px;height:46px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;
+  font-size:23px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.30);box-shadow:var(--shadow-sm);backdrop-filter:blur(4px)}
+.hero .kicker{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.78);margin-bottom:0}
+.hero h1{margin:0;font-size:clamp(30px,5vw,48px);line-height:1.12;font-weight:800;letter-spacing:-.015em;font-family:var(--title-font)}
+.hero p{margin:14px 0 0;font-size:clamp(15px,2vw,19px);color:rgba(255,255,255,.88);max-width:680px;font-family:var(--title-font)}
+.hero-stats{display:flex;gap:30px;margin-top:28px;flex-wrap:wrap}
+.hero-stat{display:flex;flex-direction:column;gap:3px}
+.hero-stat b{font-size:23px;font-weight:800;font-family:var(--title-font);letter-spacing:-.01em;color:#fff;line-height:1.1}
+.hero-stat span{font-size:12.5px;color:rgba(255,255,255,.72);letter-spacing:.04em}
+.hero-stat+.hero-stat{padding-left:30px;border-left:1px solid rgba(255,255,255,.18)}
+
+.searchbar{display:flex;align-items:center;gap:10px;margin:0 0 26px}
+.searchbar .field{position:relative;flex:1;max-width:520px}
+.searchbar input{width:100%;height:46px;border-radius:13px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);font-size:15px;padding:0 16px 0 44px;outline:none;transition:.2s;font-family:var(--sans)}
+.searchbar input:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.searchbar .ico{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:16px;pointer-events:none}
+.searchbar .count{font-size:13px;color:var(--muted);white-space:nowrap}
+.searchbar .count b{color:var(--accent)}
+
+.tagfilter{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 20px;align-items:center}
+.tagfilter .lab{font-size:13px;color:var(--muted);font-weight:600;margin-right:2px}
+.tchip{font-size:13px;font-weight:600;padding:7px 16px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink-2);cursor:pointer;transition:.18s}
+.tchip:hover{border-color:var(--accent);color:var(--accent)}
+.tchip.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.ecard .tags{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}
+.ecard .tags .tagpill{margin:0;align-self:auto}
+.ecard .timepill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;
+  color:var(--muted);background:var(--surface-2);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+.ecard .tagpill{display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:700;
+  color:var(--teal);background:var(--accent-soft);padding:4px 12px;border-radius:999px;margin:0 0 10px;align-self:flex-start;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.ecard{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);
+  border-radius:20px;overflow:hidden;color:var(--ink);box-shadow:var(--shadow-sm);
+  transition:transform .22s var(--ease),box-shadow .22s var(--ease),border-color .22s var(--ease)}
+.ecard:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));text-decoration:none}
+.ecard.hidden{display:none}
+.ecard .thumbwrap{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000;
+  border-left:3px solid hsl(var(--cat,210) 60% 52% / .9)}
+.ecard .thumb{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.ecard:hover .thumb{transform:scale(1.045)}
+.ecard .thumbwrap::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.45))}
+.ecard .durbadge{position:absolute;top:10px;right:10px;z-index:2;background:rgba(8,10,16,.62);color:#fff;
+  font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;backdrop-filter:blur(3px);letter-spacing:.02em;
+  font-variant-numeric:tabular-nums;pointer-events:none}
+.ecard .tagpill .catdot{width:8px;height:8px;border-radius:50%;background:hsl(var(--cat,210) 65% 48%);display:inline-block;margin-right:6px;vertical-align:middle}
+.ecard .tagpill .catdot+.txt{margin-left:0}
+.ecard .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;
+  background:rgba(255,255,255,.92);box-shadow:0 6px 20px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font-size:19px;color:#0b1220;transition:.22s}
+.ecard:hover .play{background:var(--accent);color:#fff}
+.ecard .body{padding:18px 20px 22px;background:linear-gradient(180deg,var(--surface),var(--surface-2));flex:1;display:flex;flex-direction:column}
+.ecard .src{font-size:12px;letter-spacing:.04em;color:var(--teal);font-weight:700;text-transform:uppercase}
+.ecard h3{margin:8px 0 4px;font-size:18.5px;color:var(--ink);line-height:1.35}
+.ecard .en{margin:0;font-size:13.5px;color:var(--muted);font-style:italic;font-family:var(--serif)}
+.ecard .meta{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+.ecard .one{margin:10px 0 14px;font-size:14px;color:var(--ink-2);line-height:1.65}
+.ecard .cta{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:680;color:var(--accent);margin-top:auto;padding-top:6px}
+.noresult{display:none;text-align:center;color:var(--muted);padding:48px 0 36px}
+.noresult.show{display:flex;flex-direction:column;align-items:center;gap:14px}
+.noresult .nr-ico{width:64px;height:64px;color:var(--muted);opacity:.8}
+.noresult .nr-title{font-size:17px;font-weight:700;color:var(--ink);margin:0}
+.noresult .nr-sub{font-size:14px;color:var(--muted);margin:0;max-width:420px;line-height:1.7}
+.noresult .nr-btn{margin-top:4px;border:1px solid var(--line);background:var(--surface);color:var(--accent);
+  font-weight:650;font-size:13.5px;padding:9px 18px;border-radius:11px;cursor:pointer;transition:.18s}
+.noresult .nr-btn:hover{border-color:var(--accent);background:var(--accent-soft)}
+
+.relwrap{margin:30px 0 0}
+.relwrap h2{font-size:19px;margin:0 0 14px;color:var(--ink);padding-left:14px;border-left:4px solid var(--teal)}
+.relgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.relcard{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  color:var(--ink);box-shadow:var(--shadow-sm);transition:.2s}
+.relcard:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--accent) 40%,var(--line));text-decoration:none}
+.relcard .rw{aspect-ratio:16/9;overflow:hidden;background:#000}
+.relcard .rw img{width:100%;height:100%;object-fit:cover;display:block}
+.relcard .rb{padding:11px 13px 14px}
+.relcard .rs{font-size:11px;color:var(--teal);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.relcard .rt{font-size:14.5px;color:var(--ink);line-height:1.35;margin:4px 0 0;font-weight:600}
+
+.kwbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 22px;
+  background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.kwbar .lead{font-size:13px;color:var(--muted);font-weight:600}
+.kwbar .chip{font-size:12.5px;padding:4px 11px;border-radius:999px;background:var(--surface);
+  border:1px solid var(--line);color:var(--ink-2);cursor:pointer;transition:.15s}
+.kwbar .chip:hover{border-color:var(--accent);color:var(--accent)}
+.kwbar .toggle{margin-left:auto}
+
+.tbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 22px}
+.tbar .field{position:relative;flex:1;min-width:220px;max-width:460px}
+.tbar input{width:100%;height:44px;border-radius:12px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);font-size:14.5px;padding:0 14px 0 42px;outline:none;transition:.2s;font-family:var(--sans)}
+.tbar input:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.tbar .ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px;pointer-events:none}
+.seg-toggle{display:inline-flex;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg-toggle .tbtn{border:0;background:transparent;color:var(--ink-2);font-size:13px;font-weight:600;
+  padding:9px 15px;cursor:pointer;transition:.15s;font-family:var(--sans)}
+.seg-toggle .tbtn:hover{color:var(--accent)}
+.seg-toggle .tbtn.active{background:var(--accent);color:var(--accent-ink)}
+.tbar .count{font-size:13px;color:var(--muted);white-space:nowrap}
+.tbar .count b{color:var(--accent)}
+
+.fabwrap{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;align-items:center;gap:10px;
+  opacity:0;pointer-events:none;transform:translateY(8px);transition:.25s}
+.fabwrap.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.fab{height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);cursor:pointer;font-size:13.5px;font-weight:600;line-height:1;
+  display:inline-flex;align-items:center;gap:6px;box-shadow:var(--shadow);text-decoration:none;transition:.2s}
+.fab:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.fab:active{transform:translateY(-1px)}
+
+footer{color:var(--muted);font-size:13px;text-align:center;margin-top:40px;line-height:1.7}
+
+#wbToast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);
+  background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:12px;font-size:14px;font-weight:600;
+  box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:.25s;z-index:80}
+#wbToast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (prefers-reduced-motion: no-preference){
+  .ecard{opacity:0;transform:translateY(14px);animation:wbCardIn .55s var(--ease) both}
+  .ecard:nth-child(1){animation-delay:.04s}
+  .ecard:nth-child(2){animation-delay:.09s}
+  .ecard:nth-child(3){animation-delay:.14s}
+  .ecard:nth-child(4){animation-delay:.19s}
+  .ecard:nth-child(5){animation-delay:.24s}
+  .ecard:nth-child(6){animation-delay:.29s}
+  .ecard:nth-child(7){animation-delay:.34s}
+  .ecard:nth-child(8){animation-delay:.39s}
+  .ecard:nth-child(9){animation-delay:.44s}
+  .ecard:nth-child(10){animation-delay:.49s}
+  .ecard:nth-child(11){animation-delay:.54s}
+  .ecard:nth-child(12){animation-delay:.59s}
+  .ecard:nth-child(13){animation-delay:.64s}
+  .ecard:nth-child(14){animation-delay:.69s}
+  .ecard:nth-child(15){animation-delay:.74s}
+  .ecard:nth-child(16){animation-delay:.79s}
+  .ecard:nth-child(17){animation-delay:.84s}
+  .ecard:nth-child(18){animation-delay:.89s}
+}
+@keyframes wbCardIn{to{opacity:1;transform:none}}
+@media (max-width:860px){
+  .layout{flex-direction:column}
+  nav.toc{position:static;flex:none;width:100%;max-height:none}
+  .seg{grid-template-columns:74px 1fr;gap:12px}
+  .seg.no-ts{grid-template-columns:1fr}
+  main.content{padding:22px 18px}
+  .cover,.hero{padding:34px 24px}
+  .cover{flex-direction:column;align-items:stretch}
+  .cover .cover-media{flex:none;max-width:none;margin-top:18px}
+  .wrap{padding:26px 16px 70px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr}
+}
+</style><script>(function(){try{var t=localStorage.getItem('wb_theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script></head><body><div id="wbProgress"></div><div class="topnav"><a class="brand" href="../../index.html"><span class="mark"></span>🐑的收藏库</a><nav class="breadcrumb" aria-label="页面切换"><span class="sep">›</span><a href="index.html">总结分析</a><span class="sep dot">·</span><span class="cur">逐字稿</span></nav><span class="grow"></span><a class="navlink" href="https://www.youtube.com/watch?v=b0txy5eejQQ" target="_blank" rel="noopener">原文 ↗</a><button class="icon-btn" onclick="wbCopyLink()" aria-label="复制本页链接">🔗 复制链接</button><button id="wbThemeBtn" class="icon-btn theme-btn" onclick="wbToggleTheme()" aria-label="切换深浅色主题"></button></div><div class='wrap'><header class="cover"><div class="cover-text"><div class="kicker">YouTube · Motley Fool Hidden Gems Investing（主持人 Travis Hoium）</div><h1>谁会赢下 Robotaxi 这场仗？一年后再看 Waymo、特斯拉与自动驾驶的经济账</h1><p class="sub">中英对照逐字稿 · Who Will Win the Robotaxi Race?</p><div class="tags"><span class="tag">⏱ 16:02</span><span class="tag">主持人 Travis Hoium；嘉宾 Lou Whiteman、Rachel Warren（Motley Fool 撰稿人）</span></div><div class="etabs"><a class="etab" href="index.html">📊 总结分析</a><a class="etab active" href="transcript.html">📝 逐字稿</a></div></div><div class="cover-media"><img src="cover.jpg" alt="cover"></div></header><div class="kwbar"><span class="lead">关键词高亮</span><span class="chip" onclick="wbJumpKw(this)">自动驾驶</span><span class="chip" onclick="wbJumpKw(this)">Robotaxi</span><span class="chip" onclick="wbJumpKw(this)">Waymo</span><span class="chip" onclick="wbJumpKw(this)">特斯拉</span><span class="chip" onclick="wbJumpKw(this)">Tesla</span><span class="chip" onclick="wbJumpKw(this)">Cybercab</span><span class="chip" onclick="wbJumpKw(this)">Model 2</span><span class="chip" onclick="wbJumpKw(this)">Alphabet</span><span class="chip" onclick="wbJumpKw(this)">Other Bets</span><span class="chip" onclick="wbJumpKw(this)">单位经济</span><span class="chip" onclick="wbJumpKw(this)">unit economics</span><span class="chip" onclick="wbJumpKw(this)">车队利用率</span><span class="chip" onclick="wbJumpKw(this)">LiDAR</span><span class="chip" onclick="wbJumpKw(this)">激光雷达</span><span class="chip" onclick="wbJumpKw(this)">摄像头方案</span><span class="chip" onclick="wbJumpKw(this)">雷达</span><span class="chip" onclick="wbJumpKw(this)">长尾场景</span><span class="chip" onclick="wbJumpKw(this)">edge case</span><span class="chip" onclick="wbJumpKw(this)">Uber</span><span class="chip" onclick="wbJumpKw(this)">Lyft</span><span class="chip" onclick="wbJumpKw(this)">聚合平台</span><span class="chip" onclick="wbJumpKw(this)">中间商</span><span class="chip" onclick="wbJumpKw(this)">WeRide</span><span class="chip" onclick="wbJumpKw(this)">文远知行</span><span class="chip" onclick="wbJumpKw(this)">AV Ride</span><span class="chip" onclick="wbJumpKw(this)">Mobileye</span><span class="chip" onclick="wbJumpKw(this)">Rivian</span><span class="chip" onclick="wbJumpKw(this)">GM</span><span class="chip" onclick="wbJumpKw(this)">Super Cruise</span><span class="chip" onclick="wbJumpKw(this)">百度</span><span class="chip" onclick="wbJumpKw(this)">比亚迪</span><span class="chip" onclick="wbJumpKw(this)">Airbnb</span><span class="chip" onclick="wbJumpKw(this)">万豪</span><span class="chip" onclick="wbJumpKw(this)">Motley Fool</span><span class="chip" onclick="wbJumpKw(this)">Travis Hoium</span><span class="chip" onclick="wbJumpKw(this)">Lou Whiteman</span><span class="chip" onclick="wbJumpKw(this)">Rachel Warren</span><button class="icon-btn toggle" onclick="wbToggleKw()">隐藏高亮</button></div><div class="tbar"><div class="field"><span class="ico">⌕</span><input id="wbTSearch" type="search" placeholder="在逐字稿中搜索关键词…" oninput="wbTFilter()" autocomplete="off"></div><div class="seg-toggle"><button class="tbtn active" data-lang="all" onclick="wbLang('all')">全部</button><button class="tbtn" data-lang="zh" onclick="wbLang('zh')">仅中文</button><button class="tbtn" data-lang="en" onclick="wbLang('en')">仅英文</button></div><span class="count"><b id="wbTCount"></b></span></div><div class="layout"><nav class="toc"><h4>章节</h4><a href="#s0">开场：一年之后，自动驾驶走到哪了</a><a href="#s1">技术接近终点，但赚钱才刚开始</a><a href="#s2">差异化之争：激光雷达、雷达与百万分之一的长尾</a><a href="#s3">更多玩家入场：长尾、聚合网络与专用车辆</a><a href="#s4">商业模式：谁在真正赚钱</a><a href="#s5">Airbnb 类比与「中间商有没有必要」</a><a href="#s6">Model 2 变 Cybercab：一年前的预测对了吗</a></nav><main class="content"><h2 id="s0">开场：一年之后，自动驾驶走到哪了</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>一年前的 2025 年 9 月，Travis、Lou、Rachel 三人曾做过一期自动驾驶讨论，本期是「回顾一年变化」</li><li>Waymo 周订单从约 25 万翻到 50 万，运营城市从 5 个扩到 15 个；特斯拉从奥斯汀一地扩到 6 城</li><li>核心问题：自动驾驶技术是否已「基本解决」，还是进入了把技术变成真生意的漫长爬坡</li></ul></div>
+<div class="seg" id="seg-1"><span class="ts">[00:01 – 01:20]</span><div class="seg-body">
+<p class="en">[music] What&#x27;s the future of autonomous driving? Motley Fool Hidden Gems Investing starts now. [music] Welcome to Motley Fool Hidden Gems Investing. I&#x27;m Travis Hoium, joined today by Lou Whiteman and Rachel Warren. Guys, we&#x27;re recording this a couple days early because the Thanksgiving holiday is coming up and there&#x27;s a lot of travel going on. So, time to take a bigger picture of some investing topics that we&#x27;ve talked about about a year ago, a little over a year ago, in September 2025. The three of us had a discussion about autonomous driving and I thought it would be a good time to come back and revisit that conversation, what has changed since then, and what has not changed since then. Rachel, Waymo is doing now 500,000 rides a week. A year ago, they were doing about 250,000 rides a week. Had done uh almost 100 million miles at that point. I think they&#x27;re about five times that. They&#x27;re now operating not in five cities, but 15 cities. Tesla had launched in Austin at that point. They&#x27;re now operating in six cities. I wouldn&#x27;t say they&#x27;ve reached scale and really in more than maybe Austin, and even that operating area is relatively small. Have we reached the point with autonomous vehicles where we can say that the technology is essentially solved? Now we&#x27;re on this long, slow grind of actually turning it into a real business, or where do you think that we&#x27;re at with autonomous driving today?</p>
+<p class="zh">[音乐] 自动驾驶的未来是什么样？Motley Fool Hidden Gems Investing 现在开始。[音乐] 欢迎收听 Motley Fool Hidden Gems Investing。我是 Travis Hoium，今天和我一起的是 Lou Whiteman 和 Rachel Warren。两位，我们提前几天录这期，因为感恩节假期快到了，会有很多出行安排。所以正好是时候退一步、从更宏观的角度聊聊我们大约一年前——准确说是一年多以前，2025 年 9 月聊过的投资话题。当时我们三个人做了一期关于自动驾驶的讨论，我想现在正是回头重访这场对话的好时机：从那以后什么变了，什么没变。Rachel，Waymo 现在每周跑 50 万单。一年前大约是每周 25 万单。那时累计里程差不多接近 1 亿英里。我想现在大概是那时的五倍。它们的运营城市也不再是 5 个，而是 15 个。特斯拉当时刚在奥斯汀上线，现在在 6 个城市运营。我不会说它们已经形成规模，真正算数的也许只有奥斯汀，而且就连那儿的运营区域也相对小。我们是不是已经到了可以说自动驾驶技术「基本解决」的阶段？还是说我们正处在那段把技术真正变成一门生意的漫长而缓慢的爬坡里？你怎么看我们今天在自动驾驶上所处的位置？</p></div></div>
+<h2 id="s1">技术接近终点，但赚钱才刚开始</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>Lou：技术没有被完全解决，但比一年前更接近旅程终点；最大的挑战是变现（monetization）</li><li>Waymo 上周因事故暂停高速公路行程、审查安全协议，调查仍在进行；城市与郊区的核心 autonomy 大体解决，长尾没有</li><li>Alphabet「Other Bets」承载 Waymo：每季度亏约 20 亿美元、营收约 3.7 亿美元；资本密集（建车库、洗车、维护昂贵传感器、高峰需求集中）</li><li>Waymo 领先在消费者信任、监管批准、超 2.7 亿英里的纯无人安全数据；特斯拉落后但具制造成本优势与既有车队，双方都有胜出空间</li></ul></div>
+<div class="seg" id="seg-2"><span class="ts">[01:20 – 03:11]</span><div class="seg-body">
+<p class="en">I don&#x27;t think the technology is fully solved, but I think we&#x27;re much closer to the end of that journey than we were say a year ago, and I do think one of the biggest challenges ahead is monetization. I mean, you kind of laid out the journey we&#x27;ve seen with Waymo under Alphabet and Tesla respectively. I think that certainly not every technical edge case has been finished and accounted for. I mean, we saw just last week Waymo had to temporarily pause freeway trips to review safety protocols and that is an ongoing investigation. I think for a lot of the urban and suburban driving, a lot of the core autonomy issues are solved. Again, not all the edge cases. So yes, the real issue I think, especially with a Waymo or a Tesla, is the unit economics piece and the fleet utilization side. So Alphabet&#x27;s other bet segment is what houses Waymo. That&#x27;s losing about 2 billion a quarter on about 370 million in revenue based on the numbers we&#x27;ve seen. And this is because this is just a very capital intensive business. I mean, you&#x27;re building depots, cleaning cars between rides, you&#x27;re maintaining very expensive sensors. Rider demand spikes at certain hours. Like there&#x27;s a lot of real practical realities that maybe aren&#x27;t obvious at first glance. Waymo I think has a real head start in terms of consumer trust, the regulatory approvals in different cities. I mean there&#x27;s something like verified safety data across more than 270 million rider-only miles. Tesla is way behind in terms of weekly paid rides. Obviously the deployment has been more limited in much fewer markets, but they have a manufacturing cost advantage. And that&#x27;s something that I think if you&#x27;re a Tesla bull you&#x27;re paying really close attention to. There&#x27;s also of course their existing customer fleet. I think there&#x27;s room for both to win. I keep a close eye on the aggregator networks. I&#x27;d say Waymo&#x27;s ahead right now, but that may change say a year from now if we come back and have this conversation.</p>
+<p class="zh">我不认为技术已经被完全解决，但我想我们比一年前更接近这段旅程的终点了；而且我确实认为，前面最大的挑战之一是变现。我是说，你大致勾勒出了我们分别在 Alphabet 旗下的 Waymo 和特斯拉身上看到的那段历程。当然，并不是每一个技术上的边缘案例都已经处理完、考虑周全。就在上周我们还看到，Waymo 不得不暂时暂停高速公路行程、审查安全协议，而且调查仍在进行。我认为对大量城市和郊区的驾驶场景而言，很多核心的自动驾驶问题已经解决了——再说一次，不是所有边缘情况。所以，是的，真正的问题，尤其在 Waymo 或特斯拉身上，是单位经济模型（unit economics）和车队利用率这块。Alphabet 的「其他赌注」（Other Bets）板块就是 Waymo 所在的地方。按我们看到的数字，它每个季度在约 3.7 亿美元营收上亏损约 20 亿美元。原因就是这是一门极其资本密集的生意。你要建车库/停 depot，两单之间要洗车，要维护非常昂贵的传感器；乘客需求在某些时段集中爆发。这里有很多第一眼看不出来的现实难题。我认为 Waymo 在消费者信任、各城市的监管批准上有真正的先发优势——大概有覆盖超过 2.7 亿英里纯无人驾驶里程的经核验安全数据。特斯拉在每周付费订单上远远落后，部署显然更受限、覆盖市场少得多，但它们有制造成本优势——如果你是特斯拉的多头，这一点你会盯得非常紧。当然还有它们既有的客户车队。我认为两家都有胜出的空间。我一直在密切关注聚合平台网络。我会说 Waymo 现在领先，但一年后要是我们再来聊，情况可能就变了。</p></div></div>
+<h2 id="s2">差异化之争：激光雷达、雷达与百万分之一的长尾</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>Travis 追问：行业是否成熟到 Waymo/特斯拉/AV Ride 之间没差别？Waymo 单车约 10 万美元，但从用户角度谁付钱还不一定</li><li>Lou：十年未决的最大分歧仍是 LiDAR；不认为「只用摄像头」已是定论；雷达新技术可绕过雾、雪、雨对摄像头的干扰</li><li>过去一年既看到承诺兑现、也看到局限：Waymo 因事故在多地自我暂停高速驾驶；仍有「一万亿个难题」，一代人内也未必是主流出行方式，但会持续扩散</li></ul></div>
+<div class="seg" id="seg-3"><span class="ts">[03:11 – 03:37]</span><div class="seg-body">
+<p class="en">Lou, is the industry getting to that point of maturity where you kind of go, ah, you know, Waymo, Tesla, the AV ride, there&#x27;s not really a huge difference in there? Or is there still something that differentiates these companies? I know we&#x27;ve talked about the cost difference for these vehicles. Yes, Waymo somewhere around $100,000, but we&#x27;re not paying for that anyways. So I don&#x27;t know that that&#x27;s really a differentiator, at least from a user standpoint.</p>
+<p class="zh">Lou，这个行业是不是已经成熟到你会说「嗯，Waymo、特斯拉、AV Ride，其实没什么巨大差别」？还是说仍有某些东西把这些公司区分开？我知道我们聊过这些车的成本差异。是的，Waymo 大概在 10 万美元左右，但反正这些钱又不是我们在付。所以我不确定那算不算真正的差异化——至少从用户的角度看不算。</p></div></div>
+<div class="seg" id="seg-4"><span class="ts">[03:37 – 03:59]</span><div class="seg-body">
+<p class="en">Eventually we&#x27;ll have to pay for it. I mean, look, I think the biggest question or the biggest difference right now is still the one that&#x27;s been around for 10 years, the LiDAR difference. And that is part of the cost and that&#x27;s part of just — I still don&#x27;t think it&#x27;s settled science that you don&#x27;t need this, that it&#x27;s a camera-based system. Uh, Elon—</p>
+<p class="zh">最终我们还是得为它买单。我是说，你看，我认为现在最大的问题、或者说最大的差异，仍然是那个争论了十年的老问题：LiDAR（激光雷达）之争。这既是成本的一部分，也是——我仍然不认为「你不需要这个、用纯摄像头系统就行」已经是板上钉钉的科学定论。呃，Elon——</p></div></div>
+<div class="seg" id="seg-5"><span class="ts">[03:59 – 04:12]</span><div class="seg-body">
+<p class="en">I should say LiDAR or radar, because there are companies going in different directions. There&#x27;s new radar technology that kind of gets around the fog, the snow, the rain, the things like that that cameras struggle with.</p>
+<p class="zh">我应该说 LiDAR 或者雷达，因为各家公司在往不同方向走。有一种新的雷达技术，能绕开雾、雪、雨这些让摄像头头疼的东西。</p></div></div>
+<div class="seg" id="seg-6"><span class="ts">[04:12 – 05:18]</span><div class="seg-body">
+<p class="en">Yeah, but something other than visual communication. It&#x27;s still — I can&#x27;t believe we&#x27;re still having this debate, because it keeps looking like maybe regulators will chime in, maybe not, maybe eventually we&#x27;ll see on that, but there&#x27;s still this open debate. As far as &quot;is this done?&quot; I think the interesting thing is over the last year we have seen both the promise of autonomy kind of fulfilled, but we&#x27;ve also very much seen the limitations. I mean, right now Waymo is at a self-imposed ground stop on highway driving in many markets because of incidents. There are still a trillion hard problems to solve, and there is still a big reason to believe that this isn&#x27;t going to be everybody&#x27;s primary choice for mobility for a generation, maybe either, but also there is every reason to believe that in some form or another — like we have Waymo in Atlanta and other places — this is just going to spread and it&#x27;s going to be a bigger part of the picture from here.</p>
+<p class="zh">是的，但要靠视觉之外的某种东西。我还是——真不敢相信我们居然还在争论这个，因为它看起来一会儿像是监管者会插手，一会儿又像不会，也许最终我们会看到结果，但这场辩论仍然没有定论。至于「这事成了吗」，我觉得有意思的是，过去一年里我们既看到了自动驾驶的承诺某种程度上被兑现，也非常清楚地看到了它的局限。我是说，现在 Waymo 因为多起事故，在很多市场自我实施了高速公路停飞。仍然有「一万亿个」难题要解决；也仍然有充分理由相信，即便再过一代人，它也未必会成为所有人出行的首选。但同样有充分理由相信，无论以何种形式——比如 Waymo 已经在亚特兰大和其他地方落地——它都会继续扩散，从今往后成为版图里越来越大一块。</p></div></div>
+<h2 id="s3">更多玩家入场：长尾、聚合网络与专用车辆</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>广告后回到节目：除 Waymo/特斯拉外还有 AV Ride、WeRide、Mobileye、Rivian（自称 2027 年底前上 L4）、GM Super Cruise</li><li>「99% 甚至 99.999% 的路况基本解决，真正的难题在六个九、八个九」——施工区、学校附近；赢家未必赢者通吃</li><li>Lou：数据优势存在但短期难定局；更可能是「用途导向的专用车辆」快速推进，「私家车按个按钮就能从 LA 睡到纽约」时间表越来越远</li><li>Rachel：Uber 与十几家公司合作、中国供应商百度/比亚迪入局，长尾公司各有增长故事、不必然削弱现有龙头</li></ul></div>
+<div class="seg" id="seg-7"><span class="ts">[05:18 – 05:31]</span><div class="seg-body">
+<p class="en">Yeah, that question of how long it&#x27;s going to take is really the big one. So on that front, we&#x27;re going to talk about some of the other players that you should be paying attention to in just a moment. We&#x27;ll be right back.</p>
+<p class="zh">是的，「到底还要多久」这个问题才是真正的大问题。那么在这一部分，我们马上会聊到一些你也该关注的其他玩家。我们稍后回来。</p></div></div>
+<div class="seg" id="seg-8"><span class="ts">[05:34 – 06:42]</span><div class="seg-body">
+<p class="en">Welcome back to the show. We talked a little bit about Waymo and Tesla. They get most of the attention when we talk about autonomy, Lou, but there are a lot of other players in this space — AV Ride, WeRide, Mobileye, Rivian has their own solution. They&#x27;re apparently coming to the market with full level four autonomy, I believe it is, maybe by the end of this year, definitely by the end of next year I should say, 2027. And then there&#x27;s GM. They still have Super Cruise. They&#x27;re supposedly going to be fully autonomous for consumer vehicles. How should we square all of this? Because it seems like you&#x27;re right. You both brought up these edge cases that driving 99% of the time is basically solved. Maybe even 99.999% of the time. It&#x27;s that six sigma, eight nine sigma, whatever you want — however far you want to go out, that&#x27;s the real problem. And if you&#x27;re running into a construction zone or if you&#x27;re driving near a school, that&#x27;s a huge, huge issue. Is this something where it&#x27;s just going to take a lot longer than we think, and therefore there&#x27;s just going to be a lot more players? It&#x27;s not going to be as winner-take-all as maybe Elon Musk thought it was going to be a decade ago.</p>
+<p class="zh">欢迎回到节目。我们刚聊了一点 Waymo 和特斯拉。Lou，谈自动驾驶时它们吸引了大部分注意力，但这个领域还有很多其他玩家——AV Ride、WeRide、Mobileye，Rivian 也有自己的方案。它们显然要带着完整的 L4 级自动驾驶进入市场，我想是吧，也许今年年底，但我应该说明年年底、也就是 2027 年肯定会上。然后是 GM，它们还有 Super Cruise，据说要让消费级车辆实现完全自动驾驶。我们该怎么把这些统合起来看？因为看起来你说得对。你们两位都提到这些边缘案例——99% 的驾驶基本已经解决，也许甚至 99.999% 的时间都解决了。真正的问题在「六个西格玛」「八个九」，随你怎么说——你想往外推多远就有多远。如果你遇上施工区，或者开车经过学校附近，那就是天大的问题。这是不是意味着事情要比我们想的久得多，因此玩家也会多得多？它不会像十年前 Elon Musk 以为的那样赢者通吃。</p></div></div>
+<div class="seg" id="seg-9"><span class="ts">[06:42 – 07:55]</span><div class="seg-body">
+<p class="en">I think there is a data advantage, which is what Elon used to talk about. So I do think that — maybe I don&#x27;t know if it&#x27;s going to be wide and thin, but I don&#x27;t think it&#x27;s going to be settled for a while. And I think we should think too, like relative to just a few years ago. I don&#x27;t think what we&#x27;re talking about is good news for the idea that everyone&#x27;s car is fully autonomous. I think specialized vehicles, whether it&#x27;s the Waymos, the Cybercabs, whatever — because look, we go through this all the time as drivers today. You may prefer a Chevy to a Ford because of sightlines, things like that. When you have individual design and all of these things that we&#x27;ve made part of the automobile, they make it really hard to universalize the autonomous. So I think we are moving faster towards this — maybe autonomous vehicle for mobility that is very purpose-driven — and probably we&#x27;re going further and further out the timeline for the idea of, like, your personal vehicle: you get in it, push a button, and just take a nap while it goes from LA to New York.</p>
+<p class="zh">我认为确实存在数据优势，这正是 Elon 过去常讲的。所以我确实认为——也许我不知道它会不会是「广而薄」，但我觉得短期内不会尘埃落定。而且我觉得我们还应该想想，比如跟几年前相比。我不认为我们现在聊的东西，对「每个人的车都能完全自动驾驶」这个想法是个好消息。我认为是专用车辆——不管是 Waymo、Cybercab 还是别的——因为你看，我们今天作为驾驶员一直都在经历这种事。你可能会因为视野之类的原因更喜欢雪佛兰而不是福特。当你有各不相同的设计、以及我们赋予汽车的这一切，它们让「把自动驾驶普遍化」变得非常难。所以我认为，我们正更快地走向这种——也许可以说用途导向的自动驾驶出行工具；而对「你的私家车：你坐进去，按个按钮，然后睡一觉，它就从洛杉矶开到纽约」这种想法的实现时间表，恐怕会越推越远。</p></div></div>
+<div class="seg" id="seg-10"><span class="ts">[07:55 – 08:24]</span><div class="seg-body">
+<p class="en">Rachel, does that square with the way that you&#x27;re thinking about things? I look at all these players in the space and Uber&#x27;s a good example, right? They have a partnership with something like a dozen different companies all around the world to bring autonomous vehicles to market. We haven&#x27;t even talked about some of the Chinese suppliers — Baidu, BYD — companies that are getting into this space. But is there room for that long tail of supplier, and does that kind of take away some of the upside from the current leaders today?</p>
+<p class="zh">Rachel，这和你的思路一致吗？我看着这个领域里所有玩家，Uber 是个好例子，对吧？它们和全球大约十几家不同的公司都有合作，把自动驾驶车辆推向市场。我们甚至还没聊到一些中国供应商——百度、比亚迪——这些正在进入这个领域的公司。但那条长长的供应商尾巴有没有生存空间？它会不会削弱今天这些领头羊的部分上涨空间？</p></div></div>
+<div class="seg" id="seg-11"><span class="ts">[08:24 – 10:05]</span><div class="seg-body">
+<p class="en">I don&#x27;t necessarily think it takes away the upside. I think there are so many different slices of the market that can have their own individual growth stories. I mean, this idea of level four autonomy where the car takes the full legal operational responsibility — I think we&#x27;re a long way off from that. I also think there are many consumers that would hesitate at that level, but I do think there are a lot of companies that maybe aren&#x27;t the most well-known names, right? They&#x27;re not Waymo, that could win. You mentioned some of these. WeRide is actually a really interesting company. Where they&#x27;re trying to really differentiate is on the speed of their global regulatory rollout. So they are already running commercial driverless rides on Uber in markets like Abu Dhabi and Dubai. They&#x27;re planning to scale to at least 1,200 robotaxis across the Gulf by 2027. They have upcoming European launches in Zurich, Madrid. You&#x27;ve got AV Ride. They have carved out this sidewalk delivery robot / dual-use niche with Uber Eats. They have autonomous passenger vehicles in Dallas. Mobileye — I know you&#x27;ve talked about a lot, Travis. Their chips power driver assistance in millions of vehicles globally. So there are a lot of companies that are actually playing really integral roles in the growth of this industry that maybe aren&#x27;t talked about as much. And I actually find some of those companies a little bit more interesting in terms of how fast that pace of technology is moving. I don&#x27;t think we&#x27;re going to be at the point where people push a button and go to sleep while their car drives them hundreds of miles, but I do think we&#x27;re seeing really incremental gains in the technology, and I think that has downstream impacts for a lot of companies.</p>
+<p class="zh">我并不认为它一定会拿走上涨空间。我觉得市场有太多不同的切片，每一块都能有自己独立的增长故事。我是说，L4 自动驾驶这个概念——车承担全部法律上的运营责任——我认为我们离那还很远。我也认为很多消费者会在那个层级上犹豫。但我确实觉得有很多公司，可能不是最有名的那些，对吧？它们不是 Waymo，但照样能赢。你提到了其中一些。WeRide 其实是家很有意思的公司。它们真正想拉开差距的地方，是全球监管推进的速度。它们已经在阿布扎比、迪拜这样的市场，通过 Uber 运营商业无人驾驶行程。它们计划到 2027 年在海湾地区扩展到至少 1,200 辆 robotaxi。接下来还会在欧洲的苏黎世、马德里上线。还有 AV Ride，它们和 Uber Eats 一起开辟了人行道配送机器人／双用途的利基市场，在达拉斯有自动驾驶载人车。Mobileye——我知道 Travis 你聊过很多。它们的芯片为全球数百万辆车提供驾驶辅助。所以有很多公司实际上在这个行业的增长中扮演着不可或缺的角色，只是可能没被那么多谈论。说实话，就技术进步的速度而言，我觉得其中一些公司反而更有意思。我不认为我们快到那种「人们按个按钮就睡觉、车带着跑几百英里」的地步，但我确实认为我们看到了技术上真正的渐进式进步，而我认为这会对很多公司产生下游影响。</p></div></div>
+<h2 id="s4">商业模式：谁在真正赚钱</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>一年前把 Uber/Lyft 视为潜在赢家，不是因为自研技术，而是「数据牌」——Uber 是有意思的数据标的</li><li>需求侧（Uber/Lyft，可能转移到 Waymo/特斯拉）vs 供给侧（维护等），投资人机会在哪</li><li>Rachel：长期仍看好 Waymo，但盈利要满足硬件成本下降、远程人工监控成本下降、日利用率维持高位，可能 5 年以上才实现</li><li>近端更有吸引力的反而是：抽成并与车企合作的 App、收钱训练模型的云厂商、向已售车辆卖订阅的整车厂</li></ul></div>
+<div class="seg" id="seg-12"><span class="ts">[10:05 – 10:14]</span><div class="seg-body">
+<p class="en">When we come back, we&#x27;re going to talk about which business model potentially wins. It may not be the companies that you think of with autonomous driving, in a moment.</p>
+<p class="zh">我们回来后，会聊聊哪种商业模式可能胜出。它也许不是你一想到自动驾驶就会想到的那些公司。稍后见。</p></div></div>
+<div class="seg" id="seg-13"><span class="ts">[10:16 – 10:58]</span><div class="seg-body">
+<p class="en">Welcome back to the program. A year ago we talked about Uber and Lyft as potential winners in the autonomous driving space, not because they&#x27;re going to develop this technology — although Uber is taking a lot of data, that&#x27;s one of the things. You know, Lou mentioned data potentially being a big advantage for these companies, and Uber is potentially an interesting data play. But Rachel, when you think about the business model and how this plays out, you&#x27;ve got the demand side, which would be the Ubers and Lyfts of the world; potentially that moves to Waymo or Tesla. Then you have the supply side, you have all of the maintenance that has to happen. Where do you think is an interesting place for investors and a big opportunity as this business model evolves and matures?</p>
+<p class="zh">欢迎回到节目。一年前我们聊过 Uber 和 Lyft 是自动驾驶领域潜在的赢家，不是因为它们会自研这项技术——尽管 Uber 在获取大量数据，这是原因之一。你知道，Lou 提到数据可能是这些公司的一大优势，Uber 可能是个有意思的「数据标的」。但 Rachel，当你思考商业模式以及它会如何演进时：一边是需求侧，也就是 Uber、Lyft 这类公司，当然也可能转移到 Waymo 或特斯拉手上；另一边是供给侧，所有那些必须做的维护。随着这个商业模式演进和成熟，你觉得哪里对投资人来说是个有意思的位置、一个很大的机会？</p></div></div>
+<div class="seg" id="seg-14"><span class="ts">[10:58 – 12:20]</span><div class="seg-body">
+<p class="en">Yeah, I mean, over the long run I&#x27;m still excited about Alphabet&#x27;s other bets and Waymo. I think eventually that could be a profitable business. Right now, like I said, they&#x27;re losing billions a quarter on that. It&#x27;s a very, very expensive endeavor. The vehicles, the sensors, the human support element — this is a depreciating asset and you&#x27;re collecting marginal fees per ride and the car is sitting empty during off-peak hours. So for companies like Waymo or Tesla to turn that into a more profitable enterprise, you need to see a drop in vehicle hardware costs. There&#x27;s still, as Lou noted, the camera differentiation and how they apply cameras to their autonomous vehicles. You have to have remote human monitoring cost shrink and then daily utilization has to stay high. So all of these things have to happen for that to be profitable. I think maybe we see that five or more years from now. I don&#x27;t think we&#x27;re seeing that next year or even the next year. In the meantime, I do think the apps like Uber and Lyft that are taking a cut while partnering with these other companies — I do think that&#x27;s actually a much more interesting model. There&#x27;s also some of the cloud infrastructure providers that are getting paid to train those models, and even the automakers that are selling these subscriptions onto cars that consumers have already bought and insured themselves. So I think at least in the near term, that&#x27;s where the more compelling angle is. I think in the long term these all could be really interesting businesses. I just think it&#x27;s still too early to really know.</p>
+<p class="zh">是的，我是说，长期来看我仍然看好 Alphabet 的其他赌注和 Waymo。我认为它最终可能成为一门盈利的生意。但现在，就像我说的，它们每个季度在这上面亏掉几十亿美元。这是一项非常非常昂贵的工程。车辆、传感器、人力支持的部分——这是一项不断贬值的资产，而你每单收的只是微薄的费用，车在低谷时段还空着。所以要让 Waymo 或特斯拉这样的公司把它变成更赚钱的企业，你必须看到车辆硬件成本下降。还有 Lou 提到的摄像头差异化、以及它们如何把摄像头用在自动驾驶车上。远程人工监控的成本必须降下来，然后日常利用率必须保持高位。所有这些都得发生，它才能盈利。我想也许五年甚至更久以后我们才会看到。我不认为明年、乃至后年就会看到。与此同时，我确实认为像 Uber、Lyft 这类 App，在与其他公司合作的同时抽成——我认为这其实是更有意思的模式。还有一些云基础设施提供商，靠训练这些模型收钱；甚至那些整车厂，把订阅卖到消费者已经买下并自己上了保险的车上。所以我认为，至少在近期，更有吸引力的角度在这里。长期来看，我觉得这些都可能成为非常有意思的生意。我只是觉得现在真的还太早，无法确定。</p></div></div>
+<h2 id="s5">Airbnb 类比与「中间商有没有必要」</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>Lou 用 Airbnb 做思想实验：零利率时代的魔法把非科技公司包装成科技股，讲「新范式」、宣称盈利规则被永久改变</li><li>Airbnb 本质是「非常好的万豪」、轻资产住宿供应商，不该享有软件级利润率；出租车从来不是高毛利科技生意</li><li>争论焦点：Waymo 的车门到门体验为什么非要经过 Uber？能否直接在 Google Maps 叫一辆 Waymo，绕开中间商</li><li>结论倾向：这是一门真实生意、会增长到盈利，但更像是「利润率略高的Old Economy」，而非全新物种</li></ul></div>
+<div class="seg" id="seg-15"><span class="ts">[12:20 – 12:25]</span><div class="seg-body">
+<p class="en">I&#x27;m going to really make you angry here, Travis, and it&#x27;s the holidays. I should be doing that, but—</p>
+<p class="zh">Travis，我这话可能真要惹你生气了，而且还是假期里。我本来不该这么说的，不过——</p></div></div>
+<div class="seg" id="seg-16"><span class="ts">[12:25 – 12:29]</span><div class="seg-body">
+<p class="en">Don&#x27;t do that, because I&#x27;ve got some comments for that you had a year ago.</p>
+<p class="zh">别这么说，因为你一年前说过的话，我可有话要说。</p></div></div>
+<div class="seg" id="seg-17"><span class="ts">[12:29 – 14:05]</span><div class="seg-body">
+<p class="en">Oh, I&#x27;m sure. But here&#x27;s just a thought experiment, okay, because I think about Airbnb too. There was this magic dust in zero interest rate times where we just made things that weren&#x27;t tech companies into tech companies and said words like &quot;new paradigms&quot; and decided that profitability will forever be changed. And as we&#x27;ve learned with Airbnb, Airbnb is a really, really, really good version of Marriott, an asset-light lodging provider. It&#x27;s not a tech company. It doesn&#x27;t deserve software-like margins, etc., etc. It is a lodging provider. Similarly, for all of the cool here and for all of the innovation, at the end of the day taxis were never a high-margin tech-like business, and I&#x27;m not sure what replaces them. We should be surprised that it looks anything like a kind of modern version of that with margins and profitability there. I think you can replace taxis. I think you can have a profitable business if you&#x27;re Waymo. But like Rachel said, between maintenance, between upkeep, between manpower for that, there are a lot of expenses in this business too. I prefer the Waymos of the world to the Ubers of the world. I don&#x27;t know why in this world where we&#x27;re really playing it out that the intermediary is needed. I don&#x27;t know why you can&#x27;t just get a Waymo on Google Maps and not worry about a middleman or something like that.</p>
+<p class="zh">哦，我确定。但这里只是做个思想实验，好吧，因为我也在想 Airbnb。在零利率时代有那么一种「魔法粉末」，我们把本来不是科技公司的东西变成科技公司，嘴里说着「新范式」这类词，然后认定盈利规则将被永久改变。而从 Airbnb 身上我们学到的是：Airbnb 是一个真的、真的、非常好的万豪——一个轻资产的住宿供应商。它不是科技公司。它不该享有软件那样的利润率，等等等等。它就是个住宿供应商。类似地，不管这里头有多酷、有多少创新，说到底出租车从来就不是一门高毛利的类科技生意，而我不确定有什么能取代它。要是它看起来真像是那种现代版本、还带着高利润率和高盈利，我们才该感到惊讶。我认为你可以取代出租车。我认为如果你是 Waymo，你完全可以有一门盈利的生意。但就像 Rachel 说的，维护、保养、还有其中的人力，这门生意里也有很多开支。比起「Uber 们」，我更喜欢「Waymo 们」。我不明白在这个我们真正要把它落地的世界里，为什么一定需要中间商。我不明白为什么你不能直接在 Google Maps 上叫一辆 Waymo，而不用操心什么中间人。</p></div></div>
+<div class="seg" id="seg-18"><span class="ts">[14:05 – 14:10]</span><div class="seg-body">
+<p class="en">In that world, though, is there only one player, or maybe two, with any sort of scale?</p>
+<p class="zh">但在那个世界里，是不是就只有一家、或者也许两家公司，能有任何规模？</p></div></div>
+<div class="seg" id="seg-19"><span class="ts">[14:10 – 14:39]</span><div class="seg-body">
+<p class="en">From the Tesla app, or — I don&#x27;t know what it&#x27;s called — why does it have to be an Uber app unless Uber has the hardware? I just don&#x27;t know if the middleman is going to be a necessary part of the process. I think there&#x27;s a real business here and I do think they will grow into profits. I also think that, like with Airbnb and so many other things — I don&#x27;t mean to pick on Airbnb — it&#x27;s just going to be a slightly higher-margin business that&#x27;s basically the same economics that have been around for a long time.</p>
+<p class="zh">从特斯拉的 App，或者——我不知道它叫什么——为什么它非得是 Uber 的 App？除非 Uber 手里有硬件，不然为什么？我就是不知道中间商是否会成为这个流程里必要的一环。我认为这里有一门真实的生意，我也确实认为它们会成长为盈利。我还认为，就像 Airbnb 和很多别的东西一样——我不是要针对 Airbnb——它最终只是一门利润率略高的生意，底层的经济逻辑和存在了很久的那些东西基本一样。</p></div></div>
+<h2 id="s6">Model 2 变 Cybercab：一年前的预测对了吗</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>Travis 翻旧账：一年前 Lou 把「Model 2 即将推出」列作潜在颠覆点；结果 Model 2 变成了 Cybercab</li><li>现实落地：明尼阿波利斯地区已能看到 robotaxi；Cybercab 名义上能买，但不能载别人、不能自己开，只能在小范围运营区跑订阅</li><li>收尾自嘲：听 CEO 的话不能全当真，「我们再看」；正式免责声明（Motley Fool 持仓与推荐披露）</li></ul></div>
+<div class="seg" id="seg-20"><span class="ts">[14:39 – 14:55]</span><div class="seg-body">
+<p class="en">Yeah, I will say, we&#x27;re sort of talking through this because I think this is such an interesting space. Last year — I have to throw this out, Lou — you brought up, as the potential point of disruption for these companies, the imminent launch of the Model 2.</p>
+<p class="zh">是的，我想说，我们之所以这样把问题摊开聊，是因为我觉得这个领域实在太有意思了。去年——我得把这个抖出来，Lou——你把「Model 2 即将推出」列为这些公司潜在的颠覆点。</p></div></div>
+<div class="seg" id="seg-21"><span class="ts">[14:55 – 14:55]</span><div class="seg-body">
+<p class="en">There you go.</p>
+<p class="zh">来了。</p></div></div>
+<div class="seg" id="seg-22"><span class="ts">[14:55 – 15:04]</span><div class="seg-body">
+<p class="en">So a lot changes in the world of autonomy. We did get the robotaxi, and we have seen those even here in the Minneapolis area.</p>
+<p class="zh">所以自动驾驶的世界里变化很多。我们确实等到了 robotaxi，甚至在这里、明尼阿波利斯地区都已经看到了。</p></div></div>
+<div class="seg" id="seg-23"><span class="ts">[15:04 – 15:18]</span><div class="seg-body">
+<p class="en">In practice, the Model 2 became the Cybercab. So that&#x27;s sort of my defense. It&#x27;s just a different name. But look, this is the problem when you listen to CEOs and you take them at their word — so we&#x27;ll see.</p>
+<p class="zh">实际上，Model 2 变成了 Cybercab。所以这算是我的辩解吧。只是换了个名字。但你看，这就是听 CEO 说话、还把他们的话当真的问题所在——所以我们拭目以待。</p></div></div>
+<div class="seg" id="seg-24"><span class="ts">[15:18 – 16:02]</span><div class="seg-body">
+<p class="en">Well, you can now apparently buy a Cybercab. You can&#x27;t have anyone else in it, you can&#x27;t operate it yourself. It&#x27;s — I don&#x27;t know — it&#x27;s just a subscription that you pay for and can&#x27;t really use outside of a small working area, but we&#x27;ll see if that expands in the future. As always, people at the program may have interest in the stocks they talk about and Motley Fool may have formal recommendations for or against, so don&#x27;t buy or sell stocks based solely on what you hear. All personal finance content follows Motley Fool&#x27;s editorial standards and is not approved by advertisers. Advertisements are sponsored content and provided for informational purposes only. To see our full advertising disclosure, please check out our show notes. For Rachel Warren, Lou Whiteman, and Christy Waterworth behind the glass, I&#x27;m Travis Hoium. Thanks for listening. We&#x27;ll see you here tomorrow.</p>
+<p class="zh">嗯，现在你显然可以买一辆 Cybercab 了。但你不能让别人坐进去，也不能自己开它。它就是——我也不知道——就是一种你付钱的订阅服务，而且在一个很小的运营区域之外基本没法用。不过我们再看它未来会不会扩展。一如既往，节目里的人可能持有他们所谈论股票的利益，Motley Fool 也可能有正式买入或卖出的推荐，所以不要只根据你听到的内容去买卖股票。所有个人理财内容都遵循 Motley Fool 的编辑标准，且未经广告商审批。广告是赞助内容，仅作信息参考。完整的广告披露请查看我们的节目笔记。我是 Travis Hoium，代表 Rachel Warren、Lou Whiteman，以及玻璃后面的 Christy Waterworth。感谢收听，我们明天见。</p></div></div>
+<hr>
+<p>*说明：本逐字稿基于 DownSub 生成的 YouTube 自动字幕（VTT）整理。英文为自动字幕原文，仅修正专有名词的误识别（如 We Ride→WeRide、Mobilize→Mobileye、Lifts→Lyft、Lou Whitman→Lou Whiteman）并去掉极个别重复口误；中文为逐段人工翻译。三位发言人为 Travis Hoium（主持）、Lou Whiteman 与 Rachel Warren（Motley Fool 撰稿人）。*</p></main></div><div class="pagelinks"><a class="btn" href="index.html">← 返回本集总结分析</a> <a class="btn ghost" href="../../index.html">全部视频</a></div><section class="relwrap"><h2>📚 更多收藏</h2><div class="relgrid"><a class="relcard" href="../europe-robotaxi-reality-check-friedel/index.html"><div class="rw"><img loading="lazy" src="../europe-robotaxi-reality-check-friedel/cover.jpg" alt=""></div><div class="rb"><div class="rs">The Driverless Digest Podcast</div><div class="rt">欧洲 Robotaxi 的现实检验：不缺试点，缺「平台」——Uber、Bolt 与走出去的价值链</div></div></a><a class="relcard" href="../tesla-robotaxi-unsupervised-templeton/index.html"><div class="rw"><img loading="lazy" src="../tesla-robotaxi-unsupervised-templeton/cover.jpg" alt=""></div><div class="rb"><div class="rs">Autonomy Insiders · The AV Market Strategist（Substack，主持人 Daniel Abreu Marques）</div><div class="rt">特斯拉的 Robotaxi 真的「无人」吗？Brad Templeton：真正的里程碑不是把人从车里拿掉，是不再需要人盯着</div></div></a><a class="relcard" href="../pony-ai-scaling-robotaxis/index.html"><div class="rw"><img loading="lazy" src="../pony-ai-scaling-robotaxis/cover.jpg" alt=""></div><div class="rb"><div class="rs">AV Market Strategist · Substack（Autonomy Insiders）</div><div class="rt">小马智行的 Robotaxi 扩张手册：单位经济、车队所有权与盈亏平衡车队规模</div></div></a><a class="relcard" href="../grab-autonomous-vehicle-playbook-ong/index.html"><div class="rw"><img loading="lazy" src="../grab-autonomous-vehicle-playbook-ong/cover.jpg" alt=""></div><div class="rb"><div class="rs">AV Market Strategist · Autonomy Insiders</div><div class="rt">Grab 的自动驾驶打法：东南亚不要「替代人」，要「编排人机混合车队」</div></div></a></div></section><footer>本站点由 WorkBuddy 自动整理 · 英文为 Whisper 语音识别、中文为机器翻译并经专有名词校对，仅供学习与参考。</footer></div><div id="wbTop" class="fabwrap"><a class="fab" href="../../index.html" aria-label="返回主页">↩ 返回主页</a><button class="fab" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到顶部">↑ 回到顶部</button></div><script>
+function wbToggleTheme(){var h=document.documentElement;var c=h.getAttribute('data-theme');var n=c==='dark'?'light':'dark';h.setAttribute('data-theme',n);try{localStorage.setItem('wb_theme',n);}catch(e){}wbThemeIcon();}
+function wbThemeIcon(){var b=document.getElementById('wbThemeBtn');if(!b)return;var c=document.documentElement.getAttribute('data-theme');b.textContent=c==='dark'?'☀':'☾';}
+function wbCopyLink(){var u=location.href;var done=function(){wbToast('链接已复制到剪贴板');};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){wbFallbackCopy(u,done);});}else{wbFallbackCopy(u,done);}}
+function wbFallbackCopy(u,done){var t=document.createElement('textarea');t.value=u;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(t);done();}
+function wbToast(msg){var el=document.getElementById('wbToast');if(!el)return;el.textContent=msg;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('show');},1900);}
+function wbGoSlide(name){var el=document.getElementById(name);if(!el)return;el.scrollIntoView({behavior:'smooth',block:'center'});}
+wbThemeIcon();
+var wbBar=document.getElementById('wbProgress');
+if(wbBar){var wbUpd=function(){var d=document.documentElement;var s=d.scrollTop,mx=d.scrollHeight-d.clientHeight;wbBar.style.width=(mx>0?(s/mx*100):0)+'%';};window.addEventListener('scroll',wbUpd,{passive:true});wbUpd();}
+var wbTop=document.getElementById('wbTop');
+if(wbTop){var wbTopUp=function(){if(window.scrollY>600)wbTop.classList.add('show');else wbTop.classList.remove('show');};window.addEventListener('scroll',wbTopUp,{passive:true});wbTopUp();}
+</script><script>
+var WB_KW=["自动驾驶", "Robotaxi", "Waymo", "特斯拉", "Tesla", "Cybercab", "Model 2", "Alphabet", "Other Bets", "单位经济", "unit economics", "车队利用率", "LiDAR", "激光雷达", "摄像头方案", "雷达", "长尾场景", "edge case", "Uber", "Lyft", "聚合平台", "中间商", "WeRide", "文远知行", "AV Ride", "Mobileye", "Rivian", "GM", "Super Cruise", "百度", "比亚迪", "Airbnb", "万豪", "Motley Fool", "Travis Hoium", "Lou Whiteman", "Rachel Warren"];
+function wbEscape(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\\\$&');}
+function wbHighlight(){var bodies=document.querySelectorAll('.seg-body');
+  WB_KW.forEach(function(raw){var re=new RegExp('('+wbEscape(raw)+')','gi');
+    bodies.forEach(function(b){var w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT,null,false);
+      var nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+      nodes.forEach(function(tn){var s=tn.nodeValue;if(!re.test(s))return;re.lastIndex=0;var frag=document.createDocumentFragment();var last=0,m;
+        while((m=re.exec(s))){if(m.index>last)frag.appendChild(document.createTextNode(s.slice(last,m.index)));
+          var mk=document.createElement('mark');mk.className='kw';mk.textContent=m[0];frag.appendChild(mk);last=m.index+m[0].length;}
+        if(last<s.length)frag.appendChild(document.createTextNode(s.slice(last)));tn.parentNode.replaceChild(frag,tn);});});});}
+function wbToggleKw(){var b=document.body;var on=b.classList.toggle('no-kw');
+  document.querySelector('.kwbar .toggle').textContent=on?'显示高亮':'隐藏高亮';}
+function wbJumpKw(el){var k=el.textContent;wbHighlight();var marks=document.querySelectorAll('mark.kw');
+  for(var i=0;i<marks.length;i++){if(marks[i].textContent===k){marks[i].scrollIntoView({behavior:'smooth',block:'center'});break;}}
+  if(document.body.classList.contains('no-kw'))wbToggleKw();}
+wbHighlight();
+</script><script>
+function wbLang(l){document.body.classList.toggle('lang-zh',l==='zh');document.body.classList.toggle('lang-en',l==='en');
+  document.querySelectorAll('.seg-toggle .tbtn').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-lang')===l);});wbTCount();}
+function wbTFilter(){wbTCount();}
+function wbTCount(){var q=(document.getElementById('wbTSearch')?document.getElementById('wbTSearch').value:'').trim().toLowerCase();
+  var segs=document.querySelectorAll('.seg');var n=0;
+  segs.forEach(function(s){var txt=s.textContent.toLowerCase();var hit=!q||txt.indexOf(q)>=0;s.style.display=hit?'':'none';if(hit)n++;});
+  var c=document.getElementById('wbTCount');if(c)c.textContent=n+' / '+segs.length+' 段';}
+wbTCount();
+</script><script>
+function wbTocSpy(){var links=[].slice.call(document.querySelectorAll('nav.toc a'));if(!links.length)return;var map={};links.forEach(function(a){var h=(a.getAttribute('href')||'').replace(/^#/,'');if(h)map[h]=a;});var heads=[].slice.call(document.querySelectorAll('main.content h2[id],main.content h3[id]'));if(!heads.length)return;function upd(){var y=window.scrollY+150,cur=heads[0].id;for(var i=0;i<heads.length;i++){if(heads[i].offsetTop<=y)cur=heads[i].id;}links.forEach(function(a){a.classList.remove('active');});if(map[cur])map[cur].classList.add('active');}window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd,{passive:true});upd();}
+wbTocSpy();
+</script><div id='wbToast'></div></body></html>
