@@ -1,0 +1,434 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>首程 Robotaxi 之前，先补上「社区准备度」 · 总结分析</title><meta name='description' content='这篇客座文章把 Robotaxi 的瓶颈从「技术是否安全」移到了「社区是否准备好、谁有权决定」：用过程/实质/信息三类拆分反对意见，用五个问题找出被听证会漏掉的人，并提议上线前发布可审计的社区准备度行动记分卡与 90 天路线图。'><meta property='og:title' content='首程 Robotaxi 之前，先补上「社区准备度」 · 总结分析'><meta property='og:description' content='这篇客座文章把 Robotaxi 的瓶颈从「技术是否安全」移到了「社区是否准备好、谁有权决定」：用过程/实质/信息三类拆分反对意见，用五个问题找出被听证会漏掉的人，并提议上线前发布可审计的社区准备度行动记分卡与 90 天路线图。'><meta property='og:type' content='website'><meta property='og:image' content='https://yangtongxueruc.github.io/yang-collection/ep/robotaxi-community-readiness-scorecard/cover.jpg'><meta name='twitter:card' content='summary_large_image'><link rel='canonical' href='https://yangtongxueruc.github.io/yang-collection'><link rel='preconnect' href='https://fonts.googleapis.cn' crossorigin><link href='https://fonts.googleapis.cn/css2?family=Ubuntu:wght@400;500;700;800&display=swap' rel='stylesheet'><style>
+:root{
+  --bg:#f4f3f0; --surface:#ffffff; --surface-2:#f1f3f6;
+  --ink:#16181d; --ink-2:#3a3e47; --muted:#6b7280;
+  --line:#e5e8ec; --line-soft:#eef0f3;
+  --accent:#2f5fff; --accent-ink:#ffffff; --accent-soft:rgba(47,95,255,.10);
+  --teal:#0e9f9a; --amber:#b4730a;
+  --mark:#ffe08a; --mark-ink:#3a2c00;
+  --shadow-sm:0 1px 2px rgba(22,24,29,.05);
+  --shadow:0 1px 2px rgba(22,24,29,.04),0 12px 30px rgba(22,24,29,.07);
+  --shadow-lg:0 20px 50px rgba(22,24,29,.12);
+  --radius:18px; --radius-sm:12px;
+  --serif:"Iowan Old Style","Palatino Linotype",Georgia,"Songti SC","SimSun",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Helvetica,Arial,sans-serif;
+  --mono:"SFMono-Regular",ui-monospace,Menlo,Consolas,monospace;
+  --maxw:1200px;
+  --title-font:"Ubuntu",var(--sans);
+  --ease:cubic-bezier(.2,.7,.3,1);
+}
+[data-theme="dark"]{
+  --bg:#0b0e14; --surface:#12151b; --surface-2:#161a21;
+  --ink:#eceef2; --ink-2:#c8ccd4; --muted:#9aa3b2;
+  --line:#232833; --line-soft:#1c2029;
+  --accent:#6f8dff; --accent-ink:#0c0d10; --accent-soft:rgba(111,141,255,.16);
+  --teal:#34d6c8; --amber:#e0a64b;
+  --mark:#7a5b12; --mark-ink:#ffe9b0;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 30px rgba(0,0,0,.4);
+  --shadow-lg:0 20px 50px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:16.5px;line-height:1.8;-webkit-font-smoothing:antialiased;
+  transition:background .3s ease,color .3s ease}
+img{max-width:100%}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.ecard:focus-visible{outline-offset:3px}
+
+#wbProgress{position:fixed;top:0;left:0;height:3px;width:0;z-index:50;
+  background:linear-gradient(90deg,var(--accent),var(--teal));transition:width .1s linear}
+
+.topnav{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;
+  padding:12px 26px;background:color-mix(in srgb,var(--surface) 82%,transparent);
+  backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);
+  border-bottom:1px solid var(--line)}
+.topnav .brand{display:flex;align-items:center;gap:9px;color:var(--ink);font-weight:700;font-size:15px;text-decoration:none}
+.topnav .brand .mark{width:22px;height:22px;border-radius:7px;
+  background:linear-gradient(135deg,var(--accent),var(--teal));box-shadow:var(--shadow-sm)}
+.topnav .grow{flex:1}
+.topnav a.navlink{color:var(--ink-2);font-weight:600;font-size:14px;padding:6px 4px}
+.topnav a.navlink:hover{color:var(--accent);text-decoration:none}
+.topnav .breadcrumb{display:flex;align-items:center;gap:8px;font-size:13.5px;min-width:0;margin-left:4px}
+.topnav .breadcrumb .sep{color:var(--muted);opacity:.55;font-weight:400;flex:0 0 auto}
+.topnav .breadcrumb a{color:var(--ink-2);font-weight:600;text-decoration:none;white-space:nowrap;flex:0 0 auto}
+.topnav .breadcrumb a:hover{color:var(--accent);text-decoration:none}
+.topnav .breadcrumb .cur{color:var(--accent);font-weight:700;white-space:nowrap;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{flex:0 0 auto;height:38px;padding:0 13px;border-radius:11px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);cursor:pointer;font-size:13.5px;font-weight:600;line-height:1;
+  display:inline-flex;align-items:center;gap:6px;transition:.2s}
+.icon-btn:hover{border-color:var(--accent);transform:translateY(-1px);box-shadow:var(--shadow-sm);color:var(--accent)}
+.theme-btn{width:38px;padding:0;justify-content:center;font-size:16px}
+.etab{font-size:13.5px;font-weight:660;padding:7px 15px;border-radius:11px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink-2);text-decoration:none;transition:.18s;display:inline-flex;align-items:center;gap:6px}
+.etab:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.etab.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:40px 24px 90px}
+
+.cover{position:relative;overflow:hidden;border-radius:24px;padding:40px;margin-bottom:30px;
+  color:#fff;background:linear-gradient(135deg,#0b1220 0%,#1b2c5e 55%,#0b3b3a 100%);box-shadow:var(--shadow-lg);
+  display:flex;gap:34px;align-items:center}
+[data-theme="dark"] .cover{background:linear-gradient(135deg,#070b14 0%,#142246 55%,#082b2a 100%)}
+.cover::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(120% 120% at 85% -10%,rgba(52,214,200,.22),transparent 55%),
+             radial-gradient(90% 90% at 0% 120%,rgba(111,141,255,.20),transparent 50%);pointer-events:none}
+.cover>*{position:relative;z-index:1}
+.cover .cover-text{flex:1;min-width:0}
+.cover .cover-media{flex:0 0 36%;max-width:360px}
+.cover .cover-media img{width:100%;height:auto;border-radius:14px;display:block;
+  box-shadow:0 14px 40px rgba(0,0,0,.45);background:#0b1220}
+.cover .kicker{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:rgba(255,255,255,.72);margin-bottom:14px}
+.cover .kicker::before{content:"";width:22px;height:2px;background:var(--teal);display:inline-block}
+.cover h1{margin:0 0 10px;font-size:clamp(27px,4.4vw,42px);line-height:1.22;font-weight:780;letter-spacing:-.01em}
+.cover .sub{margin:0;font-size:clamp(15px,2vw,19px);color:rgba(255,255,255,.86);font-family:var(--serif);font-style:italic}
+.cover .tags{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.22);color:#fff;padding:5px 12px;border-radius:999px;font-size:13px;backdrop-filter:blur(4px)}
+.cover .etabs{margin-top:18px;display:flex;gap:9px;flex-wrap:wrap}
+.cover .etab{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff}
+.cover .etab:hover{border-color:var(--teal);color:#fff;text-decoration:none}
+.cover .etab.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+.layout{display:flex;gap:34px;align-items:flex-start}
+nav.toc{position:sticky;top:78px;flex:0 0 244px;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--radius-sm);padding:18px 16px;
+  max-height:calc(100vh - 100px);overflow:auto;box-shadow:var(--shadow-sm);
+  scrollbar-width:thin;scrollbar-color:var(--accent-soft) transparent}
+nav.toc h4{margin:0 0 12px;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+nav.toc a{display:block;color:var(--ink-2);text-decoration:none;padding:7px 10px;border-radius:9px;
+  font-size:13.5px;line-height:1.5;border-left:2px solid transparent;transition:.18s}
+nav.toc a:hover{background:var(--accent-soft);color:var(--accent);border-left-color:var(--accent);text-decoration:none}
+nav.toc a.active{background:var(--accent-soft);color:var(--accent);border-left-color:var(--accent);font-weight:700}
+main.content{flex:1;min-width:0;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:30px 34px;box-shadow:var(--shadow)}
+
+/* 滚动条美化（全局：适用于章节列表、逐字稿区、整页等所有滚动区域） */
+html{scrollbar-width:thin;scrollbar-color:rgba(125,150,170,.45) transparent}
+[data-theme="dark"] html{scrollbar-color:rgba(180,200,215,.28) transparent}
+html{overflow-y:scroll}
+html::-webkit-scrollbar{width:10px;height:10px}
+html::-webkit-scrollbar-track{background:transparent}
+html::-webkit-scrollbar-thumb{background:rgba(125,150,170,.35);border-radius:999px;
+  border:2px solid transparent;background-clip:content-box;transition:background .2s}
+html::-webkit-scrollbar-thumb:hover{background:rgba(52,214,200,.55);background-clip:content-box}
+[data-theme="dark"] html::-webkit-scrollbar-thumb{background:rgba(180,200,215,.22);background-clip:content-box}
+[data-theme="dark"] html::-webkit-scrollbar-thumb:hover{background:rgba(52,214,200,.55);background-clip:content-box}
+html::-webkit-scrollbar-corner{background:transparent}
+nav.toc::-webkit-scrollbar{width:8px;height:8px}
+nav.toc::-webkit-scrollbar-track{background:transparent}
+nav.toc::-webkit-scrollbar-thumb{background:rgba(125,150,170,.35);border-radius:999px;
+  border:2px solid transparent;background-clip:content-box;transition:background .2s}
+nav.toc::-webkit-scrollbar-thumb:hover{background:rgba(52,214,200,.60);background-clip:content-box}
+[data-theme="dark"] nav.toc::-webkit-scrollbar-thumb{background:rgba(180,200,215,.22);background-clip:content-box}
+[data-theme="dark"] nav.toc::-webkit-scrollbar-thumb:hover{background:rgba(52,214,200,.55);background-clip:content-box}
+
+.content h1{font-size:clamp(22px,2.4vw,27px);margin:0 0 14px;color:var(--ink);line-height:1.3}
+.content h2{font-size:clamp(20px,2.2vw,24px);margin:32px 0 12px;color:var(--ink);font-weight:720;
+  padding-left:14px;border-left:4px solid var(--accent);scroll-margin-top:84px;line-height:1.4}
+.content h3{font-size:clamp(16px,1.7vw,19px);margin:22px 0 8px;color:var(--accent);scroll-margin-top:84px}
+.content p{margin:12px 0;color:var(--ink-2)}
+.content strong{color:var(--ink);font-weight:700}
+.content code{font-family:var(--mono);font-size:.9em;background:var(--surface-2);
+  border:1px solid var(--line);padding:1px 6px;border-radius:6px;color:var(--accent)}
+.content blockquote{margin:16px 0;padding:12px 18px;border-left:4px solid var(--teal);
+  background:var(--surface-2);border-radius:0 12px 12px 0;color:var(--muted);font-style:italic}
+.content blockquote p{margin:0;color:var(--muted)}
+.content ul{margin:12px 0;padding-left:22px;color:var(--ink-2)}
+.content ol{margin:12px 0;padding-left:26px;color:var(--ink-2)}
+.content ol li{margin:11px 0;line-height:1.8}
+.content li{margin:6px 0}
+.content hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+.content table{border-collapse:collapse;width:100%;margin:18px 0;font-size:14.5px;overflow:hidden;border-radius:12px;box-shadow:var(--shadow-sm)}
+.content th,.content td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}
+.content th{background:var(--surface-2);color:var(--ink);font-weight:680}
+.content tr:nth-child(even) td{background:var(--surface-2)}
+
+.seg{display:grid;grid-template-columns:96px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line-soft);scroll-margin-top:84px}
+.seg.no-ts{grid-template-columns:1fr}
+.seg .ts{font-variant-numeric:tabular-nums;font-size:12.5px;font-weight:700;color:var(--accent);padding-top:3px;letter-spacing:.01em}
+.seg .ts[data-slide]{cursor:pointer;text-decoration:none;border-bottom:1px dashed var(--accent)}
+.seg .ts[data-slide]:hover{color:var(--teal);border-bottom-color:var(--teal)}
+.seg-body{display:flex;flex-direction:column;gap:8px;min-width:0}
+.seg .en{margin:0;font-size:14.5px;line-height:1.7;color:var(--muted)}
+.seg .zh{margin:0;font-size:16.5px;line-height:1.9;color:var(--ink)}
+mark.kw{background:var(--mark);color:var(--mark-ink);padding:0 3px;border-radius:4px;font-weight:600;box-shadow:0 0 0 1px rgba(0,0,0,.04)}
+body.no-kw mark.kw{background:transparent;color:inherit;box-shadow:none;padding:0}
+body.lang-zh .seg .en{display:none}
+body.lang-en .seg .zh{display:none}
+
+.video-wrap{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:16px;
+  margin:0 0 26px;box-shadow:var(--shadow);background:#000;border:1px solid var(--line)}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.watchbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--accent);color:var(--accent-ink);
+  padding:12px 22px;border-radius:12px;font-weight:700;font-size:15px;box-shadow:var(--shadow);text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+.watchbtn:hover{text-decoration:none;opacity:.92}
+.slidecard{margin:20px 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface-2);box-shadow:var(--shadow-sm);scroll-margin-top:84px}
+.slidecard img{display:block;width:100%;height:auto;background:#0b1220}
+.slidecap{padding:10px 16px 14px}
+.slidecap .en{margin:0;font-size:13px;color:var(--muted);font-style:italic}
+.slidecap .zh{margin:3px 0 0;font-size:15px;line-height:1.7;color:var(--ink-2)}
+
+.secnotecard{margin:22px 0;padding:18px 20px 16px;border:1px solid var(--line);border-left:4px solid var(--accent);
+  border-radius:12px;background:linear-gradient(180deg,var(--surface-2),var(--surface));box-shadow:var(--shadow-sm)}
+.secnote-title{font-weight:700;font-size:13.5px;letter-spacing:.5px;color:var(--accent);
+  text-transform:uppercase;margin-bottom:10px}
+.secnotecard ul{margin:0;padding-left:22px}
+.secnotecard ul li{margin:6px 0;line-height:1.75;font-size:15.2px;color:var(--ink-2)}
+.secnotecard ul li::marker{color:var(--accent)}
+
+.pagelinks{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);
+  text-decoration:none;padding:11px 18px;border-radius:12px;font-weight:680;font-size:14.5px;box-shadow:var(--shadow-sm);transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow);text-decoration:none;opacity:1}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.btn.ghost:hover{background:var(--accent-soft)}
+
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:50px 44px;margin-bottom:22px;color:#fff;
+  background:linear-gradient(135deg,#0b1220 0%,#1b2c5e 55%,#0b3b3a 100%);box-shadow:var(--shadow-lg)}
+[data-theme="dark"] .hero{background:linear-gradient(135deg,#070b14 0%,#142246 55%,#082b2a 100%)}
+.hero::before{content:"";position:absolute;inset:0;z-index:0;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.4px);background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(120deg,transparent,#000 40%,#000 70%,transparent);
+  mask-image:linear-gradient(120deg,transparent,#000 40%,#000 70%,transparent)}
+.hero::after{content:"";position:absolute;inset:0;z-index:0;
+  background:radial-gradient(120% 140% at 88% -20%,rgba(52,214,200,.30),transparent 55%),
+             radial-gradient(90% 120% at 0% 130%,rgba(111,141,255,.28),transparent 52%)}
+.hero>*{position:relative;z-index:1}
+.hero .hero-top{display:flex;align-items:center;gap:13px;margin-bottom:18px}
+.hero .hero-glyph{width:46px;height:46px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;
+  font-size:23px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.30);box-shadow:var(--shadow-sm);backdrop-filter:blur(4px)}
+.hero .kicker{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.78);margin-bottom:0}
+.hero h1{margin:0;font-size:clamp(30px,5vw,48px);line-height:1.12;font-weight:800;letter-spacing:-.015em;font-family:var(--title-font)}
+.hero p{margin:14px 0 0;font-size:clamp(15px,2vw,19px);color:rgba(255,255,255,.88);max-width:680px;font-family:var(--title-font)}
+.hero-stats{display:flex;gap:30px;margin-top:28px;flex-wrap:wrap}
+.hero-stat{display:flex;flex-direction:column;gap:3px}
+.hero-stat b{font-size:23px;font-weight:800;font-family:var(--title-font);letter-spacing:-.01em;color:#fff;line-height:1.1}
+.hero-stat span{font-size:12.5px;color:rgba(255,255,255,.72);letter-spacing:.04em}
+.hero-stat+.hero-stat{padding-left:30px;border-left:1px solid rgba(255,255,255,.18)}
+
+.searchbar{display:flex;align-items:center;gap:10px;margin:0 0 26px}
+.searchbar .field{position:relative;flex:1;max-width:520px}
+.searchbar input{width:100%;height:46px;border-radius:13px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);font-size:15px;padding:0 16px 0 44px;outline:none;transition:.2s;font-family:var(--sans)}
+.searchbar input:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.searchbar .ico{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:16px;pointer-events:none}
+.searchbar .count{font-size:13px;color:var(--muted);white-space:nowrap}
+.searchbar .count b{color:var(--accent)}
+
+.tagfilter{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 20px;align-items:center}
+.tagfilter .lab{font-size:13px;color:var(--muted);font-weight:600;margin-right:2px}
+.tchip{font-size:13px;font-weight:600;padding:7px 16px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink-2);cursor:pointer;transition:.18s}
+.tchip:hover{border-color:var(--accent);color:var(--accent)}
+.tchip.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.ecard .tags{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}
+.ecard .tags .tagpill{margin:0;align-self:auto}
+.ecard .timepill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;
+  color:var(--muted);background:var(--surface-2);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+.ecard .tagpill{display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:700;
+  color:var(--teal);background:var(--accent-soft);padding:4px 12px;border-radius:999px;margin:0 0 10px;align-self:flex-start;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.ecard{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);
+  border-radius:20px;overflow:hidden;color:var(--ink);box-shadow:var(--shadow-sm);
+  transition:transform .22s var(--ease),box-shadow .22s var(--ease),border-color .22s var(--ease)}
+.ecard:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));text-decoration:none}
+.ecard.hidden{display:none}
+.ecard .thumbwrap{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000;
+  border-left:3px solid hsl(var(--cat,210) 60% 52% / .9)}
+.ecard .thumb{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.ecard:hover .thumb{transform:scale(1.045)}
+.ecard .thumbwrap::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.45))}
+.ecard .durbadge{position:absolute;top:10px;right:10px;z-index:2;background:rgba(8,10,16,.62);color:#fff;
+  font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;backdrop-filter:blur(3px);letter-spacing:.02em;
+  font-variant-numeric:tabular-nums;pointer-events:none}
+.ecard .tagpill .catdot{width:8px;height:8px;border-radius:50%;background:hsl(var(--cat,210) 65% 48%);display:inline-block;margin-right:6px;vertical-align:middle}
+.ecard .tagpill .catdot+.txt{margin-left:0}
+.ecard .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;
+  background:rgba(255,255,255,.92);box-shadow:0 6px 20px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font-size:19px;color:#0b1220;transition:.22s}
+.ecard:hover .play{background:var(--accent);color:#fff}
+.ecard .body{padding:18px 20px 22px;background:linear-gradient(180deg,var(--surface),var(--surface-2));flex:1;display:flex;flex-direction:column}
+.ecard .src{font-size:12px;letter-spacing:.04em;color:var(--teal);font-weight:700;text-transform:uppercase}
+.ecard h3{margin:8px 0 4px;font-size:18.5px;color:var(--ink);line-height:1.35}
+.ecard .en{margin:0;font-size:13.5px;color:var(--muted);font-style:italic;font-family:var(--serif)}
+.ecard .meta{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+.ecard .one{margin:10px 0 14px;font-size:14px;color:var(--ink-2);line-height:1.65}
+.ecard .cta{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:680;color:var(--accent);margin-top:auto;padding-top:6px}
+.noresult{display:none;text-align:center;color:var(--muted);padding:48px 0 36px}
+.noresult.show{display:flex;flex-direction:column;align-items:center;gap:14px}
+.noresult .nr-ico{width:64px;height:64px;color:var(--muted);opacity:.8}
+.noresult .nr-title{font-size:17px;font-weight:700;color:var(--ink);margin:0}
+.noresult .nr-sub{font-size:14px;color:var(--muted);margin:0;max-width:420px;line-height:1.7}
+.noresult .nr-btn{margin-top:4px;border:1px solid var(--line);background:var(--surface);color:var(--accent);
+  font-weight:650;font-size:13.5px;padding:9px 18px;border-radius:11px;cursor:pointer;transition:.18s}
+.noresult .nr-btn:hover{border-color:var(--accent);background:var(--accent-soft)}
+
+.relwrap{margin:30px 0 0}
+.relwrap h2{font-size:19px;margin:0 0 14px;color:var(--ink);padding-left:14px;border-left:4px solid var(--teal)}
+.relgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.relcard{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  color:var(--ink);box-shadow:var(--shadow-sm);transition:.2s}
+.relcard:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--accent) 40%,var(--line));text-decoration:none}
+.relcard .rw{aspect-ratio:16/9;overflow:hidden;background:#000}
+.relcard .rw img{width:100%;height:100%;object-fit:cover;display:block}
+.relcard .rb{padding:11px 13px 14px}
+.relcard .rs{font-size:11px;color:var(--teal);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.relcard .rt{font-size:14.5px;color:var(--ink);line-height:1.35;margin:4px 0 0;font-weight:600}
+
+.kwbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 22px;
+  background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.kwbar .lead{font-size:13px;color:var(--muted);font-weight:600}
+.kwbar .chip{font-size:12.5px;padding:4px 11px;border-radius:999px;background:var(--surface);
+  border:1px solid var(--line);color:var(--ink-2);cursor:pointer;transition:.15s}
+.kwbar .chip:hover{border-color:var(--accent);color:var(--accent)}
+.kwbar .toggle{margin-left:auto}
+
+.tbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 22px}
+.tbar .field{position:relative;flex:1;min-width:220px;max-width:460px}
+.tbar input{width:100%;height:44px;border-radius:12px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);font-size:14.5px;padding:0 14px 0 42px;outline:none;transition:.2s;font-family:var(--sans)}
+.tbar input:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.tbar .ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px;pointer-events:none}
+.seg-toggle{display:inline-flex;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg-toggle .tbtn{border:0;background:transparent;color:var(--ink-2);font-size:13px;font-weight:600;
+  padding:9px 15px;cursor:pointer;transition:.15s;font-family:var(--sans)}
+.seg-toggle .tbtn:hover{color:var(--accent)}
+.seg-toggle .tbtn.active{background:var(--accent);color:var(--accent-ink)}
+.tbar .count{font-size:13px;color:var(--muted);white-space:nowrap}
+.tbar .count b{color:var(--accent)}
+
+.fabwrap{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;align-items:center;gap:10px;
+  opacity:0;pointer-events:none;transform:translateY(8px);transition:.25s}
+.fabwrap.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.fab{height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);cursor:pointer;font-size:13.5px;font-weight:600;line-height:1;
+  display:inline-flex;align-items:center;gap:6px;box-shadow:var(--shadow);text-decoration:none;transition:.2s}
+.fab:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.fab:active{transform:translateY(-1px)}
+
+footer{color:var(--muted);font-size:13px;text-align:center;margin-top:40px;line-height:1.7}
+
+#wbToast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);
+  background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:12px;font-size:14px;font-weight:600;
+  box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:.25s;z-index:80}
+#wbToast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (prefers-reduced-motion: no-preference){
+  .ecard{opacity:0;transform:translateY(14px);animation:wbCardIn .55s var(--ease) both}
+  .ecard:nth-child(1){animation-delay:.04s}
+  .ecard:nth-child(2){animation-delay:.09s}
+  .ecard:nth-child(3){animation-delay:.14s}
+  .ecard:nth-child(4){animation-delay:.19s}
+  .ecard:nth-child(5){animation-delay:.24s}
+  .ecard:nth-child(6){animation-delay:.29s}
+  .ecard:nth-child(7){animation-delay:.34s}
+  .ecard:nth-child(8){animation-delay:.39s}
+  .ecard:nth-child(9){animation-delay:.44s}
+  .ecard:nth-child(10){animation-delay:.49s}
+  .ecard:nth-child(11){animation-delay:.54s}
+  .ecard:nth-child(12){animation-delay:.59s}
+  .ecard:nth-child(13){animation-delay:.64s}
+  .ecard:nth-child(14){animation-delay:.69s}
+  .ecard:nth-child(15){animation-delay:.74s}
+  .ecard:nth-child(16){animation-delay:.79s}
+  .ecard:nth-child(17){animation-delay:.84s}
+  .ecard:nth-child(18){animation-delay:.89s}
+}
+@keyframes wbCardIn{to{opacity:1;transform:none}}
+@media (max-width:860px){
+  .layout{flex-direction:column}
+  nav.toc{position:static;flex:none;width:100%;max-height:none}
+  .seg{grid-template-columns:74px 1fr;gap:12px}
+  .seg.no-ts{grid-template-columns:1fr}
+  main.content{padding:22px 18px}
+  .cover,.hero{padding:34px 24px}
+  .cover{flex-direction:column;align-items:stretch}
+  .cover .cover-media{flex:none;max-width:none;margin-top:18px}
+  .wrap{padding:26px 16px 70px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr}
+}
+</style><script>(function(){try{var t=localStorage.getItem('wb_theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script></head><body>
+<div class="topnav"><a class="brand" href="../../index.html"><span class="mark"></span>🐑的收藏库</a><nav class="breadcrumb" aria-label="页面切换"><span class="sep">›</span><span class="cur">总结分析</span><span class="sep dot">·</span><a href="transcript.html">中英对照全文</a></nav><span class="grow"></span><a class="navlink" href="https://www.thedriverlessdigest.com/p/before-the-first-robotaxi-ride-what" target="_blank" rel="noopener">原文 ↗</a><button class="icon-btn" onclick="wbCopyLink()" aria-label="复制本页链接">🔗 复制链接</button><button id="wbThemeBtn" class="icon-btn theme-btn" onclick="wbToggleTheme()" aria-label="切换深浅色主题"></button></div>
+<div class='wrap'><header class="cover"><div class="cover-text"><div class="kicker">The Driverless Digest · 客座文章（Mehri Mohebbi, Ph.D.）</div><h1>首程 Robotaxi 之前，先补上「社区准备度」</h1><p class="sub">Before the First Robotaxi Ride: What Operators and Cities Need to Get Right</p><div class="tags"><span class="tag">📄 文章 · 无音频</span><span class="tag">👤 Mehri Mohebbi, Ph.D.（佛罗里达大学交通研究所交通健康项目负责人）</span><span class="tag">🗓 2026-12-17</span></div><div class="etabs"><a class="etab active" href="index.html">📊 总结分析</a><a class="etab" href="transcript.html">📝 中英对照全文</a></div></div><div class="cover-media"><img src="cover.jpg" alt="cover"></div></header>
+
+<div class="slidecard"><img loading="lazy" src="figure1.jpg" alt="D.C. robotaxi 法案 2024–2026 进程图"><div class="slidecap"><p class="en">Figure 1. The path of D.C.'s robotaxi bill, 2024–2026</p><p class="zh">图 1：华盛顿特区 Robotaxi 法案 2024–2026 的推进路径——最终在 2026 年 11 月 12 日被委员会否决。</p></div></div>
+
+<div class="layout"><nav class="toc"><h4>目录</h4><a href="#s0">一句话结论</a><a href="#s1">一、瓶颈从街道移到了市政厅</a><a href="#s2">二、把反对意见分成三类，别误判</a><a href="#s3">三、谁没进听证会：五个必问问题</a><a href="#s4">四、把「社区准备度」变成可发布的记分卡</a><a href="#s5">五、90 天上线前剧本</a><a href="#s6">六、准备度 ≠ 共识</a><a href="#s7">七、对国内试点的可迁移启示（整理者观点）</a><a href="#s8">数据核验与局限</a></nav><main class="content">
+<h1>技术已经能上路，城市却还没说「yes」——这篇短文给出了一个可执行的答案</h1>
+<blockquote>来源：The Driverless Digest · 客座文章｜原发 2026-12-16（UTC）｜作者 Mehri Mohebbi, Ph.D.（University of Florida Transportation Institute，交通健康项目）｜由 Harry Campbell 刊发</blockquote>
+<p><strong>一句话结论：</strong>Robotaxi 商业化真正的卡点，正在从「车能不能安全跑」转向「一座城市是否准备好接纳它、以及谁有权决定」。作者给出的解法不是再多跑一段路测，而是把<strong>社区准备度（community readiness）</strong>像技术就绪度一样纳入管理：上线前发布基线记分卡，用 90 天把「听到谁、改了什么、什么没改以及为什么」变成可审计的记录。<strong>没有这张记录，再好的条件也可能在最后一票上失效。</strong></p>
+
+<h2 id="s0">一句话结论：把「社区」写进上线检查表</h2>
+<p>文章的价值不在情绪化的「支持 / 反对自动驾驶」，而在提供了一个少见的、运营方视角可直接照做的框架：</p>
+<ol><li><strong>拆分问题</strong>——反对意见分为流程、实质、信息三类，各自对应不同的回应方式和负责团队；</li><li><strong>扩大样本</strong>——公开听证天然偏向有空闲、有组织的人，上线前必须主动找到夜班、残障、语言少数、收入受冲击和共享街道的五类人；</li><li><strong>公开记分</strong>——像道路安全指标一样发布社区准备度基线，并把「承诺」和「实测」分开标注；</li><li><strong>留下记录</strong>——一年后能回答「居民影响了什么、什么没变、为什么」的，才叫与社区共同上线；答不上来的，只是对着社区上线。</li></ol>
+<p>这套框架的锋利之处在于：<strong>它把「公众沟通」从公关话术，变成了有负责人、有截止日、有证据交付的运营流程。</strong></p>
+
+<h2 id="s1">一、瓶颈从街道移到了市政厅</h2>
+<p>2026 年 11 月 12 日，华盛顿特区议会交通与环境委员会否决了允许 Waymo 等运营商开展商业 Robotaxi 服务的法案。值得注意的是，这不算是「反技术」投票：投反对票的当选市长 Janeese Lewis George 明确说「我不反对 AV，我确实希望它们来这里」；服务业工会负责人提出的条件是——如果技术会替代岗位，「就必须花时间把它做对」。</p>
+<p>两天前，议员 Charles Allen 提交修订版：为网约车司机与 Robotaxi 设施工人争取集体谈判权、全市 800 辆上限、2034 年前每家运营商 20% 车队实现轮椅无障碍。作者评价这些是「对严肃关切的严肃回答」，但它们在法案提出六个月后的最后一周才到，仍然不够。</p>
+<p>特区并不孤单：2026 年 10 月，明尼阿波利斯议会以 7:6 通过要求 Robotaxi 配备人类安全员的条例，市长否决，推翻否决的投票又失败。与此同时 Waymo 每周付费订单已超 50 万、覆盖美国 15 个都市区——<strong>规模越大，需要做出同样决定的城市越多，市政厅的吞吐量就成了产业瓶颈。</strong></p>
+<p>Waymo 的说法是推迟辩论「延迟了随扩张而来的投资与就业」。但作者提醒：运营方追踪的是制图、验证、安全论证与监管许可这类<strong>技术就绪度</strong>；而居民判断的是<strong>这家运营方</strong>对本地街道、就业、路缘空间以及凌晨两点回家路的影响。<strong>这两套指标不能互相替代。</strong></p>
+
+<h2 id="s2">二、把反对意见分成三类，别误判</h2>
+<p>作者根据经验把几乎所有对新交通服务的担忧分成三类，并强调「误判类型」的代价极高：</p>
+<table><thead><tr><th>类型</th><th>真实诉求</th><th>典型误判</th><th>正确回应</th></tr></thead><tbody><tr><td><strong>流程 Process</strong></td><td>觉得自己没被咨询、决策已经内定</td><td>当成「信息不足」，发一册宣传材料</td><td>在预算与规划阶段就介入，让参与发生在还能改变结果的时候</td></tr><tr><td><strong>实质 Substance</strong></td><td>收入、无障碍、路缘、安全等真实利益变化</td><td>当成「沟通问题」，试图用话术化解</td><td>改服务或改政策，而不是改文案</td></tr><tr><td><strong>信息 Information</strong></td><td>对服务在此地如何运作的真切不确定</td><td>用全局数据回避本地证据</td><td>用平实语言给本地证据；若证据暴露未解决的安全问题，就先修问题</td></tr></tbody></table>
+<p>两个反例很说明问题：用宣传册回应司机的租金担忧，会让「公众参与」看起来像 PR；对主要只想「被问一声」的人过早让步，企业则要为此支付多年成本。<strong>时机同样关键：晚到的好条件买不回已经失去的信任。</strong>作者的原话是——在还有时间采取行动时，就去问社区的担忧。</p>
+<div class="slidecard"><img loading="lazy" src="figure2.jpg" alt="三类反对意见：流程 / 实质 / 信息"><div class="slidecap"><p class="en">Figure 2. Sort the pushback: process, substance or information</p><p class="zh">图 2：先给反对意见分类——流程、实质还是信息——再决定由谁负责、怎么回应。</p></div></div>
+
+<h2 id="s3">三、谁没进听证会：五个必问问题</h2>
+<p>公开听证主要触达两类人：下午有空的人，以及在结果里有组织利益的人。作者团队为佛罗里达州交通部评估东盖恩斯维尔微公交试点时就发现，问卷大多只收到大学生和员工；真正触达乘客，靠的是纸质问卷、司机和社区领袖。上线前，每个运营方和城市都应问五个问题：</p>
+<ol><li><strong>谁在夜间出行？</strong>护士、酒店员工、仓储工人常在常规通勤时段之外出行；世界经济论坛「24/7 城市」研究里，这类劳动者最常被交通规划忽略。全天候服务对他们可能最重要，而他们恰恰没法参加白天听证——要直接去问。</li><li><strong>谁无法独立使用「只靠 App + 无人车」的行程？</strong>坦帕有位视障乘客分不清哪辆车是自己的；佛罗里达 AARP 为老年人使用「结伴系统」。伦敦方面，Waymo 已宣布与 RNIB、Guide Dogs UK、Age UK 等 10 家残障组织建立网络，在首批乘客之前支持用户研究与产品测试。教训是：<strong>有使用障碍的人要在上线前参与，而不是上线后补救。</strong></li><li><strong>谁需要语言协助，他们现在如何表达意见？</strong>盖恩斯维尔的交通机构，西语口译热线分钟数一年上涨 60%（Title VI 计划），但机构要求提前一周通知才能安排语言协助，也几乎收不到其他语言的书面意见。既有渠道到不了所有人。</li><li><strong>谁的收入会改变？</strong>仅明尼苏达州就有约 1 万名网约车司机。他们反对 Robotaxi，是对市场真实变化的可预期反应，不是误解。</li><li><strong>谁共享街道？</strong>公交机构、急救人员、学区都应在场。2025 年秋，奥斯汀学区报告 19 起 Waymo 车辆非法超越停靠校车的事件，其中 5 起发生在 Waymo 表示软件修复已部署之后；联邦监管机构正在核查修复是否有效。<strong>要在上线前问学区，而不是在第一起事故后。</strong></li></ol>
+<p>AI 可以扩大倾听：翻译意见、转写语音、几小时内归类上千条反馈。但它也会扭曲你听到的东西——2020 年 PNAS 研究发现，商用语音识别对黑人说话者的错误率近乎白人说话者的两倍；情感分析工具会把礼貌的反对读成支持。作者提醒：<strong>一家要求公众信任「路上 AI」的公司，承受不起这种误读。</strong>做法是让双语审核员对每个语言组抽样复核，并向居民说明 AI 是怎么用的。</p>
+
+<h2 id="s4">四、把「社区准备度」变成可发布的记分卡</h2>
+<p>道路安全是用公开指标来评判的，社区准备度也应该如此。作者提议：<strong>上线前发布基线，上线后持续更新</strong>；在法规允许的地方，让记分卡随 AV 申请一并提交；并且把<strong>承诺（commitments）</strong>与<strong>实测结果（measured results）</strong>明确分开标注。</p>
+<p>以下字段是按作者框架整理的落地建议，<strong>并非原文给定的数值或官方指标</strong>：</p>
+<table><thead><tr><th>维度</th><th>可追踪字段（建议）</th><th>证据形式</th></tr></thead><tbody><tr><td>流程</td><td>咨询启动时点、覆盖群体数、意见闭环率</td><td>会议记录、参与名单、意见—回应对照表</td></tr><tr><td>实质</td><td>就业影响评估、无障碍车队占比、路缘与校车冲突数</td><td>第三方评估、运营数据、学区通报</td></tr><tr><td>信息</td><td>本地安全数据发布频次、语言覆盖数、误读纠正时效</td><td>公开数据页、双语材料、更正记录</td></tr><tr><td>治理</td><td>谁核查数字、暂停触发器、独立复核时点</td><td>城市授权文件、复核报告</td></tr></tbody></table>
+<div class="slidecard"><img loading="lazy" src="figure3.jpg" alt="社区准备度行动记分卡示意"><div class="slidecap"><p class="en">Figure 3. A community readiness action scorecard</p><p class="zh">图 3：作者建议的社区准备度行动记分卡示意——承诺与实测分开、上线前给基线、上线后持续更新。</p></div></div>
+
+<h2 id="s5">五、90 天上线前剧本</h2>
+<p>作者把 90 天视作<strong>最低限度</strong>；最好的介入其实更早，发生在政策与服务规划阶段。路线图明确每一步由谁牵头、进入下一步前应存在什么证据。</p>
+<table><thead><tr><th>阶段</th><th>要做的事</th><th>牵头方</th></tr></thead><tbody><tr><td><strong>Day 1–30</strong></td><td>指定一名社区准备度负责人；绘制受影响人群与影响方式；签订付费合作伙伴关系</td><td>运营方 + 城市</td></tr><tr><td><strong>Day 31–60</strong></td><td>打开人们已经在使用的渠道；每条担忧按类型归档，指定负责人与回应日期</td><td>社区团队</td></tr><tr><td><strong>Day 61–90</strong></td><td>公布「听到了什么、正在改什么」；把安全联系人共享给学校与急救部门</td><td>运营方 + 学校 / 急救</td></tr></tbody></table>
+<p><strong>给城市的一句话清单：</strong>在地方权限内，把「参与计划 + 记分卡」写进任何 AV 申请条件；把运营方接到卫生与交通部门已有合作关系的社区组织；并且事先决定谁来核查上报数字。<strong>不是上线后再找人背书，而是先定好裁判。</strong></p>
+<div class="slidecard"><img loading="lazy" src="figure4.jpg" alt="90 天社区准备度路线图"><div class="slidecap"><p class="en">Figure 4. A 90-day community readiness roadmap</p><p class="zh">图 4：90 天上线前路线图——1–30 天定人与画图，31–60 天开渠道与分类，61–90 天公布改变与共享安全联系人。</p></div></div>
+
+<h2 id="s6">六、准备度 ≠ 共识</h2>
+<p>作者没有把「做好流程」包装成「一定能过」。城市把每一步都做对，仍然可能听到「不」。特区案例里有两类反对：Allen 修订案之后，三家工会地方组织称改动是「仓促的速效补丁」——更早的介入本可以回应「仓促」这项指控；但<strong>集体谈判本身可能仍不够</strong>，再多的倾听也回答不了这个诉求。作者定性得很准：「这是一个正当的要求，但它是谈判，不是误解。」</p>
+<p>因此要对剩余的反对继续分类处理：公开谈判真实诉求；用本地证据快速、公开地纠正不实说法；把对未知的恐惧翻译成可检验的条件——<strong>分阶段上线、公开暂停服务的触发条件、六个月后独立复核</strong>；并保留一份记录：听到了谁、改了什么、其余为什么没改。作者点出这份记录的真正读者：「议会能权衡一个有据可查的过程，下一任市长也能。」</p>
+
+<h2 id="s7">七、对国内试点的可迁移启示（整理者观点）</h2>
+<p>以下是阅读时做的延伸，<strong>不是原文主张</strong>，仅供对照思考：</p>
+<ol><li><strong>把听证从「程序」升级为「有反馈闭环的流程」。</strong>国内 Robotaxi 试点常以示范运营许可与道路测试为主体，公众沟通多停留在公告与体验日。若把「意见—回应对照表」和「暂停触发器」写进试点方案，争议就能在扩容前被处理，而不是在舆情后被追认。</li><li><strong>利益相关方清单化。</strong>原文这五个问题（夜班、无障碍、语言、收入、共享街道）几乎可以直接翻译成国内城市的项目清单：夜班医护与物流从业者、视障与老年乘客、外来务工与少数语言群体、网约车与出租车司机、公交与校车/急救系统。<strong>谁没出现在会议纪要里，往往就是上线后最大的变量。</strong></li><li><strong>用可发布指标替代宣传口径。</strong>「安全运行多少公里」回答不了「路缘被谁占用了」「夜班怎么回家」。把记分卡拆成承诺与实测两栏，是运营方、城市和居民之间降低信任成本的最低技术方案。</li><li><strong>区分「沟通不足」与「分配冲突」。</strong>原文最锋利的一句是「合法要求是谈判，不是误解」。对就业替代、路缘优先这类结构性冲突，把它当 PR 处理只会消耗信任；公开谈判并给出可检验条件，反而更稳。</li></ol>
+
+<h2 id="s8">数据核验与局限</h2>
+<table><thead><tr><th>数据点</th><th>原文表述</th><th>口径 / 注意</th></tr></thead><tbody><tr><td>D.C. 法案</td><td>2026-11-12 委员会否决；修订案含全市 800 辆上限、2034 年 20% 轮椅无障碍</td><td>修订案在提出六个月后的最后一周才发布；≠ 全议会表决</td></tr><tr><td>Minneapolis</td><td>10 月议会 7:6 通过安全员要求，市长否决，推翻失败</td><td>条例未生效</td></tr><tr><td>Waymo 规模</td><td>每周 &gt;50 万付费订单，覆盖 15 个美国都市区</td><td>作者转述 Waymo 报告，非独立审计</td></tr><tr><td>盖恩斯维尔语言协助</td><td>西语口译热线分钟数一年 +60%</td><td>原文引用机构 Title VI 计划（2025–28）</td></tr><tr><td>明尼苏达网约车司机</td><td>约 1 万人</td><td>原文估算</td></tr><tr><td>奥斯汀校车事件</td><td>2025 年秋 19 起，其中 5 起发生在宣布修复之后</td><td>原文引用 NHTSA 文件；联邦监管仍在核查</td></tr><tr><td>语音识别偏差</td><td>2020 PNAS：商用 ASR 对黑人说话者错误率近两倍于白人</td><td>研究为 2020 年，语境是「AI 倾听也会失真」</td></tr><tr><td>90 天剧本</td><td>1–30 / 31–60 / 61–90 三阶段</td><td>作者提议的最低限度，不是监管要求</td></tr></tbody></table>
+<p><strong>局限说明：</strong>（1）本文是学者客座文章，提出的是框架与政策建议，不是运营方实测数据或官方统计；（2）所有数字均来自原文及其引用链接，未做独立复核，表内已标注口径；（3）4 张图表取自原发表页面，版权归原作者所有；（4）「对国内试点的启示」为整理者延伸，不代表原作者观点；（5）中英对照全文收录了原文全部段落，英文以原文为准，中文为翻译。</p>
+<p>完整的<strong>中英对照全文</strong>（含原文 4 张图表与关键词高亮）已收录在相邻页面。</p></main></div>
+<div class="pagelinks"><a class="btn" href="transcript.html">查看中英对照全文 →</a></div>
+<section class="relwrap"><h2>📚 更多收藏</h2><div class="relgrid"><a class="relcard" href="../why-waymo-is-paying-people-to-take/index.html"><div class="rw"><img loading="lazy" src="../why-waymo-is-paying-people-to-take/cover.jpg" alt=""></div><div class="rb"><div class="rs">Autonomy Insiders · The AV Market Strategist</div><div class="rt">Waymo 为何花钱让人去坐公交：换乘奖励、第一公里与公共部门合作</div></div></a><a class="relcard" href="../av-public-trust-europe-pasquale/index.html"><div class="rw"><img loading="lazy" src="../av-public-trust-europe-pasquale/cover.jpg" alt=""></div><div class="rb"><div class="rs">The Driverless Digest Podcast</div><div class="rt">欧洲的自动驾驶公众信任：技术之外，制度与叙事如何决定接受度</div></div></a><a class="relcard" href="../robotaxi-curb-dilemma/index.html"><div class="rw"><img loading="lazy" src="../robotaxi-curb-dilemma/cover.jpg" alt=""></div><div class="rb"><div class="rs">The Driverless Digest</div><div class="rt">Robotaxi 的路缘困境：谁先用、怎么分，城市空间的再分配</div></div></a><a class="relcard" href="../driverless-cars-for-everyone/index.html"><div class="rw"><img loading="lazy" src="../driverless-cars-for-everyone/cover.jpg" alt=""></div><div class="rb"><div class="rs">The Driverless Digest Podcast</div><div class="rt">让无人驾驶惠及所有人：无障碍、可及性与「谁被留下」</div></div></a></div></section>
+<footer>本站点由 WorkBuddy 自动整理 · 中文分析为基于原文的整理与延伸，英文原文版权归作者所有，仅供学习与参考。</footer></div>
+<div id="wbTop" class="fabwrap"><a class="fab" href="../../index.html" aria-label="返回主页">↩ 返回主页</a><button class="fab" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到顶部">↑ 回到顶部</button></div>
+<script>
+function wbToggleTheme(){var h=document.documentElement;var c=h.getAttribute('data-theme');var n=c==='dark'?'light':'dark';h.setAttribute('data-theme',n);try{localStorage.setItem('wb_theme',n);}catch(e){}wbThemeIcon();}
+function wbThemeIcon(){var b=document.getElementById('wbThemeBtn');if(!b)return;var c=document.documentElement.getAttribute('data-theme');b.textContent=c==='dark'?'☀':'☾';}
+function wbCopyLink(){var u=location.href;var done=function(){wbToast('链接已复制到剪贴板');};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){wbFallbackCopy(u,done);});}else{wbFallbackCopy(u,done);}}
+function wbFallbackCopy(u,done){var t=document.createElement('textarea');t.value=u;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(t);done();}
+function wbToast(msg){var el=document.getElementById('wbToast');if(!el)return;el.textContent=msg;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('show');},1900);}
+function wbGoSlide(name){var el=document.getElementById(name);if(!el)return;el.scrollIntoView({behavior:'smooth',block:'center'});}
+wbThemeIcon();
+var wbBar=document.getElementById('wbProgress');
+if(wbBar){var wbUpd=function(){var d=document.documentElement;var s=d.scrollTop,mx=d.scrollHeight-d.clientHeight;wbBar.style.width=(mx>0?(s/mx*100):0)+'%';};window.addEventListener('scroll',wbUpd,{passive:true});wbUpd();}
+var wbTop=document.getElementById('wbTop');
+if(wbTop){var wbTopUp=function(){if(window.scrollY>600)wbTop.classList.add('show');else wbTop.classList.remove('show');};window.addEventListener('scroll',wbTopUp,{passive:true});wbTopUp();}
+</script><script>
+function wbTocSpy(){var links=[].slice.call(document.querySelectorAll('nav.toc a'));if(!links.length)return;var map={};links.forEach(function(a){var h=(a.getAttribute('href')||'').replace(/^#/,'');if(h)map[h]=a;});var heads=[].slice.call(document.querySelectorAll('main.content h2[id],main.content h3[id]'));if(!heads.length)return;function upd(){var y=window.scrollY+150,cur=heads[0].id;for(var i=0;i<heads.length;i++){if(heads[i].offsetTop<=y)cur=heads[i].id;}links.forEach(function(a){a.classList.remove('active');});if(map[cur])map[cur].classList.add('active');}window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd,{passive:true});upd();}
+wbTocSpy();
+</script><div id='wbToast'></div></body></html>
