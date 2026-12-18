@@ -1,0 +1,435 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>苏黎世机场如何把司机从摆渡车上「拿掉」：一座欧洲枢纽的 L4 落地实录 · 总结分析</title><meta name='description' content='苏黎世机场创新主管 Raphaël Glaesener 完整复盘欧洲首批「无安全员」机场摆渡车项目：为什么现有摆渡车没问题却要提前布局司机短缺、招标三条硬指标（已具 L4／30km/h／地理围栏内动态绕障）如何选中中国的文远知行、从安全员到后排操作员再到空车的 18 个月台阶、FOCA 一年半审批，以及 TECH 之外机场作为「开门人」把经验交给地勤伙伴的角色。'><meta property='og:title' content='苏黎世机场如何把司机从摆渡车上「拿掉」：一座欧洲枢纽的 L4 落地实录 · 总结分析'><meta property='og:description' content='苏黎世机场创新主管 Raphaël Glaesener 完整复盘欧洲首批「无安全员」机场摆渡车项目：为什么现有摆渡车没问题却要提前布局司机短缺、招标三条硬指标（已具 L4／30km/h／地理围栏内动态绕障）如何选中中国的文远知行、从安全员到后排操作员再到空车的 18 个月台阶、FOCA 一年半审批，以及 TECH 之外机场作为「开门人」把经验交给地勤伙伴的角色。'><meta property='og:type' content='website'><meta property='og:image' content='https://yangtongxueruc.github.io/yang-collection/ep/zurich-airport-weride-shuttle/cover.jpg'><meta name='twitter:card' content='summary_large_image'><link rel='canonical' href='https://yangtongxueruc.github.io/yang-collection'><link rel='preconnect' href='https://fonts.googleapis.cn' crossorigin><link href='https://fonts.googleapis.cn/css2?family=Ubuntu:wght@400;500;700;800&display=swap' rel='stylesheet'><style>
+:root{
+  --bg:#f4f3f0; --surface:#ffffff; --surface-2:#f1f3f6;
+  --ink:#16181d; --ink-2:#3a3e47; --muted:#6b7280;
+  --line:#e5e8ec; --line-soft:#eef0f3;
+  --accent:#2f5fff; --accent-ink:#ffffff; --accent-soft:rgba(47,95,255,.10);
+  --teal:#0e9f9a; --amber:#b4730a;
+  --mark:#ffe08a; --mark-ink:#3a2c00;
+  --shadow-sm:0 1px 2px rgba(22,24,29,.05);
+  --shadow:0 1px 2px rgba(22,24,29,.04),0 12px 30px rgba(22,24,29,.07);
+  --shadow-lg:0 20px 50px rgba(22,24,29,.12);
+  --radius:18px; --radius-sm:12px;
+  --serif:"Iowan Old Style","Palatino Linotype",Georgia,"Songti SC","SimSun",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Helvetica,Arial,sans-serif;
+  --mono:"SFMono-Regular",ui-monospace,Menlo,Consolas,monospace;
+  --maxw:1200px;
+  --title-font:"Ubuntu",var(--sans);
+  --ease:cubic-bezier(.2,.7,.3,1);
+}
+[data-theme="dark"]{
+  --bg:#0b0e14; --surface:#12151b; --surface-2:#161a21;
+  --ink:#eceef2; --ink-2:#c8ccd4; --muted:#9aa3b2;
+  --line:#232833; --line-soft:#1c2029;
+  --accent:#6f8dff; --accent-ink:#0c0d10; --accent-soft:rgba(111,141,255,.16);
+  --teal:#34d6c8; --amber:#e0a64b;
+  --mark:#7a5b12; --mark-ink:#ffe9b0;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 30px rgba(0,0,0,.4);
+  --shadow-lg:0 20px 50px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:16.5px;line-height:1.8;-webkit-font-smoothing:antialiased;
+  transition:background .3s ease,color .3s ease}
+img{max-width:100%}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.ecard:focus-visible{outline-offset:3px}
+
+#wbProgress{position:fixed;top:0;left:0;height:3px;width:0;z-index:50;
+  background:linear-gradient(90deg,var(--accent),var(--teal));transition:width .1s linear}
+
+.topnav{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;
+  padding:12px 26px;background:color-mix(in srgb,var(--surface) 82%,transparent);
+  backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);
+  border-bottom:1px solid var(--line)}
+.topnav .brand{display:flex;align-items:center;gap:9px;color:var(--ink);font-weight:700;font-size:15px;text-decoration:none}
+.topnav .brand .mark{width:22px;height:22px;border-radius:7px;
+  background:linear-gradient(135deg,var(--accent),var(--teal));box-shadow:var(--shadow-sm)}
+.topnav .grow{flex:1}
+.topnav a.navlink{color:var(--ink-2);font-weight:600;font-size:14px;padding:6px 4px}
+.topnav a.navlink:hover{color:var(--accent);text-decoration:none}
+.topnav .breadcrumb{display:flex;align-items:center;gap:8px;font-size:13.5px;min-width:0;margin-left:4px}
+.topnav .breadcrumb .sep{color:var(--muted);opacity:.55;font-weight:400;flex:0 0 auto}
+.topnav .breadcrumb a{color:var(--ink-2);font-weight:600;text-decoration:none;white-space:nowrap;flex:0 0 auto}
+.topnav .breadcrumb a:hover{color:var(--accent);text-decoration:none}
+.topnav .breadcrumb .cur{color:var(--accent);font-weight:700;white-space:nowrap;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{flex:0 0 auto;height:38px;padding:0 13px;border-radius:11px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);cursor:pointer;font-size:13.5px;font-weight:600;line-height:1;
+  display:inline-flex;align-items:center;gap:6px;transition:.2s}
+.icon-btn:hover{border-color:var(--accent);transform:translateY(-1px);box-shadow:var(--shadow-sm);color:var(--accent)}
+.theme-btn{width:38px;padding:0;justify-content:center;font-size:16px}
+.etab{font-size:13.5px;font-weight:660;padding:7px 15px;border-radius:11px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink-2);text-decoration:none;transition:.18s;display:inline-flex;align-items:center;gap:6px}
+.etab:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.etab.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:40px 24px 90px}
+
+.cover{position:relative;overflow:hidden;border-radius:24px;padding:40px;margin-bottom:30px;
+  color:#fff;background:linear-gradient(135deg,#0b1220 0%,#1b2c5e 55%,#0b3b3a 100%);box-shadow:var(--shadow-lg);
+  display:flex;gap:34px;align-items:center}
+[data-theme="dark"] .cover{background:linear-gradient(135deg,#070b14 0%,#142246 55%,#082b2a 100%)}
+.cover::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(120% 120% at 85% -10%,rgba(52,214,200,.22),transparent 55%),
+             radial-gradient(90% 90% at 0% 120%,rgba(111,141,255,.20),transparent 50%);pointer-events:none}
+.cover>*{position:relative;z-index:1}
+.cover .cover-text{flex:1;min-width:0}
+.cover .cover-media{flex:0 0 36%;max-width:360px}
+.cover .cover-media img{width:100%;height:auto;border-radius:14px;display:block;
+  box-shadow:0 14px 40px rgba(0,0,0,.45);background:#0b1220}
+.cover .kicker{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:rgba(255,255,255,.72);margin-bottom:14px}
+.cover .kicker::before{content:"";width:22px;height:2px;background:var(--teal);display:inline-block}
+.cover h1{margin:0 0 10px;font-size:clamp(27px,4.4vw,42px);line-height:1.22;font-weight:780;letter-spacing:-.01em}
+.cover .sub{margin:0;font-size:clamp(15px,2vw,19px);color:rgba(255,255,255,.86);font-family:var(--serif);font-style:italic}
+.cover .tags{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.22);color:#fff;padding:5px 12px;border-radius:999px;font-size:13px;backdrop-filter:blur(4px)}
+.cover .etabs{margin-top:18px;display:flex;gap:9px;flex-wrap:wrap}
+.cover .etab{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff}
+.cover .etab:hover{border-color:var(--teal);color:#fff;text-decoration:none}
+.cover .etab.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+.layout{display:flex;gap:34px;align-items:flex-start}
+nav.toc{position:sticky;top:78px;flex:0 0 244px;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--radius-sm);padding:18px 16px;
+  max-height:calc(100vh - 100px);overflow:auto;box-shadow:var(--shadow-sm);
+  scrollbar-width:thin;scrollbar-color:var(--accent-soft) transparent}
+nav.toc h4{margin:0 0 12px;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+nav.toc a{display:block;color:var(--ink-2);text-decoration:none;padding:7px 10px;border-radius:9px;
+  font-size:13.5px;line-height:1.5;border-left:2px solid transparent;transition:.18s}
+nav.toc a:hover{background:var(--accent-soft);color:var(--accent);border-left-color:var(--accent);text-decoration:none}
+nav.toc a.active{background:var(--accent-soft);color:var(--accent);border-left-color:var(--accent);font-weight:700}
+main.content{flex:1;min-width:0;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:30px 34px;box-shadow:var(--shadow)}
+
+/* 滚动条美化（全局：适用于章节列表、逐字稿区、整页等所有滚动区域） */
+html{scrollbar-width:thin;scrollbar-color:rgba(125,150,170,.45) transparent}
+[data-theme="dark"] html{scrollbar-color:rgba(180,200,215,.28) transparent}
+html{overflow-y:scroll}
+html::-webkit-scrollbar{width:10px;height:10px}
+html::-webkit-scrollbar-track{background:transparent}
+html::-webkit-scrollbar-thumb{background:rgba(125,150,170,.35);border-radius:999px;
+  border:2px solid transparent;background-clip:content-box;transition:background .2s}
+html::-webkit-scrollbar-thumb:hover{background:rgba(52,214,200,.55);background-clip:content-box}
+[data-theme="dark"] html::-webkit-scrollbar-thumb{background:rgba(180,200,215,.22);background-clip:content-box}
+[data-theme="dark"] html::-webkit-scrollbar-thumb:hover{background:rgba(52,214,200,.55);background-clip:content-box}
+html::-webkit-scrollbar-corner{background:transparent}
+nav.toc::-webkit-scrollbar{width:8px;height:8px}
+nav.toc::-webkit-scrollbar-track{background:transparent}
+nav.toc::-webkit-scrollbar-thumb{background:rgba(125,150,170,.35);border-radius:999px;
+  border:2px solid transparent;background-clip:content-box;transition:background .2s}
+nav.toc::-webkit-scrollbar-thumb:hover{background:rgba(52,214,200,.60);background-clip:content-box}
+[data-theme="dark"] nav.toc::-webkit-scrollbar-thumb{background:rgba(180,200,215,.22);background-clip:content-box}
+[data-theme="dark"] nav.toc::-webkit-scrollbar-thumb:hover{background:rgba(52,214,200,.55);background-clip:content-box}
+
+.content h1{font-size:clamp(22px,2.4vw,27px);margin:0 0 14px;color:var(--ink);line-height:1.3}
+.content h2{font-size:clamp(20px,2.2vw,24px);margin:32px 0 12px;color:var(--ink);font-weight:720;
+  padding-left:14px;border-left:4px solid var(--accent);scroll-margin-top:84px;line-height:1.4}
+.content h3{font-size:clamp(16px,1.7vw,19px);margin:22px 0 8px;color:var(--accent);scroll-margin-top:84px}
+.content p{margin:12px 0;color:var(--ink-2)}
+.content strong{color:var(--ink);font-weight:700}
+.content code{font-family:var(--mono);font-size:.9em;background:var(--surface-2);
+  border:1px solid var(--line);padding:1px 6px;border-radius:6px;color:var(--accent)}
+.content blockquote{margin:16px 0;padding:12px 18px;border-left:4px solid var(--teal);
+  background:var(--surface-2);border-radius:0 12px 12px 0;color:var(--muted);font-style:italic}
+.content blockquote p{margin:0;color:var(--muted)}
+.content ul{margin:12px 0;padding-left:22px;color:var(--ink-2)}
+.content ol{margin:12px 0;padding-left:26px;color:var(--ink-2)}
+.content ol li{margin:11px 0;line-height:1.8}
+.content li{margin:6px 0}
+.content hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+.content table{border-collapse:collapse;width:100%;margin:18px 0;font-size:14.5px;overflow:hidden;border-radius:12px;box-shadow:var(--shadow-sm)}
+.content th,.content td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}
+.content th{background:var(--surface-2);color:var(--ink);font-weight:680}
+.content tr:nth-child(even) td{background:var(--surface-2)}
+
+.seg{display:grid;grid-template-columns:96px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line-soft);scroll-margin-top:84px}
+.seg.no-ts{grid-template-columns:1fr}
+.seg .ts{font-variant-numeric:tabular-nums;font-size:12.5px;font-weight:700;color:var(--accent);padding-top:3px;letter-spacing:.01em}
+.seg .ts[data-slide]{cursor:pointer;text-decoration:none;border-bottom:1px dashed var(--accent)}
+.seg .ts[data-slide]:hover{color:var(--teal);border-bottom-color:var(--teal)}
+.seg-body{display:flex;flex-direction:column;gap:8px;min-width:0}
+.seg .en{margin:0;font-size:14.5px;line-height:1.7;color:var(--muted)}
+.seg .zh{margin:0;font-size:16.5px;line-height:1.9;color:var(--ink)}
+mark.kw{background:var(--mark);color:var(--mark-ink);padding:0 3px;border-radius:4px;font-weight:600;box-shadow:0 0 0 1px rgba(0,0,0,.04)}
+body.no-kw mark.kw{background:transparent;color:inherit;box-shadow:none;padding:0}
+body.lang-zh .seg .en{display:none}
+body.lang-en .seg .zh{display:none}
+
+.video-wrap{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:16px;
+  margin:0 0 26px;box-shadow:var(--shadow);background:#000;border:1px solid var(--line)}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.watchbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--accent);color:var(--accent-ink);
+  padding:12px 22px;border-radius:12px;font-weight:700;font-size:15px;box-shadow:var(--shadow);text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+.watchbtn:hover{text-decoration:none;opacity:.92}
+.slidecard{margin:20px 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface-2);box-shadow:var(--shadow-sm);scroll-margin-top:84px}
+.slidecard img{display:block;width:100%;height:auto;background:#0b1220}
+.slidecap{padding:10px 16px 14px}
+.slidecap .en{margin:0;font-size:13px;color:var(--muted);font-style:italic}
+.slidecap .zh{margin:3px 0 0;font-size:15px;line-height:1.7;color:var(--ink-2)}
+
+.secnotecard{margin:22px 0;padding:18px 20px 16px;border:1px solid var(--line);border-left:4px solid var(--accent);
+  border-radius:12px;background:linear-gradient(180deg,var(--surface-2),var(--surface));box-shadow:var(--shadow-sm)}
+.secnote-title{font-weight:700;font-size:13.5px;letter-spacing:.5px;color:var(--accent);
+  text-transform:uppercase;margin-bottom:10px}
+.secnotecard ul{margin:0;padding-left:22px}
+.secnotecard ul li{margin:6px 0;line-height:1.75;font-size:15.2px;color:var(--ink-2)}
+.secnotecard ul li::marker{color:var(--accent)}
+
+.pagelinks{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);
+  text-decoration:none;padding:11px 18px;border-radius:12px;font-weight:680;font-size:14.5px;box-shadow:var(--shadow-sm);transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow);text-decoration:none;opacity:1}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.btn.ghost:hover{background:var(--accent-soft)}
+
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:50px 44px;margin-bottom:22px;color:#fff;
+  background:linear-gradient(135deg,#0b1220 0%,#1b2c5e 55%,#0b3b3a 100%);box-shadow:var(--shadow-lg)}
+[data-theme="dark"] .hero{background:linear-gradient(135deg,#070b14 0%,#142246 55%,#082b2a 100%)}
+.hero::before{content:"";position:absolute;inset:0;z-index:0;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.4px);background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(120deg,transparent,#000 40%,#000 70%,transparent);
+  mask-image:linear-gradient(120deg,transparent,#000 40%,#000 70%,transparent)}
+.hero::after{content:"";position:absolute;inset:0;z-index:0;
+  background:radial-gradient(120% 140% at 88% -20%,rgba(52,214,200,.30),transparent 55%),
+             radial-gradient(90% 120% at 0% 130%,rgba(111,141,255,.28),transparent 52%)}
+.hero>*{position:relative;z-index:1}
+.hero .hero-top{display:flex;align-items:center;gap:13px;margin-bottom:18px}
+.hero .hero-glyph{width:46px;height:46px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;
+  font-size:23px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.30);box-shadow:var(--shadow-sm);backdrop-filter:blur(4px)}
+.hero .kicker{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.78);margin-bottom:0}
+.hero h1{margin:0;font-size:clamp(30px,5vw,48px);line-height:1.12;font-weight:800;letter-spacing:-.015em;font-family:var(--title-font)}
+.hero p{margin:14px 0 0;font-size:clamp(15px,2vw,19px);color:rgba(255,255,255,.88);max-width:680px;font-family:var(--title-font)}
+.hero-stats{display:flex;gap:30px;margin-top:28px;flex-wrap:wrap}
+.hero-stat{display:flex;flex-direction:column;gap:3px}
+.hero-stat b{font-size:23px;font-weight:800;font-family:var(--title-font);letter-spacing:-.01em;color:#fff;line-height:1.1}
+.hero-stat span{font-size:12.5px;color:rgba(255,255,255,.72);letter-spacing:.04em}
+.hero-stat+.hero-stat{padding-left:30px;border-left:1px solid rgba(255,255,255,.18)}
+
+.searchbar{display:flex;align-items:center;gap:10px;margin:0 0 26px}
+.searchbar .field{position:relative;flex:1;max-width:520px}
+.searchbar input{width:100%;height:46px;border-radius:13px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);font-size:15px;padding:0 16px 0 44px;outline:none;transition:.2s;font-family:var(--sans)}
+.searchbar input:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.searchbar .ico{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:16px;pointer-events:none}
+.searchbar .count{font-size:13px;color:var(--muted);white-space:nowrap}
+.searchbar .count b{color:var(--accent)}
+
+.tagfilter{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 20px;align-items:center}
+.tagfilter .lab{font-size:13px;color:var(--muted);font-weight:600;margin-right:2px}
+.tchip{font-size:13px;font-weight:600;padding:7px 16px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink-2);cursor:pointer;transition:.18s}
+.tchip:hover{border-color:var(--accent);color:var(--accent)}
+.tchip.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.ecard .tags{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}
+.ecard .tags .tagpill{margin:0;align-self:auto}
+.ecard .timepill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;
+  color:var(--muted);background:var(--surface-2);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+.ecard .tagpill{display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:700;
+  color:var(--teal);background:var(--accent-soft);padding:4px 12px;border-radius:999px;margin:0 0 10px;align-self:flex-start;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.ecard{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);
+  border-radius:20px;overflow:hidden;color:var(--ink);box-shadow:var(--shadow-sm);
+  transition:transform .22s var(--ease),box-shadow .22s var(--ease),border-color .22s var(--ease)}
+.ecard:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));text-decoration:none}
+.ecard.hidden{display:none}
+.ecard .thumbwrap{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000;
+  border-left:3px solid hsl(var(--cat,210) 60% 52% / .9)}
+.ecard .thumb{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.ecard:hover .thumb{transform:scale(1.045)}
+.ecard .thumbwrap::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.45))}
+.ecard .durbadge{position:absolute;top:10px;right:10px;z-index:2;background:rgba(8,10,16,.62);color:#fff;
+  font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;backdrop-filter:blur(3px);letter-spacing:.02em;
+  font-variant-numeric:tabular-nums;pointer-events:none}
+.ecard .tagpill .catdot{width:8px;height:8px;border-radius:50%;background:hsl(var(--cat,210) 65% 48%);display:inline-block;margin-right:6px;vertical-align:middle}
+.ecard .tagpill .catdot+.txt{margin-left:0}
+.ecard .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;
+  background:rgba(255,255,255,.92);box-shadow:0 6px 20px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font-size:19px;color:#0b1220;transition:.22s}
+.ecard:hover .play{background:var(--accent);color:#fff}
+.ecard .body{padding:18px 20px 22px;background:linear-gradient(180deg,var(--surface),var(--surface-2));flex:1;display:flex;flex-direction:column}
+.ecard .src{font-size:12px;letter-spacing:.04em;color:var(--teal);font-weight:700;text-transform:uppercase}
+.ecard h3{margin:8px 0 4px;font-size:18.5px;color:var(--ink);line-height:1.35}
+.ecard .en{margin:0;font-size:13.5px;color:var(--muted);font-style:italic;font-family:var(--serif)}
+.ecard .meta{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+.ecard .one{margin:10px 0 14px;font-size:14px;color:var(--ink-2);line-height:1.65}
+.ecard .cta{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:680;color:var(--accent);margin-top:auto;padding-top:6px}
+.noresult{display:none;text-align:center;color:var(--muted);padding:48px 0 36px}
+.noresult.show{display:flex;flex-direction:column;align-items:center;gap:14px}
+.noresult .nr-ico{width:64px;height:64px;color:var(--muted);opacity:.8}
+.noresult .nr-title{font-size:17px;font-weight:700;color:var(--ink);margin:0}
+.noresult .nr-sub{font-size:14px;color:var(--muted);margin:0;max-width:420px;line-height:1.7}
+.noresult .nr-btn{margin-top:4px;border:1px solid var(--line);background:var(--surface);color:var(--accent);
+  font-weight:650;font-size:13.5px;padding:9px 18px;border-radius:11px;cursor:pointer;transition:.18s}
+.noresult .nr-btn:hover{border-color:var(--accent);background:var(--accent-soft)}
+
+.relwrap{margin:30px 0 0}
+.relwrap h2{font-size:19px;margin:0 0 14px;color:var(--ink);padding-left:14px;border-left:4px solid var(--teal)}
+.relgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.relcard{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  color:var(--ink);box-shadow:var(--shadow-sm);transition:.2s}
+.relcard:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--accent) 40%,var(--line));text-decoration:none}
+.relcard .rw{aspect-ratio:16/9;overflow:hidden;background:#000}
+.relcard .rw img{width:100%;height:100%;object-fit:cover;display:block}
+.relcard .rb{padding:11px 13px 14px}
+.relcard .rs{font-size:11px;color:var(--teal);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.relcard .rt{font-size:14.5px;color:var(--ink);line-height:1.35;margin:4px 0 0;font-weight:600}
+
+.kwbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 22px;
+  background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.kwbar .lead{font-size:13px;color:var(--muted);font-weight:600}
+.kwbar .chip{font-size:12.5px;padding:4px 11px;border-radius:999px;background:var(--surface);
+  border:1px solid var(--line);color:var(--ink-2);cursor:pointer;transition:.15s}
+.kwbar .chip:hover{border-color:var(--accent);color:var(--accent)}
+.kwbar .toggle{margin-left:auto}
+
+.tbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 22px}
+.tbar .field{position:relative;flex:1;min-width:220px;max-width:460px}
+.tbar input{width:100%;height:44px;border-radius:12px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);font-size:14.5px;padding:0 14px 0 42px;outline:none;transition:.2s;font-family:var(--sans)}
+.tbar input:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.tbar .ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px;pointer-events:none}
+.seg-toggle{display:inline-flex;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg-toggle .tbtn{border:0;background:transparent;color:var(--ink-2);font-size:13px;font-weight:600;
+  padding:9px 15px;cursor:pointer;transition:.15s;font-family:var(--sans)}
+.seg-toggle .tbtn:hover{color:var(--accent)}
+.seg-toggle .tbtn.active{background:var(--accent);color:var(--accent-ink)}
+.tbar .count{font-size:13px;color:var(--muted);white-space:nowrap}
+.tbar .count b{color:var(--accent)}
+
+.fabwrap{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;align-items:center;gap:10px;
+  opacity:0;pointer-events:none;transform:translateY(8px);transition:.25s}
+.fabwrap.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.fab{height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);cursor:pointer;font-size:13.5px;font-weight:600;line-height:1;
+  display:inline-flex;align-items:center;gap:6px;box-shadow:var(--shadow);text-decoration:none;transition:.2s}
+.fab:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.fab:active{transform:translateY(-1px)}
+
+footer{color:var(--muted);font-size:13px;text-align:center;margin-top:40px;line-height:1.7}
+
+#wbToast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);
+  background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:12px;font-size:14px;font-weight:600;
+  box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:.25s;z-index:80}
+#wbToast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (prefers-reduced-motion: no-preference){
+  .ecard{opacity:0;transform:translateY(14px);animation:wbCardIn .55s var(--ease) both}
+  .ecard:nth-child(1){animation-delay:.04s}
+  .ecard:nth-child(2){animation-delay:.09s}
+  .ecard:nth-child(3){animation-delay:.14s}
+  .ecard:nth-child(4){animation-delay:.19s}
+  .ecard:nth-child(5){animation-delay:.24s}
+  .ecard:nth-child(6){animation-delay:.29s}
+  .ecard:nth-child(7){animation-delay:.34s}
+  .ecard:nth-child(8){animation-delay:.39s}
+  .ecard:nth-child(9){animation-delay:.44s}
+  .ecard:nth-child(10){animation-delay:.49s}
+  .ecard:nth-child(11){animation-delay:.54s}
+  .ecard:nth-child(12){animation-delay:.59s}
+  .ecard:nth-child(13){animation-delay:.64s}
+  .ecard:nth-child(14){animation-delay:.69s}
+  .ecard:nth-child(15){animation-delay:.74s}
+  .ecard:nth-child(16){animation-delay:.79s}
+  .ecard:nth-child(17){animation-delay:.84s}
+  .ecard:nth-child(18){animation-delay:.89s}
+}
+@keyframes wbCardIn{to{opacity:1;transform:none}}
+@media (max-width:860px){
+  .layout{flex-direction:column}
+  nav.toc{position:static;flex:none;width:100%;max-height:none}
+  .seg{grid-template-columns:74px 1fr;gap:12px}
+  .seg.no-ts{grid-template-columns:1fr}
+  main.content{padding:22px 18px}
+  .cover,.hero{padding:34px 24px}
+  .cover{flex-direction:column;align-items:stretch}
+  .cover .cover-media{flex:none;max-width:none;margin-top:18px}
+  .wrap{padding:26px 16px 70px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr}
+}
+</style><script>(function(){try{var t=localStorage.getItem('wb_theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script></head><body><div id="wbProgress"></div><div class="topnav"><a class="brand" href="../../index.html"><span class="mark"></span>🐑的收藏库</a><nav class="breadcrumb" aria-label="页面切换"><span class="sep">›</span><span class="cur">总结分析</span><span class="sep dot">·</span><a href="transcript.html">逐字稿</a></nav><span class="grow"></span><a class="navlink" href="https://avmarketstrategist.substack.com/p/how-zurich-airport-took-the-driver" target="_blank" rel="noopener">原文 ↗</a><button class="icon-btn" onclick="wbCopyLink()" aria-label="复制本页链接">🔗 复制链接</button><button id="wbThemeBtn" class="icon-btn theme-btn" onclick="wbToggleTheme()" aria-label="切换深浅色主题"></button></div><div class='wrap'><header class="cover"><div class="cover-text"><div class="kicker">AV Market Strategist · Substack（Autonomy Insiders 播客）</div><h1>苏黎世机场如何把司机从摆渡车上「拿掉」：一座欧洲枢纽的 L4 落地实录</h1><p class="sub">How Zurich Airport Took the Driver Out of Its WeRide Bus</p><div class="tags"><span class="tag">⏱ 30:12</span><span class="tag">👤 Raphaël Glaesener（苏黎世机场高级创新经理，创新中心）；Daniel Abreu Marques（AV Market Strategist 主持人）</span><span class="tag">🗓 2026-12-17</span></div><div class="etabs"><a class="etab active" href="index.html">📊 总结分析</a><a class="etab" href="transcript.html">📝 逐字稿</a></div></div><div class="cover-media"><img src="cover.jpg" alt="cover"></div></header><div class="video-wrap" style="background:#0b1220"><img src="cover.jpg" alt="poster" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain"><a class="watchbtn" href="https://youtu.be/k3_uN7nUpcU" target="_blank" rel="noopener">▶ 在来源站观看视频</a></div><div class="layout"><nav class="toc"><h4>目录</h4><a href="#s0">一、前提：现有摆渡车没问题，为什么要碰自动驾驶？</a><a href="#s1">二、为什么是员工摆渡车，而不是行李牵引车或 robotaxi？</a><a href="#s2">三、机场到底算不算「容易场景」？答案是不容易</a><a href="#s3">四、招标三条硬指标，与一个中国赢家</a><a href="#s4">五、谁审批：一年半、FOCA、多领域评估</a><a href="#s5">六、选线：拒绝「停车场表演」，专挑 hardest route</a><a href="#s6">七、从安全员到空车：18 个月、一步一步</a><a href="#s7">八、凭什么判定「可以进 L4」：统计置信度 + 功能测试</a><a href="#s8">九、远程驾驶舱：只给「提示」，不给「方向盘」</a><a href="#s9">十、接受度：两周从「围拍」到「习以为常」</a><a href="#s10">十一、往后看：更难的路线，和一个克制的预测</a><a href="#s11">关键结论与趋势</a><a href="#s12">局限性与说明</a></nav><main class="content"><h1>苏黎世机场如何把司机从摆渡车上「拿掉」：一座欧洲枢纽的 L4 落地实录</h1>
+<blockquote>来源：*The AV Market Strategist* · Autonomy Insiders 播客 · 对 Raphaël Glaesener（苏黎世机场高级创新经理）的访谈，由 Daniel Abreu Marques 主持｜时长 30:12｜2026-12-17 发布</blockquote>
+<blockquote>原始链接：[avmarketstrategist.substack.com](https://avmarketstrategist.substack.com/p/how-zurich-airport-took-the-driver)｜[YouTube](https://youtu.be/k3_uN7nUpcU)｜[Spotify](https://open.spotify.com/episode/4gNGRkJjJNBFkHgF4SoJh9)</blockquote>
+<blockquote></blockquote>
+<blockquote>说明：英文为 Whisper 自动识别（faster-whisper small.en），专名（Raphaël Glaesener / WeRide / dnata / FOCA 等）已人工校对；中文由 agent 逐段手写。以下引文均来自本期真实逐字稿。</blockquote>
+<p>这是目前能听到的、关于「<strong>机场场景到底怎么把 L4 跑出来</strong>」最诚实的一期之一。嘉宾不是自动驾驶公司的 PR，而是机场运营方自己——苏黎世机场创新中心的 Raphaël Glaesener。他从 2025 年 3 月第一辆带安全员的测试车，一路讲到 2026 年 9 月车里彻底没人；把招标的三条硬指标、选线的「反直觉」逻辑、移除安全员的每一个台阶、以及联邦民航局的审批流程，都拆开讲了一遍。</p>
+<p>最值得记的一点：<strong>这不是一个「替换现有技术」的故事，而是一个「先验证、再决定」的故事</strong>。全期反复出现的一句话是：</p>
+<blockquote>&quot;There is no problem with the current shuttle.&quot;（现有的摆渡车没有问题。）</blockquote>
+<p>下面基于真实逐字稿逐层展开。</p>
+<h2 id="s0">一、前提：现有摆渡车没问题，为什么要碰自动驾驶？</h2>
+<p>主持人开场就抛出了这个问题，嘉宾的回答很干脆：目前有一辆摆渡车在机坪上从西端跑到东端接送员工，<strong>它还在跑，而且他们没打算停掉它</strong>。创新中心的定位是测试技术，不是运营替换——「先探索、确认技术真能跑通，再谈移除现有运转良好的系统」。</p>
+<p>那为什么要做？答案是<strong>劳动力趋势</strong>，不是当下痛点：</p>
+<blockquote>&quot;We already see that more people are retiring from the job market than new people entering it. So we need to prepare for the future.&quot;</blockquote>
+<p>他强调这不是苏黎世自己想出来的命题，而是全欧洲的共同趋势：物流、公共交通、机场都缺司机。机场实现完全自动驾驶需要时间，所以目标是「<strong>提前起步，等真需要时已经就绪</strong>」。这个 framing 很关键——它把自动驾驶从「降本工具」重新定义为「对冲未来人力缺口的准备」。</p>
+<h2 id="s1">二、为什么是员工摆渡车，而不是行李牵引车或 robotaxi？</h2>
+<p>一开始市场上有 robotaxi、牵引车、巴士多种选择。嘉宾说，车型不重要，<strong>重要的是证明 L4 技术能用</strong>。选员工摆渡车有两个理由：</p>
+<ol><li><strong>让人能体验技术</strong>：员工可以真的坐上去感受新东西，这是行李牵引车做不到的——而「接受度」是本项目的核心一环。</li><li><strong>不驶入飞机机位</strong>：它在机位附近的运行道路上跑，但不进入机位本身，是两年内确定能落地的范围。</li></ol>
+<h2 id="s2">三、机场到底算不算「容易场景」？答案是不容易</h2>
+<p>主持人问了一个很多人心中的默认假设：机场是受控私有场地，是不是比公共道路更容易到 L4？嘉宾的回答是「<strong>介于公共空间与完全私有场地之间</strong>」：</p>
+<ul><li><strong>受约束的一面</strong>：机场是高度监管环境，受民航当局大量规章约束，不是「自家后院想怎么玩就怎么玩」。</li><li><strong>有优势的一面</strong>：没有乱跑的小孩和动物、限速 30km/h、开车的人都是专业人员、没有超速。</li><li><strong>但依然是难题</strong>：机坪是混合交通，每天有来自世界各地的巨型卡车，还有公共道路没有的大量特种车辆。</li></ul>
+<p>他的结论掷地有声：</p>
+<blockquote>&quot;the complexity I believe is as high as when you want to implement it on public roads.&quot;</blockquote>
+<p>这段对「机场=简单场景」的迷思是很好的纠偏。</p>
+<h2 id="s3">四、招标三条硬指标，与一个中国赢家</h2>
+<p>项目请 Swiss Transit Lab 支持招标。嘉宾讲了「很多要求」里的三条主线：</p>
+<table><thead><tr><th>#</th><th>硬指标</th><th>背后的理由</th></tr></thead><tbody><tr><td>1</td><td>供应商须<strong>已具备 L4 能力</strong>，且在他国成功部署过</td><td>只有两年时间，没空帮供应商从零做到 L4</td></tr><tr><td>2</td><td>车辆能跑 <strong>30km/h</strong>（机场限速）</td><td>慢 5–10km/h 就会被不断超车，成为「安全关键」的障碍，也失去其他机场用户的接受度</td></tr><tr><td>3</td><td>ADS 能在地理围栏内<strong>动态行驶/绕障</strong></td><td>线路要穿过忙碌的维修区（卡车、卸货、叉车），不能每 10 米遇障就停</td></tr></tbody></table>
+<p>他把第 3 条拆成两类供应商：「一类只能沿路径走、路上有东西就停；另一类能动态超车、借对向车道绕过障碍」。这是本期对「L4 成色」最实质的定义标准。</p>
+<p><strong>赢家是文远知行（WeRide）</strong>，三条都满足。数据安全是一条额外硬要求：所有采集数据必须在瑞士完成匿名化，之后才能回中国做后分析和模型训练，并遵守 GDPR——嘉宾确认文远知行完全做到。</p>
+<h2 id="s4">五、谁审批：一年半、FOCA、多领域评估</h2>
+<p>瑞士的无人驾驶车辆审批由<strong>联邦民航局 FOCA（Federal Office of Civil Aviation）</strong>最终发放。嘉宾说这是个「巨大的流程」，<strong>花了整整一年半</strong>才走完，依据包括网络安全、风险、职业健康等多领域评估，最终才给出 L4 运行许可。</p>
+<p>这段提醒我们：技术之外，<strong>审批周期本身就是 L4 落地的核心时间成本</strong>。</p>
+<h2 id="s5">六、选线：拒绝「停车场表演」，专挑 hardest route</h2>
+<p>有人建议他们去机坪尽头找一段偏僻的 200 米直道来「展示技术可行」，被拒绝了：</p>
+<blockquote>&quot;If you prove it on a parking lot, you don&#x27;t really see the challenges that happen in reality.&quot;</blockquote>
+<p>他们选了现成的员工运输线：西→东，穿过繁忙道路、T 字路口、经过机位、穿越忙碌的维修区，甚至有一段限速 60km/h、有车从旁边呼啸而过。这样才能证明技术「总体可行，而不是只在极有限、简单的场景里成立」。</p>
+<p><strong>刻意排除的是穿越滑行道和驶入机位</strong>——因为从法规和审批角度难度太高。他坦承：不做这两项，「机场的大多数商业场景都不成立」，但第一年先聚焦纯运行道路。</p>
+<h2 id="s6">七、从安全员到空车：18 个月、一步一步</h2>
+<p>这是全期最有价值的一手细节。时间线：</p>
+<table><thead><tr><th>阶段</th><th>状态</th></tr></thead><tbody><tr><td>2025/03 起</td><td>收到车，先人工驾驶两三周，采数据、采 HD 地图</td></tr><tr><td>约 3 周后</td><td>切 L3：安全员在方向盘后，巴士自己跑</td></tr><tr><td>中间 14 个月</td><td>迈向 L4 的「最难一关」</td></tr><tr><td>台阶 1</td><td>远程驾驶舱加一人（培训远程操作员），安全员仍在车上</td></tr><tr><td>台阶 2</td><td>安全员移到<strong>后排</strong>，变成「后排操作员」——只剩紧急按钮，无方向盘无刹车</td></tr><tr><td>台阶 3</td><td>完全移除车内人员，全程由远程驾驶舱监控</td></tr></tbody></table>
+<p>嘉宾的一句体会很有分量：看到别的 L3 项目，他知道「几周就能做到」；但<strong>真正移除安全员、空车运行，才是最难的 challange</strong>。这也是他对 L3 与 L4 差距最直观的注解。</p>
+<h3>为什么安全员要先「挪到后排」？</h3>
+<p>这是一个容易被忽略的好设计。原因有二：一是安全预防——后排人员唯一作用是紧急按钮停车，从视觉和感受上都强化「这车不需要人」；二是文远知行要求跑够里程、车内零干预、全部输入来自远程舱，以证明车内的人确实不再必要。到访谈时，这辆车已累计跑了 <strong>5 万多公里</strong>。</p>
+<h2 id="s7">八、凭什么判定「可以进 L4」：统计置信度 + 功能测试</h2>
+<p>判定不是拍脑袋，来自两条腿：</p>
+<ol><li><strong>里程的统计置信度</strong>：高度依赖文远知行的要求——每种自动化模式要跑够多少里程，统计关键接管次数。里程要足够大，才能有统计置信度说「关键接管/事故概率极低」。</li><li><strong>自做功能测试</strong>：最初约 30 项，收敛到约 15 项「边缘场景」，在安全环境里验证。「哪怕跑 1.5 万公里，这些场景发生的概率也极低」，所以必须专门测。</li></ol>
+<p>两个具体的边缘场景测试：</p>
+<ul><li><strong>假人测试</strong>：搭装置把假人拉进车道，用不同车速/距离测车能否及时安全停车，并与人类反应对比（三吨车以 30km/h 行驶，有物理刹车距离）。结果：巴士每次都看到假人、每次都及时停下。</li><li><strong>机场特色——优先车辆</strong>：识别并让行牵引车、消防车、警车、救护车（这些车由文远知行提供），验证机器人巴士能正确让出优先权。</li></ul>
+<h2 id="s8">九、远程驾驶舱：只给「提示」，不给「方向盘」</h2>
+<p>目前两辆车、一个远程驾驶舱，一名操作员监控一辆车；目标是「一人监控多辆」——这才是真正的商业案例。关键细节：<strong>操作员只能通过在平板上给「提示」（如允许接管、靠边等待）来支援，不允许手动驾驶</strong>——初期有过手动驾驶功能，后来发现根本用不上。</p>
+<p>原来车上的安全员转型成了远程监控员，从外部培训到自建「培训培训师」体系。嘉宾形容他们「成了某种电脑专家」。值守时长方面，有大学在做眼动追踪研究；现行规则是<strong>操作 15 分钟、休息 10 分钟</strong>。</p>
+<h2 id="s9">十、接受度：两周从「围拍」到「习以为常」</h2>
+<p>车里装了二维码持续做调查，数据显示信任度高，员工每天都在用。嘉宾观察到的人类适应曲线很有意思：</p>
+<ul><li>L3 阶段因为外形特殊，大家都掏手机拍，持续了两周，之后就被当成「机坪上一辆长得有点搞笑的普通车」；</li><li>L4 空车初期，有人探头看「真跑起来了？里面真的没人？」——一两个月后就没人拍了，都在低头刷手机。</li></ul>
+<p>他把这个规律类比 robotaxi 体验：「头 15 分钟像魔法，然后就回到手机上享受平稳旅程。」</p>
+<h2 id="s10">十一、往后看：更难的路线，和一个克制的预测</h2>
+<p>试点原定年底结束，续期与伙伴仍在评估中，与文远知行的后续合作也在讨论。主持人问是否追求下一阶段（穿滑行道、靠近其他设备），嘉宾很坦率：</p>
+<blockquote>&quot;We have achieved level four on a very specific route. And this route is not representative for the entire airport.&quot;</blockquote>
+<p>要宣称「整个机坪的 L4」，还需要更多时间和复杂度。他们已经在做第二条线——通往中部航站楼，<strong>穿越 1.7 公里无 GNSS 信号的隧道</strong>，目前仍在 L3 测试，他说「跑得完美」。</p>
+<p>最后的 2030 预测很克制：机会明确（每天大量 A→B 运输需求），但关键变量是法规审批。对标中国香港、新加坡——那里已有 L4 运营车辆、每天跑 40–80 辆；但欧洲审批更严。他给的数字是 <strong>10–15 辆</strong>，并笑说「看我这估计准不准」。主持人把它记进了节目的「记分卡」。</p>
+<h2 id="s11">关键结论与趋势</h2>
+<ol><li><strong>机场不是自动驾驶的「简单副本」</strong>：混合交通、特种车辆、严格监管让它接近公共道路的复杂度；把它当试验场的想象需要修正。</li><li><strong>L3→L4 才是真正的鸿沟</strong>：几周可达 L3，移除安全员花了 14 个月；「后排操作员」这种渐进台阶是被验证有效的过渡设计。</li><li><strong>招标标准方面，动态绕障能力（而非遇障即停）成为 L4 成色的分水岭</strong>，这一点对任何场景的 L4 选型都适用。</li><li><strong>审批是隐形时间成本</strong>：一年半的 FOCA 流程说明，技术就绪远不等于可以运营；数据跨境（瑞士匿名化→回中国训练）给出了一个可参照的合规模板。</li><li><strong>机场运营方的角色是「开门人」</strong>：把经验与规则整理成册交给地勤伙伴（Swissport、dnata）复用，比自己替换车辆更有系统性价值。</li></ol>
+<h2 id="s12">局限性与说明</h2>
+<ul><li>本期为运营方视角的自述，关于成本/投资回报的具体数字未披露；「5 万多公里」「15 分钟操作/10 分钟休息」「1.7 公里隧道」等均为嘉宾口述。</li><li>英文由 Whisper 自动识别，专名已人工校对；个别整句听错处（如 &quot;Viva told us&quot;&quot;start automotive&quot;）已按上下文在英文侧修订，中文以修订后为准。</li><li>2030 年 10–15 辆为嘉宾个人估计，非官方规划。</li></ul></main></div><div class="pagelinks"><a class="btn" href="transcript.html">查看中英对照逐字稿 →</a></div><section class="relwrap"><h2>📚 更多收藏</h2><div class="relgrid"><a class="relcard" href="../av-public-trust-europe-pasquale/index.html"><div class="rw"><img loading="lazy" src="../av-public-trust-europe-pasquale/cover.jpg" alt=""></div><div class="rb"><div class="rs">Autonomy Insiders · Podcast（AV Market Strategist）</div><div class="rt">欧洲为何不信任自动驾驶：信任、教育与监管的真相</div></div></a><a class="relcard" href="../grab-autonomous-vehicle-playbook-ong/index.html"><div class="rw"><img loading="lazy" src="../grab-autonomous-vehicle-playbook-ong/cover.jpg" alt=""></div><div class="rb"><div class="rs">AV Market Strategist · Autonomy Insiders</div><div class="rt">Grab 的自动驾驶打法：东南亚不要「替代人」，要「编排人机混合车队」</div></div></a><a class="relcard" href="../europe-robotaxi-reality-check-friedel/index.html"><div class="rw"><img loading="lazy" src="../europe-robotaxi-reality-check-friedel/cover.jpg" alt=""></div><div class="rb"><div class="rs">The Driverless Digest Podcast</div><div class="rt">欧洲 Robotaxi 的现实检验：不缺试点，缺「平台」——Uber、Bolt 与走出去的价值链</div></div></a><a class="relcard" href="../beti-french-av-operator-weride/index.html"><div class="rw"><img loading="lazy" src="../beti-french-av-operator-weride/cover.jpg" alt=""></div><div class="rb"><div class="rs">AV Market Strategist · Substack</div><div class="rt">beti：WeRide 首个欧洲 robobus 背后的法国运营方</div></div></a></div></section><footer>本站点由 WorkBuddy 自动整理 · 英文为 Whisper 语音识别、中文为机器翻译并经专有名词校对，仅供学习与参考。</footer></div><div id="wbTop" class="fabwrap"><a class="fab" href="../../index.html" aria-label="返回主页">↩ 返回主页</a><button class="fab" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到顶部">↑ 回到顶部</button></div><script>
+function wbToggleTheme(){var h=document.documentElement;var c=h.getAttribute('data-theme');var n=c==='dark'?'light':'dark';h.setAttribute('data-theme',n);try{localStorage.setItem('wb_theme',n);}catch(e){}wbThemeIcon();}
+function wbThemeIcon(){var b=document.getElementById('wbThemeBtn');if(!b)return;var c=document.documentElement.getAttribute('data-theme');b.textContent=c==='dark'?'☀':'☾';}
+function wbCopyLink(){var u=location.href;var done=function(){wbToast('链接已复制到剪贴板');};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){wbFallbackCopy(u,done);});}else{wbFallbackCopy(u,done);}}
+function wbFallbackCopy(u,done){var t=document.createElement('textarea');t.value=u;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(t);done();}
+function wbToast(msg){var el=document.getElementById('wbToast');if(!el)return;el.textContent=msg;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('show');},1900);}
+function wbGoSlide(name){var el=document.getElementById(name);if(!el)return;el.scrollIntoView({behavior:'smooth',block:'center'});}
+wbThemeIcon();
+var wbBar=document.getElementById('wbProgress');
+if(wbBar){var wbUpd=function(){var d=document.documentElement;var s=d.scrollTop,mx=d.scrollHeight-d.clientHeight;wbBar.style.width=(mx>0?(s/mx*100):0)+'%';};window.addEventListener('scroll',wbUpd,{passive:true});wbUpd();}
+var wbTop=document.getElementById('wbTop');
+if(wbTop){var wbTopUp=function(){if(window.scrollY>600)wbTop.classList.add('show');else wbTop.classList.remove('show');};window.addEventListener('scroll',wbTopUp,{passive:true});wbTopUp();}
+</script><script>
+function wbTocSpy(){var links=[].slice.call(document.querySelectorAll('nav.toc a'));if(!links.length)return;var map={};links.forEach(function(a){var h=(a.getAttribute('href')||'').replace(/^#/,'');if(h)map[h]=a;});var heads=[].slice.call(document.querySelectorAll('main.content h2[id],main.content h3[id]'));if(!heads.length)return;function upd(){var y=window.scrollY+150,cur=heads[0].id;for(var i=0;i<heads.length;i++){if(heads[i].offsetTop<=y)cur=heads[i].id;}links.forEach(function(a){a.classList.remove('active');});if(map[cur])map[cur].classList.add('active');}window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd,{passive:true});upd();}
+wbTocSpy();
+</script><div id='wbToast'></div></body></html>

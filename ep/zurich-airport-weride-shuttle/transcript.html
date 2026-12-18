@@ -1,0 +1,691 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>苏黎世机场如何把司机从摆渡车上「拿掉」：一座欧洲枢纽的 L4 落地实录 · 逐字稿</title><meta name='description' content='苏黎世机场创新主管 Raphaël Glaesener 完整复盘欧洲首批「无安全员」机场摆渡车项目：为什么现有摆渡车没问题却要提前布局司机短缺、招标三条硬指标（已具 L4／30km/h／地理围栏内动态绕障）如何选中中国的文远知行、从安全员到后排操作员再到空车的 18 个月台阶、FOCA 一年半审批，以及 TECH 之外机场作为「开门人」把经验交给地勤伙伴的角色。'><meta property='og:title' content='苏黎世机场如何把司机从摆渡车上「拿掉」：一座欧洲枢纽的 L4 落地实录 · 逐字稿'><meta property='og:description' content='苏黎世机场创新主管 Raphaël Glaesener 完整复盘欧洲首批「无安全员」机场摆渡车项目：为什么现有摆渡车没问题却要提前布局司机短缺、招标三条硬指标（已具 L4／30km/h／地理围栏内动态绕障）如何选中中国的文远知行、从安全员到后排操作员再到空车的 18 个月台阶、FOCA 一年半审批，以及 TECH 之外机场作为「开门人」把经验交给地勤伙伴的角色。'><meta property='og:type' content='website'><meta property='og:image' content='https://yangtongxueruc.github.io/yang-collection/ep/zurich-airport-weride-shuttle/cover.jpg'><meta name='twitter:card' content='summary_large_image'><link rel='canonical' href='https://yangtongxueruc.github.io/yang-collection'><link rel='preconnect' href='https://fonts.googleapis.cn' crossorigin><link href='https://fonts.googleapis.cn/css2?family=Ubuntu:wght@400;500;700;800&display=swap' rel='stylesheet'><style>
+:root{
+  --bg:#f4f3f0; --surface:#ffffff; --surface-2:#f1f3f6;
+  --ink:#16181d; --ink-2:#3a3e47; --muted:#6b7280;
+  --line:#e5e8ec; --line-soft:#eef0f3;
+  --accent:#2f5fff; --accent-ink:#ffffff; --accent-soft:rgba(47,95,255,.10);
+  --teal:#0e9f9a; --amber:#b4730a;
+  --mark:#ffe08a; --mark-ink:#3a2c00;
+  --shadow-sm:0 1px 2px rgba(22,24,29,.05);
+  --shadow:0 1px 2px rgba(22,24,29,.04),0 12px 30px rgba(22,24,29,.07);
+  --shadow-lg:0 20px 50px rgba(22,24,29,.12);
+  --radius:18px; --radius-sm:12px;
+  --serif:"Iowan Old Style","Palatino Linotype",Georgia,"Songti SC","SimSun",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Helvetica,Arial,sans-serif;
+  --mono:"SFMono-Regular",ui-monospace,Menlo,Consolas,monospace;
+  --maxw:1200px;
+  --title-font:"Ubuntu",var(--sans);
+  --ease:cubic-bezier(.2,.7,.3,1);
+}
+[data-theme="dark"]{
+  --bg:#0b0e14; --surface:#12151b; --surface-2:#161a21;
+  --ink:#eceef2; --ink-2:#c8ccd4; --muted:#9aa3b2;
+  --line:#232833; --line-soft:#1c2029;
+  --accent:#6f8dff; --accent-ink:#0c0d10; --accent-soft:rgba(111,141,255,.16);
+  --teal:#34d6c8; --amber:#e0a64b;
+  --mark:#7a5b12; --mark-ink:#ffe9b0;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 30px rgba(0,0,0,.4);
+  --shadow-lg:0 20px 50px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:16.5px;line-height:1.8;-webkit-font-smoothing:antialiased;
+  transition:background .3s ease,color .3s ease}
+img{max-width:100%}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.ecard:focus-visible{outline-offset:3px}
+
+#wbProgress{position:fixed;top:0;left:0;height:3px;width:0;z-index:50;
+  background:linear-gradient(90deg,var(--accent),var(--teal));transition:width .1s linear}
+
+.topnav{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;
+  padding:12px 26px;background:color-mix(in srgb,var(--surface) 82%,transparent);
+  backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);
+  border-bottom:1px solid var(--line)}
+.topnav .brand{display:flex;align-items:center;gap:9px;color:var(--ink);font-weight:700;font-size:15px;text-decoration:none}
+.topnav .brand .mark{width:22px;height:22px;border-radius:7px;
+  background:linear-gradient(135deg,var(--accent),var(--teal));box-shadow:var(--shadow-sm)}
+.topnav .grow{flex:1}
+.topnav a.navlink{color:var(--ink-2);font-weight:600;font-size:14px;padding:6px 4px}
+.topnav a.navlink:hover{color:var(--accent);text-decoration:none}
+.topnav .breadcrumb{display:flex;align-items:center;gap:8px;font-size:13.5px;min-width:0;margin-left:4px}
+.topnav .breadcrumb .sep{color:var(--muted);opacity:.55;font-weight:400;flex:0 0 auto}
+.topnav .breadcrumb a{color:var(--ink-2);font-weight:600;text-decoration:none;white-space:nowrap;flex:0 0 auto}
+.topnav .breadcrumb a:hover{color:var(--accent);text-decoration:none}
+.topnav .breadcrumb .cur{color:var(--accent);font-weight:700;white-space:nowrap;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{flex:0 0 auto;height:38px;padding:0 13px;border-radius:11px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);cursor:pointer;font-size:13.5px;font-weight:600;line-height:1;
+  display:inline-flex;align-items:center;gap:6px;transition:.2s}
+.icon-btn:hover{border-color:var(--accent);transform:translateY(-1px);box-shadow:var(--shadow-sm);color:var(--accent)}
+.theme-btn{width:38px;padding:0;justify-content:center;font-size:16px}
+.etab{font-size:13.5px;font-weight:660;padding:7px 15px;border-radius:11px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink-2);text-decoration:none;transition:.18s;display:inline-flex;align-items:center;gap:6px}
+.etab:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.etab.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:40px 24px 90px}
+
+.cover{position:relative;overflow:hidden;border-radius:24px;padding:40px;margin-bottom:30px;
+  color:#fff;background:linear-gradient(135deg,#0b1220 0%,#1b2c5e 55%,#0b3b3a 100%);box-shadow:var(--shadow-lg);
+  display:flex;gap:34px;align-items:center}
+[data-theme="dark"] .cover{background:linear-gradient(135deg,#070b14 0%,#142246 55%,#082b2a 100%)}
+.cover::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(120% 120% at 85% -10%,rgba(52,214,200,.22),transparent 55%),
+             radial-gradient(90% 90% at 0% 120%,rgba(111,141,255,.20),transparent 50%);pointer-events:none}
+.cover>*{position:relative;z-index:1}
+.cover .cover-text{flex:1;min-width:0}
+.cover .cover-media{flex:0 0 36%;max-width:360px}
+.cover .cover-media img{width:100%;height:auto;border-radius:14px;display:block;
+  box-shadow:0 14px 40px rgba(0,0,0,.45);background:#0b1220}
+.cover .kicker{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:rgba(255,255,255,.72);margin-bottom:14px}
+.cover .kicker::before{content:"";width:22px;height:2px;background:var(--teal);display:inline-block}
+.cover h1{margin:0 0 10px;font-size:clamp(27px,4.4vw,42px);line-height:1.22;font-weight:780;letter-spacing:-.01em}
+.cover .sub{margin:0;font-size:clamp(15px,2vw,19px);color:rgba(255,255,255,.86);font-family:var(--serif);font-style:italic}
+.cover .tags{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.22);color:#fff;padding:5px 12px;border-radius:999px;font-size:13px;backdrop-filter:blur(4px)}
+.cover .etabs{margin-top:18px;display:flex;gap:9px;flex-wrap:wrap}
+.cover .etab{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff}
+.cover .etab:hover{border-color:var(--teal);color:#fff;text-decoration:none}
+.cover .etab.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+.layout{display:flex;gap:34px;align-items:flex-start}
+nav.toc{position:sticky;top:78px;flex:0 0 244px;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--radius-sm);padding:18px 16px;
+  max-height:calc(100vh - 100px);overflow:auto;box-shadow:var(--shadow-sm);
+  scrollbar-width:thin;scrollbar-color:var(--accent-soft) transparent}
+nav.toc h4{margin:0 0 12px;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+nav.toc a{display:block;color:var(--ink-2);text-decoration:none;padding:7px 10px;border-radius:9px;
+  font-size:13.5px;line-height:1.5;border-left:2px solid transparent;transition:.18s}
+nav.toc a:hover{background:var(--accent-soft);color:var(--accent);border-left-color:var(--accent);text-decoration:none}
+nav.toc a.active{background:var(--accent-soft);color:var(--accent);border-left-color:var(--accent);font-weight:700}
+main.content{flex:1;min-width:0;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:30px 34px;box-shadow:var(--shadow)}
+
+/* 滚动条美化（全局：适用于章节列表、逐字稿区、整页等所有滚动区域） */
+html{scrollbar-width:thin;scrollbar-color:rgba(125,150,170,.45) transparent}
+[data-theme="dark"] html{scrollbar-color:rgba(180,200,215,.28) transparent}
+html{overflow-y:scroll}
+html::-webkit-scrollbar{width:10px;height:10px}
+html::-webkit-scrollbar-track{background:transparent}
+html::-webkit-scrollbar-thumb{background:rgba(125,150,170,.35);border-radius:999px;
+  border:2px solid transparent;background-clip:content-box;transition:background .2s}
+html::-webkit-scrollbar-thumb:hover{background:rgba(52,214,200,.55);background-clip:content-box}
+[data-theme="dark"] html::-webkit-scrollbar-thumb{background:rgba(180,200,215,.22);background-clip:content-box}
+[data-theme="dark"] html::-webkit-scrollbar-thumb:hover{background:rgba(52,214,200,.55);background-clip:content-box}
+html::-webkit-scrollbar-corner{background:transparent}
+nav.toc::-webkit-scrollbar{width:8px;height:8px}
+nav.toc::-webkit-scrollbar-track{background:transparent}
+nav.toc::-webkit-scrollbar-thumb{background:rgba(125,150,170,.35);border-radius:999px;
+  border:2px solid transparent;background-clip:content-box;transition:background .2s}
+nav.toc::-webkit-scrollbar-thumb:hover{background:rgba(52,214,200,.60);background-clip:content-box}
+[data-theme="dark"] nav.toc::-webkit-scrollbar-thumb{background:rgba(180,200,215,.22);background-clip:content-box}
+[data-theme="dark"] nav.toc::-webkit-scrollbar-thumb:hover{background:rgba(52,214,200,.55);background-clip:content-box}
+
+.content h1{font-size:clamp(22px,2.4vw,27px);margin:0 0 14px;color:var(--ink);line-height:1.3}
+.content h2{font-size:clamp(20px,2.2vw,24px);margin:32px 0 12px;color:var(--ink);font-weight:720;
+  padding-left:14px;border-left:4px solid var(--accent);scroll-margin-top:84px;line-height:1.4}
+.content h3{font-size:clamp(16px,1.7vw,19px);margin:22px 0 8px;color:var(--accent);scroll-margin-top:84px}
+.content p{margin:12px 0;color:var(--ink-2)}
+.content strong{color:var(--ink);font-weight:700}
+.content code{font-family:var(--mono);font-size:.9em;background:var(--surface-2);
+  border:1px solid var(--line);padding:1px 6px;border-radius:6px;color:var(--accent)}
+.content blockquote{margin:16px 0;padding:12px 18px;border-left:4px solid var(--teal);
+  background:var(--surface-2);border-radius:0 12px 12px 0;color:var(--muted);font-style:italic}
+.content blockquote p{margin:0;color:var(--muted)}
+.content ul{margin:12px 0;padding-left:22px;color:var(--ink-2)}
+.content ol{margin:12px 0;padding-left:26px;color:var(--ink-2)}
+.content ol li{margin:11px 0;line-height:1.8}
+.content li{margin:6px 0}
+.content hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+.content table{border-collapse:collapse;width:100%;margin:18px 0;font-size:14.5px;overflow:hidden;border-radius:12px;box-shadow:var(--shadow-sm)}
+.content th,.content td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}
+.content th{background:var(--surface-2);color:var(--ink);font-weight:680}
+.content tr:nth-child(even) td{background:var(--surface-2)}
+
+.seg{display:grid;grid-template-columns:96px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line-soft);scroll-margin-top:84px}
+.seg.no-ts{grid-template-columns:1fr}
+.seg .ts{font-variant-numeric:tabular-nums;font-size:12.5px;font-weight:700;color:var(--accent);padding-top:3px;letter-spacing:.01em}
+.seg .ts[data-slide]{cursor:pointer;text-decoration:none;border-bottom:1px dashed var(--accent)}
+.seg .ts[data-slide]:hover{color:var(--teal);border-bottom-color:var(--teal)}
+.seg-body{display:flex;flex-direction:column;gap:8px;min-width:0}
+.seg .en{margin:0;font-size:14.5px;line-height:1.7;color:var(--muted)}
+.seg .zh{margin:0;font-size:16.5px;line-height:1.9;color:var(--ink)}
+mark.kw{background:var(--mark);color:var(--mark-ink);padding:0 3px;border-radius:4px;font-weight:600;box-shadow:0 0 0 1px rgba(0,0,0,.04)}
+body.no-kw mark.kw{background:transparent;color:inherit;box-shadow:none;padding:0}
+body.lang-zh .seg .en{display:none}
+body.lang-en .seg .zh{display:none}
+
+.video-wrap{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:16px;
+  margin:0 0 26px;box-shadow:var(--shadow);background:#000;border:1px solid var(--line)}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.watchbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--accent);color:var(--accent-ink);
+  padding:12px 22px;border-radius:12px;font-weight:700;font-size:15px;box-shadow:var(--shadow);text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+.watchbtn:hover{text-decoration:none;opacity:.92}
+.slidecard{margin:20px 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface-2);box-shadow:var(--shadow-sm);scroll-margin-top:84px}
+.slidecard img{display:block;width:100%;height:auto;background:#0b1220}
+.slidecap{padding:10px 16px 14px}
+.slidecap .en{margin:0;font-size:13px;color:var(--muted);font-style:italic}
+.slidecap .zh{margin:3px 0 0;font-size:15px;line-height:1.7;color:var(--ink-2)}
+
+.secnotecard{margin:22px 0;padding:18px 20px 16px;border:1px solid var(--line);border-left:4px solid var(--accent);
+  border-radius:12px;background:linear-gradient(180deg,var(--surface-2),var(--surface));box-shadow:var(--shadow-sm)}
+.secnote-title{font-weight:700;font-size:13.5px;letter-spacing:.5px;color:var(--accent);
+  text-transform:uppercase;margin-bottom:10px}
+.secnotecard ul{margin:0;padding-left:22px}
+.secnotecard ul li{margin:6px 0;line-height:1.75;font-size:15.2px;color:var(--ink-2)}
+.secnotecard ul li::marker{color:var(--accent)}
+
+.pagelinks{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);
+  text-decoration:none;padding:11px 18px;border-radius:12px;font-weight:680;font-size:14.5px;box-shadow:var(--shadow-sm);transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow);text-decoration:none;opacity:1}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.btn.ghost:hover{background:var(--accent-soft)}
+
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:50px 44px;margin-bottom:22px;color:#fff;
+  background:linear-gradient(135deg,#0b1220 0%,#1b2c5e 55%,#0b3b3a 100%);box-shadow:var(--shadow-lg)}
+[data-theme="dark"] .hero{background:linear-gradient(135deg,#070b14 0%,#142246 55%,#082b2a 100%)}
+.hero::before{content:"";position:absolute;inset:0;z-index:0;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.4px);background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(120deg,transparent,#000 40%,#000 70%,transparent);
+  mask-image:linear-gradient(120deg,transparent,#000 40%,#000 70%,transparent)}
+.hero::after{content:"";position:absolute;inset:0;z-index:0;
+  background:radial-gradient(120% 140% at 88% -20%,rgba(52,214,200,.30),transparent 55%),
+             radial-gradient(90% 120% at 0% 130%,rgba(111,141,255,.28),transparent 52%)}
+.hero>*{position:relative;z-index:1}
+.hero .hero-top{display:flex;align-items:center;gap:13px;margin-bottom:18px}
+.hero .hero-glyph{width:46px;height:46px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;
+  font-size:23px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.30);box-shadow:var(--shadow-sm);backdrop-filter:blur(4px)}
+.hero .kicker{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.78);margin-bottom:0}
+.hero h1{margin:0;font-size:clamp(30px,5vw,48px);line-height:1.12;font-weight:800;letter-spacing:-.015em;font-family:var(--title-font)}
+.hero p{margin:14px 0 0;font-size:clamp(15px,2vw,19px);color:rgba(255,255,255,.88);max-width:680px;font-family:var(--title-font)}
+.hero-stats{display:flex;gap:30px;margin-top:28px;flex-wrap:wrap}
+.hero-stat{display:flex;flex-direction:column;gap:3px}
+.hero-stat b{font-size:23px;font-weight:800;font-family:var(--title-font);letter-spacing:-.01em;color:#fff;line-height:1.1}
+.hero-stat span{font-size:12.5px;color:rgba(255,255,255,.72);letter-spacing:.04em}
+.hero-stat+.hero-stat{padding-left:30px;border-left:1px solid rgba(255,255,255,.18)}
+
+.searchbar{display:flex;align-items:center;gap:10px;margin:0 0 26px}
+.searchbar .field{position:relative;flex:1;max-width:520px}
+.searchbar input{width:100%;height:46px;border-radius:13px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);font-size:15px;padding:0 16px 0 44px;outline:none;transition:.2s;font-family:var(--sans)}
+.searchbar input:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.searchbar .ico{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:16px;pointer-events:none}
+.searchbar .count{font-size:13px;color:var(--muted);white-space:nowrap}
+.searchbar .count b{color:var(--accent)}
+
+.tagfilter{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 20px;align-items:center}
+.tagfilter .lab{font-size:13px;color:var(--muted);font-weight:600;margin-right:2px}
+.tchip{font-size:13px;font-weight:600;padding:7px 16px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink-2);cursor:pointer;transition:.18s}
+.tchip:hover{border-color:var(--accent);color:var(--accent)}
+.tchip.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.ecard .tags{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}
+.ecard .tags .tagpill{margin:0;align-self:auto}
+.ecard .timepill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;
+  color:var(--muted);background:var(--surface-2);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+.ecard .tagpill{display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:700;
+  color:var(--teal);background:var(--accent-soft);padding:4px 12px;border-radius:999px;margin:0 0 10px;align-self:flex-start;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.ecard{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);
+  border-radius:20px;overflow:hidden;color:var(--ink);box-shadow:var(--shadow-sm);
+  transition:transform .22s var(--ease),box-shadow .22s var(--ease),border-color .22s var(--ease)}
+.ecard:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));text-decoration:none}
+.ecard.hidden{display:none}
+.ecard .thumbwrap{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000;
+  border-left:3px solid hsl(var(--cat,210) 60% 52% / .9)}
+.ecard .thumb{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.ecard:hover .thumb{transform:scale(1.045)}
+.ecard .thumbwrap::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.45))}
+.ecard .durbadge{position:absolute;top:10px;right:10px;z-index:2;background:rgba(8,10,16,.62);color:#fff;
+  font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;backdrop-filter:blur(3px);letter-spacing:.02em;
+  font-variant-numeric:tabular-nums;pointer-events:none}
+.ecard .tagpill .catdot{width:8px;height:8px;border-radius:50%;background:hsl(var(--cat,210) 65% 48%);display:inline-block;margin-right:6px;vertical-align:middle}
+.ecard .tagpill .catdot+.txt{margin-left:0}
+.ecard .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;
+  background:rgba(255,255,255,.92);box-shadow:0 6px 20px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font-size:19px;color:#0b1220;transition:.22s}
+.ecard:hover .play{background:var(--accent);color:#fff}
+.ecard .body{padding:18px 20px 22px;background:linear-gradient(180deg,var(--surface),var(--surface-2));flex:1;display:flex;flex-direction:column}
+.ecard .src{font-size:12px;letter-spacing:.04em;color:var(--teal);font-weight:700;text-transform:uppercase}
+.ecard h3{margin:8px 0 4px;font-size:18.5px;color:var(--ink);line-height:1.35}
+.ecard .en{margin:0;font-size:13.5px;color:var(--muted);font-style:italic;font-family:var(--serif)}
+.ecard .meta{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+.ecard .one{margin:10px 0 14px;font-size:14px;color:var(--ink-2);line-height:1.65}
+.ecard .cta{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:680;color:var(--accent);margin-top:auto;padding-top:6px}
+.noresult{display:none;text-align:center;color:var(--muted);padding:48px 0 36px}
+.noresult.show{display:flex;flex-direction:column;align-items:center;gap:14px}
+.noresult .nr-ico{width:64px;height:64px;color:var(--muted);opacity:.8}
+.noresult .nr-title{font-size:17px;font-weight:700;color:var(--ink);margin:0}
+.noresult .nr-sub{font-size:14px;color:var(--muted);margin:0;max-width:420px;line-height:1.7}
+.noresult .nr-btn{margin-top:4px;border:1px solid var(--line);background:var(--surface);color:var(--accent);
+  font-weight:650;font-size:13.5px;padding:9px 18px;border-radius:11px;cursor:pointer;transition:.18s}
+.noresult .nr-btn:hover{border-color:var(--accent);background:var(--accent-soft)}
+
+.relwrap{margin:30px 0 0}
+.relwrap h2{font-size:19px;margin:0 0 14px;color:var(--ink);padding-left:14px;border-left:4px solid var(--teal)}
+.relgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.relcard{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  color:var(--ink);box-shadow:var(--shadow-sm);transition:.2s}
+.relcard:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--accent) 40%,var(--line));text-decoration:none}
+.relcard .rw{aspect-ratio:16/9;overflow:hidden;background:#000}
+.relcard .rw img{width:100%;height:100%;object-fit:cover;display:block}
+.relcard .rb{padding:11px 13px 14px}
+.relcard .rs{font-size:11px;color:var(--teal);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.relcard .rt{font-size:14.5px;color:var(--ink);line-height:1.35;margin:4px 0 0;font-weight:600}
+
+.kwbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 22px;
+  background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.kwbar .lead{font-size:13px;color:var(--muted);font-weight:600}
+.kwbar .chip{font-size:12.5px;padding:4px 11px;border-radius:999px;background:var(--surface);
+  border:1px solid var(--line);color:var(--ink-2);cursor:pointer;transition:.15s}
+.kwbar .chip:hover{border-color:var(--accent);color:var(--accent)}
+.kwbar .toggle{margin-left:auto}
+
+.tbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 22px}
+.tbar .field{position:relative;flex:1;min-width:220px;max-width:460px}
+.tbar input{width:100%;height:44px;border-radius:12px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);font-size:14.5px;padding:0 14px 0 42px;outline:none;transition:.2s;font-family:var(--sans)}
+.tbar input:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.tbar .ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px;pointer-events:none}
+.seg-toggle{display:inline-flex;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg-toggle .tbtn{border:0;background:transparent;color:var(--ink-2);font-size:13px;font-weight:600;
+  padding:9px 15px;cursor:pointer;transition:.15s;font-family:var(--sans)}
+.seg-toggle .tbtn:hover{color:var(--accent)}
+.seg-toggle .tbtn.active{background:var(--accent);color:var(--accent-ink)}
+.tbar .count{font-size:13px;color:var(--muted);white-space:nowrap}
+.tbar .count b{color:var(--accent)}
+
+.fabwrap{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;align-items:center;gap:10px;
+  opacity:0;pointer-events:none;transform:translateY(8px);transition:.25s}
+.fabwrap.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.fab{height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);cursor:pointer;font-size:13.5px;font-weight:600;line-height:1;
+  display:inline-flex;align-items:center;gap:6px;box-shadow:var(--shadow);text-decoration:none;transition:.2s}
+.fab:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.fab:active{transform:translateY(-1px)}
+
+footer{color:var(--muted);font-size:13px;text-align:center;margin-top:40px;line-height:1.7}
+
+#wbToast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);
+  background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:12px;font-size:14px;font-weight:600;
+  box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:.25s;z-index:80}
+#wbToast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (prefers-reduced-motion: no-preference){
+  .ecard{opacity:0;transform:translateY(14px);animation:wbCardIn .55s var(--ease) both}
+  .ecard:nth-child(1){animation-delay:.04s}
+  .ecard:nth-child(2){animation-delay:.09s}
+  .ecard:nth-child(3){animation-delay:.14s}
+  .ecard:nth-child(4){animation-delay:.19s}
+  .ecard:nth-child(5){animation-delay:.24s}
+  .ecard:nth-child(6){animation-delay:.29s}
+  .ecard:nth-child(7){animation-delay:.34s}
+  .ecard:nth-child(8){animation-delay:.39s}
+  .ecard:nth-child(9){animation-delay:.44s}
+  .ecard:nth-child(10){animation-delay:.49s}
+  .ecard:nth-child(11){animation-delay:.54s}
+  .ecard:nth-child(12){animation-delay:.59s}
+  .ecard:nth-child(13){animation-delay:.64s}
+  .ecard:nth-child(14){animation-delay:.69s}
+  .ecard:nth-child(15){animation-delay:.74s}
+  .ecard:nth-child(16){animation-delay:.79s}
+  .ecard:nth-child(17){animation-delay:.84s}
+  .ecard:nth-child(18){animation-delay:.89s}
+}
+@keyframes wbCardIn{to{opacity:1;transform:none}}
+@media (max-width:860px){
+  .layout{flex-direction:column}
+  nav.toc{position:static;flex:none;width:100%;max-height:none}
+  .seg{grid-template-columns:74px 1fr;gap:12px}
+  .seg.no-ts{grid-template-columns:1fr}
+  main.content{padding:22px 18px}
+  .cover,.hero{padding:34px 24px}
+  .cover{flex-direction:column;align-items:stretch}
+  .cover .cover-media{flex:none;max-width:none;margin-top:18px}
+  .wrap{padding:26px 16px 70px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr}
+}
+</style><script>(function(){try{var t=localStorage.getItem('wb_theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script></head><body><div id="wbProgress"></div><div class="topnav"><a class="brand" href="../../index.html"><span class="mark"></span>🐑的收藏库</a><nav class="breadcrumb" aria-label="页面切换"><span class="sep">›</span><a href="index.html">总结分析</a><span class="sep dot">·</span><span class="cur">逐字稿</span></nav><span class="grow"></span><a class="navlink" href="https://avmarketstrategist.substack.com/p/how-zurich-airport-took-the-driver" target="_blank" rel="noopener">原文 ↗</a><button class="icon-btn" onclick="wbCopyLink()" aria-label="复制本页链接">🔗 复制链接</button><button id="wbThemeBtn" class="icon-btn theme-btn" onclick="wbToggleTheme()" aria-label="切换深浅色主题"></button></div><div class='wrap'><header class="cover"><div class="cover-text"><div class="kicker">AV Market Strategist · Substack（Autonomy Insiders 播客）</div><h1>苏黎世机场如何把司机从摆渡车上「拿掉」：一座欧洲枢纽的 L4 落地实录</h1><p class="sub">中英对照逐字稿 · How Zurich Airport Took the Driver Out of Its WeRide Bus</p><div class="tags"><span class="tag">⏱ 30:12</span><span class="tag">Raphaël Glaesener（苏黎世机场高级创新经理，创新中心）；Daniel Abreu Marques（AV Market Strategist 主持人）</span></div><div class="etabs"><a class="etab" href="index.html">📊 总结分析</a><a class="etab active" href="transcript.html">📝 逐字稿</a></div></div><div class="cover-media"><img src="cover.jpg" alt="cover"></div></header><div class="kwbar"><span class="lead">关键词高亮</span><span class="chip" onclick="wbJumpKw(this)">苏黎世机场</span><span class="chip" onclick="wbJumpKw(this)">Zurich Airport</span><span class="chip" onclick="wbJumpKw(this)">WeRide</span><span class="chip" onclick="wbJumpKw(this)">文远知行</span><span class="chip" onclick="wbJumpKw(this)">Raphaël Glaesener</span><span class="chip" onclick="wbJumpKw(this)">自动驾驶摆渡车</span><span class="chip" onclick="wbJumpKw(this)">L4</span><span class="chip" onclick="wbJumpKw(this)">机场自动驾驶</span><span class="chip" onclick="wbJumpKw(this)">airfield autonomy</span><span class="chip" onclick="wbJumpKw(this)">远程驾驶舱</span><span class="chip" onclick="wbJumpKw(this)">remote cockpit</span><span class="chip" onclick="wbJumpKw(this)">后排操作员</span><span class="chip" onclick="wbJumpKw(this)">safety driver</span><span class="chip" onclick="wbJumpKw(this)">动态绕障</span><span class="chip" onclick="wbJumpKw(this)">geofence</span><span class="chip" onclick="wbJumpKw(this)">FOCA</span><span class="chip" onclick="wbJumpKw(this)">联邦民航局</span><span class="chip" onclick="wbJumpKw(this)">Swissport</span><span class="chip" onclick="wbJumpKw(this)">dnata</span><span class="chip" onclick="wbJumpKw(this)">Swiss Transit Lab</span><span class="chip" onclick="wbJumpKw(this)">型式认证</span><span class="chip" onclick="wbJumpKw(this)">审批</span><span class="chip" onclick="wbJumpKw(this)">数据匿名化</span><span class="chip" onclick="wbJumpKw(this)">GDPR</span><span class="chip" onclick="wbJumpKw(this)">边缘场景</span><span class="chip" onclick="wbJumpKw(this)">edge cases</span><span class="chip" onclick="wbJumpKw(this)">司机短缺</span><span class="chip" onclick="wbJumpKw(this)">2030</span><span class="chip" onclick="wbJumpKw(this)">robotaxi</span><span class="chip" onclick="wbJumpKw(this)">Autonomy Insiders</span><button class="icon-btn toggle" onclick="wbToggleKw()">隐藏高亮</button></div><div class="tbar"><div class="field"><span class="ico">⌕</span><input id="wbTSearch" type="search" placeholder="在逐字稿中搜索关键词…" oninput="wbTFilter()" autocomplete="off"></div><div class="seg-toggle"><button class="tbtn active" data-lang="all" onclick="wbLang('all')">全部</button><button class="tbtn" data-lang="zh" onclick="wbLang('zh')">仅中文</button><button class="tbtn" data-lang="en" onclick="wbLang('en')">仅英文</button></div><span class="count"><b id="wbTCount"></b></span></div><div class="layout"><nav class="toc"><h4>章节</h4><a href="#s0">开场：从安全员到「车自己开了」</a><a href="#s1">一、欧洲首批「无安全员」机场摆渡车</a><a href="#s2">二、创新中心一周在忙什么</a><a href="#s3">三、「现有摆渡车其实没有问题」</a><a href="#s4">四、司机短缺：为什么现在就起步</a><a href="#s5">五、为什么先做员工摆渡车，而不是行李牵引车</a><a href="#s6">六、机场比公共道路更容易到 L4 吗</a><a href="#s7">七、地勤生态：自动驾驶的价值归谁</a><a href="#s8">八、欧洲机场彼此在学什么</a><a href="#s9">九、招标三大硬指标与一家中国赢家</a><a href="#s10">十、数据安全与日常分工</a><a href="#s11">十一、瑞士谁来批准无人驾驶车</a><a href="#s12">十二、选一条「难线路」，刻意排除什么</a><a href="#s13">十三、从安全员到空车：18 个月的台阶</a><a href="#s14">十四、为什么安全员要先「挪到后排」</a><a href="#s15">十五、里程、功能测试与 L4 判定</a><a href="#s16">十六、边缘场景：假人与消防车</a><a href="#s17">十七、远程驾驶舱内部</a><a href="#s18">十八、从安全员到远程操作员</a><a href="#s19">十九、员工接受度：两周就从「围拍」到习惯</a><a href="#s20">二十、试点之后：滑行道、机位与无 GNSS 隧道</a><a href="#s21">二十一、2030 年会有多少辆自动驾驶车</a></nav><main class="content"><h2 id="s0">开场：从安全员到「车自己开了」</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>冷开场金句：三周试点后文远知行说「可以切自动模式了」，巴士突然自己跑起来</li><li>嘉宾：Raphaël Glaesener，苏黎世机场高级创新经理，项目从试车到「拿掉司机」全程主导</li><li>核心命题：创新中心的职责是让 L4 对机场运营方「和所有机坪车辆伙伴」都就绪</li></ul></div>
+<div class="seg" id="seg-1"><span class="ts">[00:00 – 00:21]</span><div class="seg-body">
+<p class="en">Welcome to Autonomy Insiders, the show where global industry leaders in autonomous driving unpack their real-world insights. After three weeks, WeRide told us, yes, you can now start auto mode. And the bus was suddenly driving by itself.</p>
+<p class="zh">欢迎来到《Autonomy Insiders》——这里请全球自动驾驶行业的领袖，拆解他们的一线实战心得。三周之后，文远知行（WeRide）告诉我们：好，现在可以切自动模式了。于是这辆巴士突然就自己跑了起来。</p></div></div>
+<div class="seg" id="seg-2"><span class="ts">[00:21 – 00:47]</span><div class="seg-body">
+<p class="en">So this was very surprising for me. I didn&#x27;t expect it to go that quickly. So the bus was driving on the route by itself with the safety driver behind the steering wheel. Our job as the innovation hub is not only making level four autonomy ready for us as the airport operator, but for every partner that has vehicles on the airfield.</p>
+<p class="zh">这让我特别意外，没想到会这么快。巴士自己在路线上跑，方向盘后面还坐着安全员。我们创新中心的职责，不只是让 L4 自动驾驶对机场运营方就绪，而是对所有在机坪上有车辆的伙伴就绪。</p></div></div>
+<h2 id="s1">一、欧洲首批「无安全员」机场摆渡车</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>2026 年 9 月，苏黎世机场成为欧洲最早跑「车上无安全员」自动驾驶摆渡车的机场之一</li><li>两辆文远知行（WeRide）机器人巴士沿固定线路接送员工</li><li>本期要回答：机场为何在意自动驾驶、如何一步步到 L4、2030 年会有多少辆</li></ul></div>
+<div class="seg" id="seg-3"><span class="ts">[00:47 – 01:11]</span><div class="seg-body">
+<p class="en">Welcome back to Autonomy Insiders. I&#x27;m your host Daniel and in early September Zurich Airport became one of the first airports in Europe to run autonomous shuttles with no safety driver on board. Two WeRide robot buses now drive a fixed route for airport staff. And my guest today is Raphaël Glaesener, Senior Innovation Manager at Zurich Airport. And he has led this project from the first test runs to driver out.</p>
+<p class="zh">欢迎回到《Autonomy Insiders》。我是主持人 Daniel。九月初，苏黎世机场成为欧洲最早运行「车上无安全员」自动驾驶摆渡车的机场之一。两辆文远知行机器人巴士如今沿固定路线接送机场员工。今天的嘉宾是苏黎世机场高级创新经理 Raphaël Glaesener——他主导了项目从最初试车到真正「把司机拿掉」的全过程。</p></div></div>
+<div class="seg" id="seg-4"><span class="ts">[01:11 – 01:31]</span><div class="seg-body">
+<p class="en">And we will talk about why an airport cares about autonomy, how they go to level four step by step, what surprised them, and also how many autonomous vehicles you expect at Zurich Airport by 2030. So Raphaël, welcome to the show. Thank you very much for having me. So most people see an airport as terminals and runways.</p>
+<p class="zh">我们会聊：机场为什么要在意自动驾驶、他们如何一步步走到 L4、过程中什么让他们意外，以及他预计 2030 年苏黎世机场会有多少辆自动驾驶车。Raphaël，欢迎上节目。谢谢邀请。大多数人想到机场，想到的是航站楼和跑道。</p></div></div>
+<h2 id="s2">二、创新中心一周在忙什么</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>创新中心成立三年，小团队，探索新技术与新流程</li><li>嘉宾当前主要精力全在自动驾驶巴士项目上</li></ul></div>
+<div class="seg" id="seg-5"><span class="ts">[01:31 – 01:56]</span><div class="seg-body">
+<p class="en">So maybe let&#x27;s start with what doesn&#x27;t Senior Innovation Manager at the Zurich Airport actually spend his week on? So the innovation hub was founded three years ago, and our job is to explore new technologies, but also another way of doing processes. We are a small team of innovation managers. And yes, mostly during the week, we are exploring technologies, but my main job is</p>
+<p class="zh">那我们不妨从这个问题开始：苏黎世机场的高级创新经理，一周到底在忙什么？创新中心三年前成立，任务是探索新技术，也探索另一种做事流程。我们是个小团队，都是创新经理。平时大多在探索技术，不过我目前的主要精力，其实全在这个自动驾驶巴士项目上。</p></div></div>
+<h2 id="s3">三、「现有摆渡车其实没有问题」</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>东西向摆渡车仍在人工运行，并未被取代——创新中心是测试技术，不是运营替换</li><li>先验证技术可行，再谈移除运转良好的现有系统</li><li>是否替换现有手动巴士仍待讨论，项目目标是「验证能否做到 L4」</li></ul></div>
+<div class="seg" id="seg-6"><span class="ts">[01:56 – 02:19]</span><div class="seg-body">
+<p class="en">actually on focusing on the autonomous bus project currently. And before the autonomy, so how did the employee shuttle work and who drove it maybe and also what was the problem with it, why you did decide to look at autonomy? So that&#x27;s a very important point. There is no problem with the current shuttle. You&#x27;re right, there is a shuttle currently going around the airfield from our west to</p>
+<p class="zh">在聊自动驾驶之前——原来的员工摆渡车怎么运作、谁在开、有什么问题，你们为什么决定去研究自动驾驶？这点很重要。现在的摆渡车其实没有问题。你说得对，目前有一辆摆渡车在机坪上绕行，从机场西端到东端接送员工，而且还在跑。</p></div></div>
+<div class="seg" id="seg-7"><span class="ts">[02:19 – 02:43]</span><div class="seg-body">
+<p class="en">our east end of the airfield, transporting employees, and it&#x27;s still driving. So we have not stopped the current manual shuttle. What we as an innovation hub are doing is testing technology. So we&#x27;re not in the place of operating anything, and this is, I believe, also something that everybody is doing when it comes to autonomous vehicles. You first need to explore and find out, is it actually working before removing the current</p>
+<p class="zh">所以我们并没有停掉现有的手动摆渡车。创新中心做的是测试技术，不是要运营什么。我想这也是大家做自动驾驶时的普遍做法：先探索、先确认技术真能跑通，再谈移除现有的、运转良好的系统。</p></div></div>
+<div class="seg" id="seg-8"><span class="ts">[02:43 – 03:05]</span><div class="seg-body">
+<p class="en">existing working system? So the current shuttles are still driving. We have been testing, so we have added new shuttles to the route, driving now autonomously. If the current manual shuttle bus will be replaced one day, this is still open for discussion, but our job was not to replace it. But test and see, can we actually achieve level four or not?</p>
+<p class="zh">现有摆渡车还在跑。我们做的是测试——在同一条线上加了新车，现在自动驾驶运行。现有手动巴士将来会不会被取代，仍待讨论；我们的任务不是取代它，而是验证：我们到底能不能做到 L4？当时这个问题是开放的，并不确定能成。</p></div></div>
+<h2 id="s4">四、司机短缺：为什么现在就起步</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>当前岗位齐全、运转正常，但创新中心的职责是往前看</li><li>技能工人短缺是全欧洲共同趋势：退休退出多于新进入</li><li>机场实现完全自动驾驶耗时，目标是「提前起步、需要时已就绪」</li></ul></div>
+<div class="seg" id="seg-9"><span class="ts">[03:05 – 03:27]</span><div class="seg-body">
+<p class="en">As this question was open and was not clear if this will actually be achieved. We now have the starting point, the shuttle that works and is run by people, but maybe let&#x27;s also talk about why you want to change that maybe at all. So your team has also linked this project to the shortage of skilled workers. And can you elaborate a bit on how real is the driver shortage at Zurich Airport today?</p>
+<p class="zh">我们有了一个起点：一辆运转正常、有人驾驶的摆渡车。不过也许该聊聊，你们究竟为什么要改变它？你们团队还把项目和技术工人短缺挂钩。能否展开讲讲，苏黎世机场今天的司机短缺有多真实？</p></div></div>
+<div class="seg" id="seg-10"><span class="ts">[03:27 – 03:49]</span><div class="seg-body">
+<p class="en">Currently, we are still fully functional, right? We have employees in every position that we need. But obviously our job, especially as the innovation hub, is to look into the future. And the shortage of skilled workers is not something that we came up with. It&#x27;s something that all of Europe is seeing. Most projects looking into autonomous vehicles have the same motivation behind it, seeing</p>
+<p class="zh">目前我们运转完全正常，每个需要的岗位都有人。但显然，我们的职责、尤其是创新中心，是往前看。技术工人短缺不是我们想出来的，整个欧洲都在面对。多数关注自动驾驶的项目背后都是同样的动机：物流、公共交通，还有机场，都缺司机。</p></div></div>
+<div class="seg" id="seg-11"><span class="ts">[03:49 – 04:09]</span><div class="seg-body">
+<p class="en">that drivers are missing in logistics, in public transport, but also here at the airport. This will be something that we will be facing in the next couple of years. We already see that more people are retiring from the job market than new people entering it. So we need to prepare for the future. And it takes some time to achieve fully autonomous driving on the airfields.</p>
+<p class="zh">未来几年我们都要面对这件事。已经能看到，退出劳动力市场的人比新进来的多。所以得提前准备。在机场实现完全自动驾驶需要时间，我们的目标是尽早起步，等真需要时已经就绪。有道理。那为什么先从员工摆渡车做起？</p></div></div>
+<h2 id="s5">五、为什么先做员工摆渡车，而不是行李牵引车</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>目标是验证 L4 技术本身，车型不重要</li><li>摆渡车能让员工真实体验技术——牵引车做不到；接受度是项目核心一环</li><li>摆渡车不驶入飞机机位，只在机位附近的运行道路行驶，两年内可落地</li></ul></div>
+<div class="seg" id="seg-12"><span class="ts">[04:09 – 04:30]</span><div class="seg-body">
+<p class="en">And our goal was to start early, to be ready when it&#x27;s actually necessary. Makes sense. And why did you start with an employee shuttle? So why not maybe also a baggage tractor or something like that? Can you also elaborate on that decision? So yeah, you&#x27;re right. There were multiple different vehicles we could choose from at the start, right? There were robot taxis, tractors, buses on the market.</p>
+<p class="zh">为什么不从行李牵引车之类的开始？展开讲讲这个决定。确实，一开始有多种车可选：robotaxi、牵引车、巴士都有。但我们说，首先目标是实现 L4 自动驾驶，车型没那么重要，关键是证明技术可行。</p></div></div>
+<div class="seg" id="seg-13"><span class="ts">[04:30 – 04:51]</span><div class="seg-body">
+<p class="en">However, we said, well, first of all, our aim was to achieve level four autonomy. So the vehicle was not that important. It was important to showcase that the technology is working. The advantage of using an employee shuttle is you can actually allow people to also try out the technology, which would not have been possible using a luggage tractor.</p>
+<p class="zh">用员工摆渡车的好处是，能让人真正体验这项技术——行李牵引车做不到。现在我们已经跑上 L4，员工在用，能亲身感受新技术。而「接受度」是这个项目极其重要的一环。</p></div></div>
+<div class="seg" id="seg-14"><span class="ts">[04:51 – 05:16]</span><div class="seg-body">
+<p class="en">And so currently, as we are operating level four right now, people are using it so they can actually experience this new technology. And acceptance is a very, very important part of this project. The other reason is that an employee shuttle has the advantage that it does not have to enter aircraft stands. So it&#x27;s driving on operational roads close to aircraft stands, but not onto them.</p>
+<p class="zh">另一个原因：员工摆渡车不用驶入飞机机位。它在靠近机位的运行道路上行驶，但不进入机位本身。我们一开始就定了：聚焦两年内确定能实现的东西。这两点大概就是选巴士做载体的原因。</p></div></div>
+<h2 id="s6">六、机场比公共道路更容易到 L4 吗</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>机场介于「公共空间」与「完全私有场地」之间，受民航当局高度监管</li><li>优势：无儿童/动物、限速 30km/h、驾驶者全是专业人员、无超速</li><li>劣势：仍是混合交通、每天有全球各地大卡车、大量机场特种车辆——复杂度不亚于公路</li></ul></div>
+<div class="seg" id="seg-15"><span class="ts">[05:16 – 05:39]</span><div class="seg-body">
+<p class="en">And this is something that we from the start said, let&#x27;s focus on something that we know we can realize in the two years that we have. And yeah, I guess these two big points were the decision why we selected a shuttle bus. And then airport is also more or less a private ground. You have controlled access. Does that make getting to level four autonomy easier than let&#x27;s say on a public road?</p>
+<p class="zh">再说机场算不算「私有场地」——进出受控。这会不会比公共道路更容易做到 L4？问得好，很多人问过我。我把自己定位在「公共空间」和「完全私有场地」之间。我们不是采石场，也不是自家后院，想怎么玩就怎么玩。机场总体上是高度监管的。</p></div></div>
+<div class="seg" id="seg-16"><span class="ts">[05:39 – 05:59]</span><div class="seg-body">
+<p class="en">That&#x27;s a very good question. And many people have asked me before if it&#x27;s actually easier to work with autonomous vehicles on an airport. And I see ourselves somewhere in between public spaces and fully private ground. We are not a gravel pit. We are not a backyard where we can do whatever we like. We can just explore and experiment. Airports are in general highly regulated.</p>
+<p class="zh">我们受民航当局大量规章约束，不能随意折腾。所以虽是私有场地，仍要遵守很多规则。另一方面我承认，相比公共道路，运营上有优势：没有到处跑的小孩，动物也没那么多。</p></div></div>
+<div class="seg" id="seg-17"><span class="ts">[05:59 – 06:21]</span><div class="seg-body">
+<p class="en">We fall under a lot of regulations from the Civil Aviation Authority. So we cannot just play around and do whatever we like. So even though we are private ground, we have to follow a lot of rules. On the other hand, I admit we have certain advantages when it comes to operating in comparison to public roads. We don&#x27;t have any children playing around. Not that many animals.</p>
+<p class="zh">车速限制很低，只有每小时 30 公里，个别区域更高。机坪上开车的人都是专业人员，没有超速。这在某些意义上更容易，但机坪依然是混合交通——每天都有来自世界各地的巨型卡车开进来。</p></div></div>
+<div class="seg" id="seg-18"><span class="ts">[06:21 – 06:44]</span><div class="seg-body">
+<p class="en">Driving speed is very, very limited to only 30 kilometers per hour. Only some regions we have higher speeds. And all our drivers or all people driving on the airfield are professionals. There&#x27;s no speeding. So this makes it easier in some sense, but still we have mixed traffic on the airfield. We have people entering the airfield with huge trucks from anywhere in the world every day.</p>
+<p class="zh">所以这是相当有挑战的环境，还有很多公共道路没有的特种车辆。说到底有优势也有劣势；我认为复杂度和在公共道路落地一样高。据我所知，机场本身并不直接运营大部分地面作业。</p></div></div>
+<div class="seg" id="seg-19"><span class="ts">[06:44 – 07:05]</span><div class="seg-body">
+<p class="en">So it&#x27;s quite a challenging environment. Also we have a lot of specialized vehicles that you don&#x27;t have on public roads. So yes, I guess at the end they&#x27;re advantages, but also certain disadvantages. And the complexity I believe is as high as when you want to implement it on public roads. And the airport, as far as I know, does not run most of the ground operations itself.</p>
+<p class="zh">那在你看来，自动驾驶的价值落在谁手里——你们机场，还是 Swissport 这样的伙伴？这没有通用答案。全世界很多机场其实自己拥有地勤公司和机坪上大部分车辆。苏黎世机场的情况是，我们有合作伙伴——像 Swissport、dnata 这样的地勤，他们的车队据我了解是最大的。</p></div></div>
+<h2 id="s7">七、地勤生态：自动驾驶的价值归谁</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>全球机场情况不一；苏黎世把地面作业交给 Swissport、dnata 等地勤伙伴</li><li>机场的角色是「开门人」：把学到的规则整理成册，交给所有伙伴复用</li><li>苏黎世机场公司自身也在研究更多自动驾驶使用场景</li></ul></div>
+<div class="seg" id="seg-20"><span class="ts">[07:05 – 07:27]</span><div class="seg-body">
+<p class="en">So in your opinion, where does the value of autonomy land is then with you or is it with partners like Swissport? So this is not a general rule, right? There are many airports worldwide that actually own the ground handlers and own most of the vehicles driving on the airfield. For Zurich Airports case, you&#x27;re right. We have partners, ground handlers, like Swissport, like dnata, who actually have, I believe,</p>
+<p class="zh">我们创新中心的职责，不只是让 L4 对机场运营方就绪，而是对所有在机坪上有车的伙伴就绪。项目接近尾声，我们正把学到的一切、要遵守的所有规则整理成册，交给所有合作伙伴，让他们将来也能测自动驾驶。</p></div></div>
+<div class="seg" id="seg-21"><span class="ts">[07:27 – 07:49]</span><div class="seg-body">
+<p class="en">the biggest fleet of vehicles out there operating. And our job as the Innovation Hub is not only making level four autonomy ready for us as the airport operator, but for every partner that has vehicles on the airfield. So now that we are coming to an end of the project right now, we are summarizing everything that we have learned, all the rules that need to be followed, and we are going to</p>
+<p class="zh">所以我们是自动驾驶的「开门人」。此外我们自己也有车辆——作为运营方、机坪所有者，苏黎世机场公司也会继续研究未来还能在哪些场景用自动驾驶。接着交流的话题：我记得你们也和布鲁塞尔、阿姆斯特丹等机场交流。欧洲机场彼此在学什么，又在哪里走了不同的路？</p></div></div>
+<div class="seg" id="seg-22"><span class="ts">[07:49 – 08:12]</span><div class="seg-body">
+<p class="en">give this to all our partners so that they can also test autonomous vehicles in the future. So we are the door opener for autonomy, but also additionally, we have certain vehicles and we as Zurich Airport Company, as the operator, as the owner of the airfield, we will also look into further cases on how we can use autonomous vehicles in the future.</p>
+<p class="zh">首先，我们和其他机场聊得很多——这也是我喜欢这行的原因：机场之间没有真正的竞争，一家更高效、更好，其实也帮到别家，因为整个系统都得转起来。所以大量协作、互通信息。比如我和阿姆斯特丹交流很多，聊接受度、线路、限制，还有各自测试的不同技术供应商。</p></div></div>
+<h2 id="s8">八、欧洲机场彼此在学什么</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>机场间几无竞争：一家更高效会带动整个系统，协作氛围浓</li><li>与阿姆斯特丹等交流接受度、线路、限制、技术供应商；各家测不同 OEM 便于对比</li><li>各国民航当局不同、线路不一——「阿姆斯特丹跑通」不代表这里也行</li></ul></div>
+<div class="seg" id="seg-23"><span class="ts">[08:12 – 08:32]</span><div class="seg-body">
+<p class="en">And maybe staying on the exchange, I think you also exchange with other airports like Brussels or Amsterdam. So what are European airports learning from each other and also maybe where do they take different paths? Well, first of all, we are talking a lot to other airports and this is also what I love about working in the airport industry that there&#x27;s not a real competition between</p>
+<p class="zh">好消息是，目前每家机场测的是不同 OEM，所以能互相比较。另一方面在法规上，每个国家有不同的民航当局，线路也不完全一样——在阿姆斯特丹能跑通，不代表在这里一模一样可行。所以交流很有意义，但最终每家机场都得自己落地这项技术。这就解释了「为什么」。</p></div></div>
+<div class="seg" id="seg-24"><span class="ts">[08:32 – 08:56]</span><div class="seg-body">
+<p class="en">airports, but actually if one airport becomes more efficient and better, this actually helps also other airports because at the end, the entire system needs to work. So we are collaborating a lot. We are talking with each other a lot and we are also exchanging information. I&#x27;ve had many exchanges with Amsterdam, for example, where we have talked about acceptance, about routes, about limits, about different technology</p>
+<p class="zh">接下来我想深入「怎么做」。你们需要技术伙伴，而且选了一家中国公司。聊聊这个选择：你们和 Swiss Transit Lab 一起做了招标。必备标准是什么，又是什么让文远知行脱颖而出？</p></div></div>
+<div class="seg" id="seg-25"><span class="ts">[08:56 – 09:17]</span><div class="seg-body">
+<p class="en">providers that each airport is testing. So luckily every airport is testing a different OEM currently. So we can compare on the other hand, when it comes to regulations, every country has a different civil aviation authority. So not all routes are similar. So only because it&#x27;s working in Amsterdam doesn&#x27;t mean it&#x27;s also going to work in the exact same way here.</p>
+<p class="zh">Swiss Transit Lab 在招标流程上支持我们，他们在自动驾驶方面经验很丰富。我们要求很多，但我想讲三个主要的。第一，技术伙伴得已经具备 L4 能力。这听起来奇怪，因为每家 OEM 都说「我们当然准备好了」，但我们想看到他们已经在别的国家成功部署过。</p></div></div>
+<h2 id="s9">九、招标三大硬指标与一家中国赢家</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>Swiss Transit Lab 支持招标；要求很多，核心三条</li><li>① 已具备 L4 能力并在他国成功部署（只有两年时间，没空帮供应商从零做到）</li><li>② 能跑 30km/h（机场限速）——否则被不断超车、成为安全障碍、失去用户接受度</li><li>③ ADS 能在地理围栏内「动态」绕障/借道，而非遇障即停——线路要穿过忙碌维修区</li><li>文远知行（WeRide）赢标；数据须在瑞士匿名化后才可回中国做分析训练，符合 GDPR</li></ul></div>
+<div class="seg" id="seg-26"><span class="ts">[09:18 – 09:42]</span><div class="seg-body">
+<p class="en">So this is why exchanges make sense. But at the end, every airport also has to implement this new technology for itself. That explains the why. And I want to get now more into How and you needed also a technology partner for that and you picked one from China. So maybe let&#x27;s go into that choice. So you ran the tender with the Swiss transit labs. So what were the must have criteria and also what made WeRide stand out?</p>
+<p class="zh">我们知道只有两年时间，没工夫帮他们实现 L4。需要的是已经具备能力、且在别处成功展示过 L4 的。第二个要求：车能跑到每小时 30 公里——这是机场限速。这里每个人都很忙，运东西、旅客、货运、行李，都要从 A 送到 B。</p></div></div>
+<div class="seg" id="seg-27"><span class="ts">[09:42 – 10:04]</span><div class="seg-body">
+<p class="en">Yeah. So the Swiss transit lab supported us in the tender process. They had a lot of experience with autonomous vehicles. And we had a lot of requirements, but I like to talk about the three main ones. The first one was the technology partner needs to be level four ready. This may sound weird because every OEM says, yes, we are obviously ready, but</p>
+<p class="zh">如果一辆车比别人慢 5 到 10 公里每小时，你就会看到不停超车。在机坪上被超车意味着它是障碍，而障碍是安全关键问题。我们不想看到任何超车，也得不到其他机场用户的认可。所以我们真需要一辆能融入人工车流、不挡路的车。</p></div></div>
+<div class="seg" id="seg-28"><span class="ts">[10:04 – 10:29]</span><div class="seg-body">
+<p class="en">we wanted to see that they have already deployed the vehicles successfully in other countries. We knew we only have two years time, so we didn&#x27;t have the time to help them achieve level four. We needed someone that was already capable and has showcased this level four capability successfully somewhere else. The second requirement was that the vehicles need to drive 30 kilometers per hour.</p>
+<p class="zh">这是第二项大要求。第三项可能是最难的一项：我们要一套能在地理围栏内动态行驶的 ADS。项目一开始我们就发现，供应商分两类：一类只能沿既定路径走，路上有东西挡着就停。</p></div></div>
+<div class="seg" id="seg-29"><span class="ts">[10:30 – 10:52]</span><div class="seg-body">
+<p class="en">This is the speed limit that we have at the airport. And everybody is very busy here when it comes to bringing stuff, passengers, freight, luggage. It all needs to be transported from A to B. And if you have a vehicle that is driving five, 10 kilometers per hour slower than the rest, you see overtaking all the time.</p>
+<p class="zh">另一类能动态超车、绕过障碍，比如开到对向车道。我们选的线路相当有挑战：穿过维修区，那里全是卡车、卸货、叉车，你能想到的都有。所以我们需要一辆能完全自己处理这条线路、不会每 10 米就因挡路停下的车。这三项就是项目之初我们在找的条件。</p></div></div>
+<div class="seg" id="seg-30"><span class="ts">[10:52 – 11:13]</span><div class="seg-body">
+<p class="en">So people are trying to pass you an obstacle on the airfield. And if you&#x27;re an obstacle, it&#x27;s safety critical. So every overtaking maneuver is not really what we want to see. And also you don&#x27;t have the acceptance of other airport users. So we really want to have a vehicle that can join the flow of other manual driven vehicles and not block it.</p>
+<p class="zh">文远知行赢了招标，确实能满足这三项。我还想数据安全也是一项要求。放心选他们之前，你们要看到什么？文远知行必须证明，采集的所有数据在瑞士完成匿名化，之后才能送往中国做后续分析和模型训练。</p></div></div>
+<div class="seg" id="seg-31"><span class="ts">[11:13 – 11:33]</span><div class="seg-body">
+<p class="en">So that was the second big requirement. And the third one, which is probably one of the most challenging one, is we wanted an ADS that is capable of dynamically driving within the geofence. So what we learned from the beginning of the project is there are two types of providers, the ones that can follow a path on the road.</p>
+<p class="zh">他们证明做到了，并遵守所有 GDPR 规则，这项要求也满足。再聊聊日常运作：日常谁做什么？角色怎么在文远知行、可能还有 Swiss Transit Lab（若仍有角色）、Swissport、dnata 和机场之间分？</p></div></div>
+<div class="seg" id="seg-32"><span class="ts">[11:34 – 11:57]</span><div class="seg-body">
+<p class="en">And if there&#x27;s something in the way of this path, the vehicle just stops. And there are actually providers that are capable of dynamically overtaking and passing obstacles if they are in the way. So they also drive in the opposite lane, for example. And the route that we have chosen is quite challenging. We are driving through the maintenance area with lots of trucks and unloading and forklifts and whatever you see there.</p>
+<p class="zh">Swiss Transit Lab 只在招标阶段支持我们，现在已不参与项目。日常是：我们机场放车，Swissport 和 dnata 提供操作员和安全员。之前的安全员——并非所有远程操作员——但项目团队来自苏黎世机场本身，由 Swissport 和 dnata 支持。瑞士谁给机场场地的无人驾驶车发许可？你们这过程什么样？</p></div></div>
+<div class="seg" id="seg-33"><span class="ts">[11:58 – 12:19]</span><div class="seg-body">
+<p class="en">So we needed a vehicle that is capable of handling this route completely by itself and which would not stop every 10 meters because something is blocking its way. So these three big requirements were something that we were looking for at the start of the project. And WeRide was the winner of the tender process, actually being capable of</p>
+<p class="zh">这是个很大的流程。我们花了一年半才走完，以实现 L4。最终发放许可的是联邦民航局 FOCA。他们基于网络安全、风险、职业健康等多领域评估做决定，最终是他们给了 L4 运行的批准。</p></div></div>
+<h2 id="s10">十、数据安全与日常分工</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>Swiss Transit Lab 招标后退出；机场放车，Swissport/dnata 提供操作员与安全员</li><li>数据要求：瑞士境内匿名化 → 回中国做后分析和模型训练，遵守 GDPR</li></ul></div>
+<div class="seg" id="seg-34"><span class="ts">[12:19 – 12:41]</span><div class="seg-body">
+<p class="en">fulfilling all of these three requirements. And I think data protection was also an requirement. And what did you need to see from WeRide there before you felt comfortable choosing? So WeRide had to show that all data that they collect is anonymized in Switzerland. And then after anonymization, it can go to China for post-analytics and model training.</p>
+<p class="zh">你还提到选了一条相当难的线路。线路是怎么选的？有没有刻意排除什么？选线确实很有挑战，要为这种测试挑一条「完美」线路并不容易。有人问我们，为什么不去机坪尽头找块偏僻地方，弄一段 200 米的路来展示技术可行？</p></div></div>
+<div class="seg" id="seg-35"><span class="ts">[12:41 – 13:02]</span><div class="seg-body">
+<p class="en">And they showed that this is the case and they follow all GDPR rules. And so this requirement was also fulfilled. Let&#x27;s also talk about how this looks like on a normal day, so to speak. So who does what on a normal day? How are the roads split between WeRide and maybe also the Swiss Transit Lab, if they have still a role, the Swissport and crewmen, curtas and the airport?</p>
+<p class="zh">我们说不是那么回事。如果只在停车场验证，你看不到现实中的挑战。所以我们选了一条如前所述、本来就在用的员工运输线——从机场西端跑到东端，穿过繁忙道路，还要过 T 字路口、经过飞机机位，再穿过如前所述很忙的维修区。</p></div></div>
+<div class="seg" id="seg-36"><span class="ts">[13:03 – 13:23]</span><div class="seg-body">
+<p class="en">So yeah, the Swiss Transit Lab only supported us for the tender process. So they&#x27;re no longer part of this project. Yeah, a standard day is we as the airport, we release the vehicles and the Swissport and dnata are the ones providing the operators and the safety drivers. So previously the safety drivers, not all the remote operators,</p>
+<p class="zh">我们甚至有一段路限速 60 公里每小时，有车从旁边呼啸而过。它什么挑战都有，但只有这样，才能证明技术总体可行，而不是只在极有限、简单的场景里成立。这也给了我们信心：这技术在别处也能跑通。</p></div></div>
+<h2 id="s11">十一、瑞士谁来批准无人驾驶车</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>审批流程耗时一年半，最终机构是联邦民航局 FOCA</li><li>依据网络安全、风险、职业健康等多领域评估，最终给 L4 运行许可</li></ul></div>
+<div class="seg" id="seg-37"><span class="ts">[13:24 – 13:48]</span><div class="seg-body">
+<p class="en">but the project team is from Zurich Airport itself, supported by Swissport and dnata. Who gives the approval for a driverless vehicle on airport grounds in Switzerland? So what did that process look like for you? So that&#x27;s a huge process. And that&#x27;s the process that took us one and a half years to go through in order to achieve level four. And the final entity to give approval is the Federal Office of Civil Aviation, FOCA.</p>
+<p class="zh">我们刻意排除的是穿越滑行道——道路要横穿飞机行进路径——以及不驶上飞机机位。未来这两项都需要：不穿滑行道、不进机位，机场的大多数商业场景都不成立。但考虑到这会让实现、以及法规和审批难度都更高，我们暂时排除，聚焦纯运行道路。</p></div></div>
+<div class="seg" id="seg-38"><span class="ts">[13:48 – 14:09]</span><div class="seg-body">
+<p class="en">And they based their decision on multiple assessments in the domains of cybersecurity, risk, occupational health and so on. And they were the ones at the end to give the final approval for level four operations. And you also mentioned already that you chose a quite difficult route. So how did you choose the route?</p>
+<p class="zh">试点 2025 年 3 月启动，当时方向盘后还有安全员，现在车上没人了。也许我们一步步走过这段路：从 2025 年 3 月到 2026 年 9 月，每道关卡是什么、过每关要满足什么？好的。首先收到车，大概两三周里我们在机坪这条线上人工驾驶，采数据、采高精地图等等。</p></div></div>
+<h2 id="s12">十二、选一条「难线路」，刻意排除什么</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>拒绝在偏远 200 米直道/停车场「表演」——那看不到真实挑战</li><li>选现有员工运输线：西→东，穿繁忙道路、T 字路口、机位、维修区，甚至 60km/h 路段</li><li>刻意排除：穿越滑行道、驶入机位——监管与审批难度过高，先聚焦纯运行道路</li></ul></div>
+<div class="seg" id="seg-39"><span class="ts">[14:09 – 14:29]</span><div class="seg-body">
+<p class="en">So what was something that you want to deliberately leave out and what wanted you to see how you expanded the process, how you chose the route? Yeah, that was actually quite a challenging process because it&#x27;s not that easy to select the perfect route for such a test. And we were asked, why don&#x27;t we just go to the end of the airfield, somewhere very remote, where we get a 200 meter stretch of road</p>
+<p class="zh">三周后，有人告诉我们：好了，现在可以开自动模式了。巴士突然自己跑起来了。这让我特别意外，没想到这么快。巴士自己在路线上跑，方向盘后还坐着安全员。</p></div></div>
+<div class="seg" id="seg-40"><span class="ts">[14:29 – 14:50]</span><div class="seg-body">
+<p class="en">and we can showcase that the technology is working. But we said this is not how it works. If you prove it on a parking lot, you don&#x27;t really see the challenges that happen in reality. So we have chosen a route which, as I said before, is currently already used for employee transportation. It goes from the west to the east end of the airport.</p>
+<p class="zh">然后又花了 14 个月才实现下一个大台阶，让我真切体会到 L4 相比 L3 的复杂度。现在我看到别的项目车辆在跑 L3，就清楚：几周就能做到；但真正拿掉安全员、真正空车运行，才是最难、要攻克的挑战。</p></div></div>
+<div class="seg" id="seg-41"><span class="ts">[14:50 – 15:14]</span><div class="seg-body">
+<p class="en">It passes very busy roads. Also, the bus has to cross T junctions and pass aircraft stands and then go through the maintenance area, which is very busy, as I said before. And we are even driving on a stretch of road where the speed limit is 60 kilometers per hour. So we have vehicles passing us. So it has all kinds of challenges, but only this way we were able to show</p>
+<p class="zh">中间有几个里程碑。最初方向盘后有安全员。下一步是在驾驶舱再加一个人——巴士由远程驾驶舱支持，同时方向盘后仍有安全员。这时我们培训远程操作员，看驾驶舱运作得多好。</p></div></div>
+<div class="seg" id="seg-42"><span class="ts">[15:14 – 15:36]</span><div class="seg-body">
+<p class="en">that the technology is working in general and not just for a very, very limited and easy case. And this also gives us now the confidence that this technology is also going to work somewhere else. What we deliberately left out of the test was crossing taxiways. So this is a road needs to cross the path of an aircraft.</p>
+<p class="zh">再下一步，把安全员挪到巴士后部，变成「后排操作员」。车上仍有两个人在操作：一个在驾驶舱，一个在车内后排。直到那之后，我们才真正能把车内的人完全拿掉。</p></div></div>
+<div class="seg" id="seg-43"><span class="ts">[15:36 – 15:57]</span><div class="seg-body">
+<p class="en">And we are not driving on aircraft stands. It will be necessary in the future without the crossing of taxways and without driving on aircraft stands. Most business cases at the airport do not make any sense. But since this would have been even more challenging to achieve, also from a regulation and from an approval point of view, we left this out for now and focused on purely operational roads.</p>
+<p class="zh">现在巴士完全由远程驾驶舱监控，车内无人。特别有意思。我想放大其中一个环节，好奇你的体验：你提到安全员先从驾驶座挪到后排，然后才离开巴士。为什么设这个中间步骤？它教会了你们什么？</p></div></div>
+<h2 id="s13">十三、从安全员到空车：18 个月的台阶</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>2025/03 起步：先人工驾驶两三周采数据和 HD 地图，随后切 L3（安全员在方向盘后）</li><li>再花 14 个月才到 L4——L3 几周可达，真正移除安全员是最难的一关</li><li>中间步骤：远程驾驶舱加一人 → 安全员移到后排 → 完全移除车内人员，全程远程监控</li></ul></div>
+<div class="seg" id="seg-44"><span class="ts">[15:57 – 16:20]</span><div class="seg-body">
+<p class="en">And this pilot started in March 2025 with a safety driver behind the wheel. Now nobody is on board. And maybe we can walk through that path step by step. So could you take us through the stages from from March 2025 to September 2026? So what were the gates and also what had to be true to pass each one? Yes. So first we received the vehicles and for I think it was two or three weeks,</p>
+<p class="zh">主要是安全预防。我们知道后排的安全员只有一个选项：用紧急按钮把车停下。这算是通向完整 L4 前的一步。我想这也是文远知行提的要求：要跑够一定里程，期间车内人员零干预，所有输入都来自远程驾驶舱，以证明车内的人确实不再需要。</p></div></div>
+<div class="seg" id="seg-45"><span class="ts">[16:20 – 16:42]</span><div class="seg-body">
+<p class="en">we drove them manually on the airfield on the route to collect the data, to collect the HD map and so on. And after three weeks, we were told us, yes, you can now start auto mode. And the bus was suddenly driving by itself. So this was very surprising for me. I didn&#x27;t expect it to go that quickly. So the bus was driving on the route by itself</p>
+<p class="zh">我想我们本也可以让那人坐前排做同样的事，但从视觉上、从感受上……你知道，这人只是在那儿，唯一作用是停车：没方向盘、没刹车，什么都没有。这辆车已跑了 5 万多公里。那你们凭什么判断自己已准备好进 L4？</p></div></div>
+<div class="seg" id="seg-46"><span class="ts">[16:42 – 17:05]</span><div class="seg-body">
+<p class="en">with the safety driver behind the steering wheel. Then it actually took us 14 more months to achieve the next big step, which really shows me the complexity of level four compared to level three. So now if I see another project where vehicles are driving in level three, I know exactly this can be achieved within a couple of weeks while really removing the safety driver and really driving completely empty.</p>
+<p class="zh">是具体数字，还是主观判断？或者像你说的，展示「无需人工干预」？你们衡量的数字是什么？这里我们就很依赖文远知行的要求。文远知行告诉我们每种自动化模式需要多少里程——比如带安全员加后排操作员等——以观察一定里程内需要多少次关键接管。</p></div></div>
+<div class="seg" id="seg-47"><span class="ts">[17:05 – 17:28]</span><div class="seg-body">
+<p class="en">This is the hardest challenge or this is the biggest challenge that needs to be overcome. And we had some milestones in the middle. So we had the safety driver behind the steering wheel. Next step was actually adding an additional person into the cockpit. So the bus was supported by the remote cockpit while a safety driver was still behind the steering wheel. This is when we trained our remote operators,</p>
+<p class="zh">这也是数字这么高的原因：要采集大量里程，才有统计置信度说「关键接管或关键事故概率非常低」。除了必须跑的里程，我们自己还做功能测试。最初想了大概 30 项，现在收敛到 15 项左右。</p></div></div>
+<div class="seg" id="seg-48"><span class="ts">[17:28 – 17:50]</span><div class="seg-body">
+<p class="en">when we saw how well the cockpit works. Then in the next step, we put the safety driver on the rear of the bus. So we made them a rear seat operator. So the bus still had two people to be operated with. So we had a person in the cockpit and we had a person inside the bus on the rear seat. And then only after that, we were actually able to remove the person</p>
+<p class="zh">我们说这些是边缘场景——哪怕跑 1.5 万公里，发生概率也极低。所以我们在非常安全的环境里测这些场景，看巴士能否正确反应。里程带来的统计置信度，加上成功的功能测试，两者结合，最终给了我们切到 L4 的信心。特别有意思。</p></div></div>
+<h2 id="s14">十四、为什么安全员要先「挪到后排」</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>安全预防措施：后排人员唯一作用是紧急按钮停车——无方向盘、无刹车</li><li>也是文远知行要求：跑够里程、车内零干预、全部输入来自远程舱，证明车内人不再必要</li><li>巴士已累计跑了 5 万多公里</li></ul></div>
+<div class="seg" id="seg-49"><span class="ts">[17:50 – 18:11]</span><div class="seg-body">
+<p class="en">inside the bus completely. And now the bus is completely supervised from the remote cockpit with no one inside. It&#x27;s super interesting. And I want to zoom in on one specific step because I&#x27;m curious about your experience with that. So you mentioned that the safety driver first moved from the front seat to the back seat before leaving the bus. So why that middle step? So what did that teach you?</p>
+<p class="zh">你脑子里有没有某个具体例子，是测过的稀有边缘场景？当然。最重要的是公共道路也会有的那种：有人突然跳到车前怎么办——你不会想等它真发生，也不想拿真人来测。我们搭了整套装置，把假人拉进车道，用不同车速、不同距离反复测。</p></div></div>
+<div class="seg" id="seg-50"><span class="ts">[18:11 – 18:34]</span><div class="seg-body">
+<p class="en">It&#x27;s mostly a safety precaution. We knew that the safety operator or the safety person on the rear seat has only one option. And that option is to stop the bus via an emergency button. It&#x27;s kind of a prior step to fully level four. I think it&#x27;s also it was a requirement also from WeRide. We need to drive a certain amount of miles without any interference</p>
+<p class="zh">车能否及时安全停下？我们还把测量和人类司机的反应做对比，因为人也至少要一秒才意识到发生什么，然后还有一段刹车距离。这是三吨的车以每小时 30 公里行驶，停下总要一段距离。这项测试我们成功证明：巴士每次都看到假人进车道，每次都及时停下。</p></div></div>
+<div class="seg" id="seg-51"><span class="ts">[18:34 – 18:55]</span><div class="seg-body">
+<p class="en">from a person inside the vehicle. And all inputs were given from the remote cockpit to showcase that this person inside the vehicle is really not necessary anymore. I guess we could have also let the person sit in the front seat and do the same job, but it&#x27;s just from a visual perspective and also from a feeling perspective. You know, this person is only there and has only one option to stop the bus.</p>
+<p class="zh">第二个测试很有机场特色：机场场面上有优先车辆，有时会挡路，这和公共道路很不同，比如飞机牵引车。这些车都得被识别，巴士得让行、给优先权。我们用消防车、警车、救护车来测，这些车都是文远知行提供的。</p></div></div>
+<h2 id="s15">十五、里程、功能测试与 L4 判定</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>高度依赖文远知行要求：每种模式需跑够里程，统计关键接管次数</li><li>里程要高才有统计置信度，把「关键接管/事故概率极低」坐实</li><li>自做功能测试：初始约 30 项收敛到约 15 项边缘场景，在安全环境验证；统计+测试共同支撑切换 L4</li></ul></div>
+<div class="seg" id="seg-52"><span class="ts">[18:56 – 19:16]</span><div class="seg-body">
+<p class="en">No steering wheel, no brakes, nothing. And I think this bus drove more than 50,000 kilometers already. So so what did you measure then to decide you were now ready for level four? Was it a specific number or a judgment call? Or was it like you mentioned that you showed? OK, there&#x27;s no intervention needed from a human.</p>
+<p class="zh">必须证明它们能被机器人巴士识别，且巴士在它们接近时反应正确。前面聊过一点远程驾驶舱，能再展开吗？现在里面坐几个人？在里面能做什么、不能做什么？目前只有两辆车、一个远程驾驶舱，因为这是个很小的创新项目。</p></div></div>
+<div class="seg" id="seg-53"><span class="ts">[19:16 – 19:38]</span><div class="seg-body">
+<p class="en">So what were the numbers that you measured? So here we strongly relied on WeRide requirements. WeRide told us how many miles are necessary in each automation mode. Right. But safety driver with rear seat operator and so on. In order to see how many critical takeovers were necessary within a certain amount of kilometers or miles driven.</p>
+<p class="zh">所以现在楼上一位操作员，监控机坪上一辆车。显然未来目标是一位操作员同时监控多辆在机坪上跑的车。这也是我们要努力的方向，才能成真正的商业案例。至于操作员能做什么——平板上有一堆选项：他们监控整辆车、整个行程。</p></div></div>
+<div class="seg" id="seg-54"><span class="ts">[19:38 – 19:59]</span><div class="seg-body">
+<p class="en">And this is also why this number is so high, because you need to collect a lot of miles to have a statistical confidence to say, yes, the likelihood of a critical takeover or critical incident is very low. Additional lead to these miles that we had to drive, we also did feature tests by ourselves.</p>
+<p class="zh">车需要帮助时会联系、会弹窗；操作员可以通过「提示」支援，比如「可以，允许你接管」「请靠边等一等」。操作员能选不同选项，但不许手动驾驶。起初我们还有手动驾驶，后来发现根本用不上。</p></div></div>
+<div class="seg" id="seg-55"><span class="ts">[19:59 – 20:19]</span><div class="seg-body">
+<p class="en">So we came up with I think it was 30 in the beginning. Now it&#x27;s we would use it to summer 15, 15 feature tests where we said, OK, these are edge cases, which even if you drive 15000 kilometers, the likelihood of these edge cases to happen are very, very low. So we tested these edge cases in a very secure environment</p>
+<p class="zh">手动驾驶不需要。只有操作员给出的提示，车辆在条件允许时执行。你还提到，之前的安全员现在在远程驾驶舱做监控员。他们对这转变反应如何？再培训包含什么？</p></div></div>
+<div class="seg" id="seg-56"><span class="ts">[20:20 – 20:40]</span><div class="seg-body">
+<p class="en">to see if the bus also reacting correctly in these situations. And this mixture between statistical confidence, how many kilometers we have been driving without any takeovers and these successful feature tests, this combination at the end gave us the confidence that we can switch to level four. That&#x27;s super interesting.</p>
+<p class="zh">培训是我们自己做的。之前有人过来把他们培训成安全员，后来又培训成远程操作员。现在我们有自己的培训师，算「培训培训师」计划。对他们挺有意思：一开始当安全员坐车里，手放在方向盘下方，看车自己完成一切，很有意思。</p></div></div>
+<h2 id="s16">十六、边缘场景：假人与消防车</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>公共道路场景：搭装置把假人拉进车道，测不同车速/距离下的安全停车，并与人类反应对比（三吨车 30km/h 有刹车距离）</li><li>机场特色场景：识别并让行优先车辆——牵引车、消防车、警车、救护车（由文远知行提供）</li></ul></div>
+<div class="seg" id="seg-57"><span class="ts">[20:40 – 21:01]</span><div class="seg-body">
+<p class="en">Do you have a specific example in mind of one of these rare edge cases that you tested? Absolutely. The most important ones are the ones that you will also have on public roads where you what happens if a person jumps in front of the vehicle and you don&#x27;t want to wait for this to happen. You also don&#x27;t want to test this with the humans. We actually built a set up where we had a full test set up</p>
+<p class="zh">而现在，我记得最初几次从驾驶舱远程操作这些车、车里没人时，他们相当紧张，因为新鲜。一个月后就习惯了，每天在做，很平常，成了专家。看他们和车互动真的很酷——他们成了某种「电脑专家」，坐在那儿用平板选提示、下指令。</p></div></div>
+<div class="seg" id="seg-58"><span class="ts">[21:01 – 21:22]</span><div class="seg-body">
+<p class="en">that pulled a dummy inside the road and we tested with different speeds of the vehicle, different distances. Does the vehicle come to a safe start on time? And we compared these measurements to human interventions, because also humans need a second in order to realize what&#x27;s happening. And then there&#x27;s a certain brake distance at the end.</p>
+<p class="zh">技能要求和项目最初、和人工驾驶时完全不同，挺吸引人。当然我们自己也在学：一个人到底能在驾驶舱坐多久？因为你全程盯屏幕，和真坐在车里很不一样。能做多久？要休息几次？我们得到一所大学支持，做了眼动追踪和测量，研究做多久要休息。有发现能分享吗？</p></div></div>
+<div class="seg" id="seg-59"><span class="ts">[21:22 – 21:46]</span><div class="seg-body">
+<p class="en">It&#x27;s three tons driving with 30 kilometers per hour. So it will have a certain distance until it stops. And yeah, so this was one test which we showed successfully that the bus always saw the dummy coming into the road and always stopped on time. And then the second test, which is very airport specific, is, for example, we have priority vehicles on the airfield that sometimes block the road,</p>
+<p class="zh">评估还在进行，我自己也好奇结果。目前文远知行的规则是操作 15 分钟、休息 10 分钟，我们照此执行。等结果出来，再看是否和数据吻合。你还谈到 L4 的接受度。员工成为乘客后反应如何？信任随时间变化吗，有跟踪吗？</p></div></div>
+<div class="seg" id="seg-60"><span class="ts">[21:46 – 22:08]</span><div class="seg-body">
+<p class="en">which is very different to public roads. We have pushback tractors. All of these vehicles need to be identified by the robot bus and the robot bus needs to yield and give priority to these vehicles. We tested this with fire trucks, police cars, ambulances. All of these vehicles were collected by WeRide. And yeah, we had to show that they can be recognized by the robot bus</p>
+<p class="zh">有，我们一直做调查。车里装了二维码，有一整段很好的数据，能看到人们在不同阶段的感受：有安全员坐在方向盘后、有后排操作员时；以及现在车里没人、数据还在分析时。目前能说的是信任度相当高。人们每天都在用车。</p></div></div>
+<h2 id="s17">十七、远程驾驶舱内部</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>当前两辆车、一个远程驾驶舱，一名操作员监控一辆车；目标是一人监控多辆</li><li>操作员在平板上给「提示」（如允许接管、靠边等待），不允许手动驾驶——初期有此功能后发现根本用不上</li><li>车辆在条件允许时执行提示</li></ul></div>
+<div class="seg" id="seg-61"><span class="ts">[22:08 – 22:28]</span><div class="seg-body">
+<p class="en">and that the robot bus reacts correctly when these vehicles approach. We also talked a bit about the remote cockpit already. Can you go into more detail there? So how many people sit there currently? Also, what can they do from the remote cockpit? What can they not do? Currently, we only have two vehicles and one remote cockpit because we have very small projects and innovation projects.</p>
+<p class="zh">而且人们适应新技术的速度之快令人惊讶。我记得最初用这车跑这条线还在 L3，它长得和寻常车很不一样，大家都掏手机拍我们，持续了两周。之后我们被当成机坪上一辆「长得有点搞笑」的普通车。L4 现在也在重演：一开始人们很惊讶，真的往车里看——</p></div></div>
+<div class="seg" id="seg-62"><span class="ts">[22:29 – 22:52]</span><div class="seg-body">
+<p class="en">And so currently, there&#x27;s one operator upstairs who is supervising one vehicle on the airfield. And obviously, in the future, the goal is that this one operator will actually supervise multiple vehicles driving on the airfield. And this is obviously something that we need to work on to also achieve this in the future to become a real business case. For what the operator can do, they have options on a tablet.</p>
+<p class="zh">「真跑起来了？里面真的没人？」一两个月后就习以为常了。上车的人也不再拍，都在低头刷手机。人适应新技术之快、在车里感到多安全，真的很有意思。我觉得这和你读到的那些 robotaxi 体验报告一样：头 15 分钟像魔法——这东西怎么能自己开？</p></div></div>
+<div class="seg" id="seg-63"><span class="ts">[22:52 – 23:13]</span><div class="seg-body">
+<p class="en">So they supervise the entire vehicle, the journey. The vehicle is contacting or the window is popping up when the vehicle needs support. And then the operator can support the vehicle by giving hints. Yes, you&#x27;re allowed to take over, please wait on the side of the road. There are different options that the operators can select from, but they&#x27;re not allowed to do manual driving. In the beginning, we still had this, but we see it&#x27;s not even necessary.</p>
+<p class="zh">然后就回到手机上，享受平稳旅程。太好了。我们往前看吧。你提到试点计划跑到今年年底，最大的问题是接下来怎样。与伙伴的续期正在评估中。什么会让你延长试点，又什么会让你停掉？</p></div></div>
+<h2 id="s18">十八、从安全员到远程操作员</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>原安全员经培训转型为远程监控员，从外部培训到自建「培训培训师」体系</li><li>首次远程操作无人车时很紧张，一个月后成日常、成专家，技能从「司机」变成「电脑操作员」</li><li>眼动追踪研究在评估连续值守时长；现行规则：操作 15 分钟、休息 10 分钟</li></ul></div>
+<div class="seg" id="seg-64"><span class="ts">[23:13 – 23:35]</span><div class="seg-body">
+<p class="en">So manual driving is not necessary. We only have hints that the operator can give. And the vehicle is executing these hints if it&#x27;s fit to do. And you also mentioned that the former safety drivers now work in the remote cockpit as supervisors. So how did they react to that change? And also what did the retraining involve?</p>
+<p class="zh">这个项目目标是实现 L4，已经实现了。现在目标是把机会给我们的合作伙伴，让他们将来也能测。我们和文远知行的项目怎么走，仍在讨论。那下一阶段试点——穿越滑行道、靠近其他设备运行——会是你们追求的吗？</p></div></div>
+<div class="seg" id="seg-65"><span class="ts">[23:35 – 23:54]</span><div class="seg-body">
+<p class="en">So we were doing the training. They had people coming over to train them as safety drivers and later train them as remote operators. Now we even have our own trainers. So we had some kind of train the trainer program. And yeah, for them, it was quite interesting. I mean, first, it was very interesting to to sit as a safety driver inside the vehicle and just have your hands below the steering wheel</p>
+<p class="zh">绝对。这就是我说的「目标是否都达成」。是的，我们实现了 L4，但我要坦白：我们是在一条非常具体的线路上实现 L4，这条线路并不代表整个机场。如前所述，很多机位需要……你得先开到机位，而要到位就得穿滑行道。</p></div></div>
+<div class="seg" id="seg-66"><span class="ts">[23:54 – 24:16]</span><div class="seg-body">
+<p class="en">and see how the vehicle is doing everything by itself. And now, I mean, I remember the first times we were actually operating these vehicles from the cockpit without anybody inside. They were quite nervous and it was new to them. Now, after one month, they&#x27;re used to it. It&#x27;s something very normal. They&#x27;re doing it every day. They&#x27;re experts. And it&#x27;s really cool to see how they interact with the vehicle.</p>
+<p class="zh">所以若真要宣称具备整个机坪的 L4 能力，还需要更多时间。为实现这点，我们已在做：既然在机场南边这条线实现了 L4，现已新增第二条线，目前仍在 L3 测试，通往中部航站楼，途中要穿隧道。</p></div></div>
+<div class="seg" id="seg-67"><span class="ts">[24:16 – 24:38]</span><div class="seg-body">
+<p class="en">They become some kind of computer experts. They are sitting there with a tablet, selecting hints, giving commands. It&#x27;s quite fascinating how the skill set is now very different to what was expected in the beginning or what was needed in the beginning for manual driving. Yeah, but obviously, we are also learning, right? How long can you actually sit in the cockpit? Because you&#x27;re focusing on a screen for the entire time.</p>
+<p class="zh">我们在测这项技术地下运行的表现——约 1.7 公里没有 GNSS 信号。我只能说，跑得完美。所以我们或许也能展示这方面的能力。就这样一步步给项目加复杂度。还有更多事要做，我们将来看怎么实现。</p></div></div>
+<div class="seg" id="seg-68"><span class="ts">[24:38 – 25:01]</span><div class="seg-body">
+<p class="en">Very different to actually sitting in a vehicle. So how long can you do this job? How many breaks do you need? And we had support from a university that tested the eye tracking and measurements on how how long can you actually do this job before you need a break. And do you also have some findings that you can share already? So how long you can do that without the evaluation is still ongoing.</p>
+<p class="zh">很好。最后请你做个预测：2030 年苏黎世机场会有多少辆自动驾驶车？这是个难题，很大程度上取决于法规，因为机会明摆着：每天有大量要把东西从 A 送到 B 的工作，让一切顺畅运转。</p></div></div>
+<div class="seg" id="seg-69"><span class="ts">[25:01 – 25:23]</span><div class="seg-body">
+<p class="en">I&#x27;m curious myself to see what the result is. Currently, WeRide&#x27;s rule is 15 minutes of operating and then 10 minutes break. We are now sticking to this rule. And then once we have the results, we see does this actually fit on what we see from the data. And you also already talk a bit about the acceptance part of Level 4 autonomy.</p>
+<p class="zh">像中国香港、新加坡那样，机场已有车辆达到 L4 运营状态，每天大约跑 40 到 80 辆。但要做到需要审批。欧洲审批总体更严，我无法预测有多容易拿到。不过我希望 2030 年能有 10 到 15 辆。看我这估计准不准吧。</p></div></div>
+<h2 id="s19">十九、员工接受度：两周就从「围拍」到习惯</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>车内二维码持续调查，数据显示信任度高，员工每天使用</li><li>L3 阶段因外形特殊被拿手机拍了两周，之后被视为「机坪上一辆有趣的车」</li><li>L4 空车初期也有人探头看「真没人？」，一两个月后无人拍摄、各刷手机——人适应技术极快</li></ul></div>
+<div class="seg" id="seg-70"><span class="ts">[25:23 – 25:45]</span><div class="seg-body">
+<p class="en">And how did your employees react when they became riders? So did their trust change over time or did you track them somehow? Yes, we did surveys all the time. So we had QR codes installed inside the bus. So we have a very good history of data showing how people feel when they ride the bus, when there&#x27;s a safety person,</p>
+<p class="zh">好，我们记在记分卡上。Raphaël，非常感谢今天抽时间，这是场很有见地的对话，带来很多来自苏黎世机场的洞见。特别期待事情怎么演进，也期待第二条线路后续发展。以后有更多进展欢迎再来。再次感谢，再见。</p></div></div>
+<div class="seg" id="seg-71"><span class="ts">[25:45 – 26:05]</span><div class="seg-body">
+<p class="en">you&#x27;re on the steering wheel and there&#x27;s a rear seat operator. And now when there&#x27;s nobody inside and we are still analyzing the data. But from what I can say now is the trust is quite large. We see people now using the bus every day. And it&#x27;s actually surprising how quickly you adapt to this new technology. I remember the first times we were driving with this vehicle on this route,</p>
+<p class="zh">非常感谢，祝你有美好的一天，再见。</p></div></div>
+<div class="seg" id="seg-72"><span class="ts">[26:06 – 26:26]</span><div class="seg-body">
+<p class="en">still in Level 3, they look very different from usual vehicles. So everybody was pulling out their cell phones, recording us. This took two weeks. And then we were accepted as just another vehicle on the airfield that looks funny. So and the same is now happening with Level 4. In the beginning, people were actually quite surprised and really looking inside the bus.</p>
+<p class="zh">仍在 L3 时，它看着与普通车辆很不一样，所有人都掏手机拍我们，这持续了两周。之后我们被接受为机坪上一辆「长得有点搞笑」的普通车。L4 现在也在重演：一开始人们很惊讶，真的往车里看——</p></div></div>
+<div class="seg" id="seg-73"><span class="ts">[26:26 – 26:48]</span><div class="seg-body">
+<p class="en">Is it really happening? Is there nobody inside? And now, after a month or two, it&#x27;s normal. They&#x27;re used to it. Also, people entering the bus, nobody&#x27;s filming anymore. They&#x27;re all hanging on their phones. It&#x27;s quite interesting to see how quickly humans adapt to new technologies and how safe they now feel inside the vehicle. Yeah, I think this is something that you also always hear</p>
+<p class="zh">「真跑起来了？里面真的没人？」一两个月后就正常了，习惯了。上车的人也不再拍，都在低头刷手机。人适应新技术之快、在车里感到多安全，真的很有意思。我觉得这也正是你读 robotaxi 体验或报告时常听到的：</p></div></div>
+<h2 id="s20">二十、试点之后：滑行道、机位与无 GNSS 隧道</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>试点原定年底结束，续期与伙伴在评估；与文远知行后续仍在讨论</li><li>坦承：只是在「非常具体的线路」上实现 L4，不代表整个机场；要全机坪 L4 需更多时间</li><li>已加第二条 L3 线路通往中部航站楼，穿越 1.7 公里无 GNSS 信号隧道，表现「完美」</li></ul></div>
+<div class="seg" id="seg-74"><span class="ts">[26:48 – 27:11]</span><div class="seg-body">
+<p class="en">when you read some kind of robot taxi experience or reports so that the first, I don&#x27;t know, 15 minutes are like magic. So how can this thing drive by itself? And then afterwards, just going back to the phone and enjoy the smooth ride. So it&#x27;s really great. Maybe now let&#x27;s let&#x27;s look ahead. So you also mentioned already that the pilot is scheduled to run until the end of this year. So the big question is also what comes next.</p>
+<p class="zh">头 15 分钟像魔法——这东西怎么能自己开？然后就回到手机上，享受平稳旅程。真的很棒。我们往前看吧。你前面提到试点计划跑到今年年底，那最大的问题是接下来会怎样。</p></div></div>
+<div class="seg" id="seg-75"><span class="ts">[27:11 – 27:34]</span><div class="seg-body">
+<p class="en">A continuation is under review with your partners. So what make you extend the pilot and also what would make you maybe stop it? The goal of this project was to achieve level four. This has been achieved. And the goal is now to give our partners the opportunity to also test this in the future. How it goes on with our project with WeRide. This is still under discussion.</p>
+<p class="zh">与合作伙伴的续期正在评估中。什么会让你延长试点，又什么会让你停掉？这个项目的目标是实现 L4，已经实现了。现在的目标是把机会给我们的合作伙伴，让他们将来也能测。我们和文远知行的项目后续怎么走，仍在讨论中。</p></div></div>
+<div class="seg" id="seg-76"><span class="ts">[27:34 – 27:55]</span><div class="seg-body">
+<p class="en">And would a pilot with the next level be something that you look for? You mentioned like crossing the taxiways or going next to the other equipment. Absolutely. This is what I said with have all goals been achieved. And yes, we have achieved level four, but I will be very honest. We have achieved level four on a very specific route. And this route is not representative for the entire airport.</p>
+<p class="zh">那下一阶段、更高等级的试点——穿越滑行道、靠近其他设备运行——会是你们想追求的吗？绝对。这就是我说的「目标是否都达成」。是的，我们实现了 L4，但我要很坦白：</p></div></div>
+<div class="seg" id="seg-77"><span class="ts">[27:56 – 28:19]</span><div class="seg-body">
+<p class="en">As I said before, many aircraft stands needs. You need to drive an aircraft stands first of all. And in order to get to these aircraft stands, you need to cross taxiways. So if we really want to claim level four capability on the entire airfield, we need more time. And in order to achieve this, what we are already testing now, since we have achieved level four on this route in the south of the airport,</p>
+<p class="zh">我们是在一条非常具体的线路上实现 L4，这条线路并不代表整个机场。如前所述，很多机位需要……你得先开到机位，而要到位就得穿滑行道。所以若真要宣称具备整个机坪的 L4 能力，还需要更多时间。为实现这点，我们现在已经在做——既然在机场南边这条线实现了 L4，</p></div></div>
+<div class="seg" id="seg-78"><span class="ts">[28:20 – 28:42]</span><div class="seg-body">
+<p class="en">we have now added a second route, which we are also testing currently still in level three, which is going to our midfield terminal. We are driving through a tunnel. So we are currently testing how well is this technology working when you drive for I think it was one point seven kilometers underground with no GNSS signal. I can just say it works perfectly. So we might also showcase their capability in this domain.</p>
+<p class="zh">我们现已新增第二条线，目前仍在 L3 测试，通往中部航站楼，途中要穿隧道。我们在测这项技术地下运行的表现——大概 1.7 公里没有 GNSS 信号。我只能说，它跑得完美。所以我们或许也能展示这方面的能力。</p></div></div>
+<h2 id="s21">二十一、2030 年会有多少辆自动驾驶车</h2>
+<div class="secnotecard"><div class="secnote-title">📌 章节要点</div><ul><li>机会明确（大量 A→B 运输需求），关键变量是法规审批</li><li>对标中国香港、新加坡：机场已有 L4 运营车辆，每天 40–80 辆</li><li>欧洲审批更严；嘉宾预测 2030 年苏黎世机场约 10–15 辆，并已记入节目「记分卡」</li></ul></div>
+<div class="seg" id="seg-79"><span class="ts">[28:43 – 29:06]</span><div class="seg-body">
+<p class="en">And this way, we step by step add new complexity to the project. And I guess there&#x27;s still more to do, which we will see how we can achieve this in the future. Sounds good. And maybe now to close one prediction from your end. So what do you think? How many autonomous vehicles do you expect at the Zurich airport in 2030? So for years, it&#x27;s a hard question.</p>
+<p class="zh">就这样一步步给项目增加复杂度。还有更多事要做，我们将来看怎么实现。听起来很好。最后请你做个预测：2030 年苏黎世机场会有多少辆自动驾驶车？这个问题很难。</p></div></div>
+<div class="seg" id="seg-80"><span class="ts">[29:06 – 29:27]</span><div class="seg-body">
+<p class="en">It depends so much on regulations, because at the end, the opportunity is there, right? We have so many jobs every day that need to bring stuff from A to B. So everything runs smoothly. We actually have vehicles running on the airfield like in Hong Kong or Singapore, where they have achieved operational status of level four. And they have, I think, 40 to 80 vehicles running every day.</p>
+<p class="zh">它太取决于法规了，因为机会是明摆着的：我们每天有大量要把东西从 A 送到 B 的工作，让一切顺畅运转。像中国香港、新加坡那样，机场已有车辆达到 L4 运营状态，每天大约跑 40 到 80 辆。</p></div></div>
+<div class="seg" id="seg-81"><span class="ts">[29:28 – 29:49]</span><div class="seg-body">
+<p class="en">But in order for that, we need approvals. And this is something obviously that I cannot predict how easy we will achieve this in Europe, which is in general more strict when it comes to the approval process. But I hope maybe 10 to 15 vehicles by 2030. Let&#x27;s see if I&#x27;m correct about this estimate. Sounds good. We will keep this in our scorecard.</p>
+<p class="zh">但要做到那样，我们需要审批。这一点我显然无法预测——欧洲在审批流程上总体更严，我不知道会有多容易拿到。不过我希望 2030 年能有 10 到 15 辆。看我这估计准不准吧。听起来很好，我们记在记分卡上。</p></div></div>
+<div class="seg" id="seg-82"><span class="ts">[29:49 – 30:09]</span><div class="seg-body">
+<p class="en">So, yeah, Raphaël, thank you so much for taking the time today. It was a really, really insightful conversation with all those insights from Zurich airport. Really looking forward to how this evolves and also how the second route evolves over time. And if you have some more on that, maybe in the future. So thank you again so much for your time. And, yeah, see you soon.</p>
+<p class="zh">那样的话，Raphaël，非常感谢今天抽时间。这是一场非常有见地的对话，带来了很多来自苏黎世机场的洞见。特别期待事情怎么演进，也期待第二条线路后续如何发展。以后有更多相关进展，欢迎再来。再次感谢你的时间，回头见。</p></div></div>
+<div class="seg" id="seg-83"><span class="ts">[30:09 – 30:11]</span><div class="seg-body">
+<p class="en">Thank you very much. Have a nice day. Bye bye.</p>
+<p class="zh">非常感谢，祝你有美好的一天，再见。</p></div></div></main></div><div class="pagelinks"><a class="btn" href="index.html">← 返回本集总结分析</a> <a class="btn ghost" href="../../index.html">全部视频</a></div><section class="relwrap"><h2>📚 更多收藏</h2><div class="relgrid"><a class="relcard" href="../av-public-trust-europe-pasquale/index.html"><div class="rw"><img loading="lazy" src="../av-public-trust-europe-pasquale/cover.jpg" alt=""></div><div class="rb"><div class="rs">Autonomy Insiders · Podcast（AV Market Strategist）</div><div class="rt">欧洲为何不信任自动驾驶：信任、教育与监管的真相</div></div></a><a class="relcard" href="../grab-autonomous-vehicle-playbook-ong/index.html"><div class="rw"><img loading="lazy" src="../grab-autonomous-vehicle-playbook-ong/cover.jpg" alt=""></div><div class="rb"><div class="rs">AV Market Strategist · Autonomy Insiders</div><div class="rt">Grab 的自动驾驶打法：东南亚不要「替代人」，要「编排人机混合车队」</div></div></a><a class="relcard" href="../europe-robotaxi-reality-check-friedel/index.html"><div class="rw"><img loading="lazy" src="../europe-robotaxi-reality-check-friedel/cover.jpg" alt=""></div><div class="rb"><div class="rs">The Driverless Digest Podcast</div><div class="rt">欧洲 Robotaxi 的现实检验：不缺试点，缺「平台」——Uber、Bolt 与走出去的价值链</div></div></a><a class="relcard" href="../beti-french-av-operator-weride/index.html"><div class="rw"><img loading="lazy" src="../beti-french-av-operator-weride/cover.jpg" alt=""></div><div class="rb"><div class="rs">AV Market Strategist · Substack</div><div class="rt">beti：WeRide 首个欧洲 robobus 背后的法国运营方</div></div></a></div></section><footer>本站点由 WorkBuddy 自动整理 · 英文为 Whisper 语音识别、中文为机器翻译并经专有名词校对，仅供学习与参考。</footer></div><div id="wbTop" class="fabwrap"><a class="fab" href="../../index.html" aria-label="返回主页">↩ 返回主页</a><button class="fab" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到顶部">↑ 回到顶部</button></div><script>
+function wbToggleTheme(){var h=document.documentElement;var c=h.getAttribute('data-theme');var n=c==='dark'?'light':'dark';h.setAttribute('data-theme',n);try{localStorage.setItem('wb_theme',n);}catch(e){}wbThemeIcon();}
+function wbThemeIcon(){var b=document.getElementById('wbThemeBtn');if(!b)return;var c=document.documentElement.getAttribute('data-theme');b.textContent=c==='dark'?'☀':'☾';}
+function wbCopyLink(){var u=location.href;var done=function(){wbToast('链接已复制到剪贴板');};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){wbFallbackCopy(u,done);});}else{wbFallbackCopy(u,done);}}
+function wbFallbackCopy(u,done){var t=document.createElement('textarea');t.value=u;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(t);done();}
+function wbToast(msg){var el=document.getElementById('wbToast');if(!el)return;el.textContent=msg;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('show');},1900);}
+function wbGoSlide(name){var el=document.getElementById(name);if(!el)return;el.scrollIntoView({behavior:'smooth',block:'center'});}
+wbThemeIcon();
+var wbBar=document.getElementById('wbProgress');
+if(wbBar){var wbUpd=function(){var d=document.documentElement;var s=d.scrollTop,mx=d.scrollHeight-d.clientHeight;wbBar.style.width=(mx>0?(s/mx*100):0)+'%';};window.addEventListener('scroll',wbUpd,{passive:true});wbUpd();}
+var wbTop=document.getElementById('wbTop');
+if(wbTop){var wbTopUp=function(){if(window.scrollY>600)wbTop.classList.add('show');else wbTop.classList.remove('show');};window.addEventListener('scroll',wbTopUp,{passive:true});wbTopUp();}
+</script><script>
+var WB_KW=["苏黎世机场", "Zurich Airport", "WeRide", "文远知行", "Raphaël Glaesener", "自动驾驶摆渡车", "L4", "机场自动驾驶", "airfield autonomy", "远程驾驶舱", "remote cockpit", "后排操作员", "safety driver", "动态绕障", "geofence", "FOCA", "联邦民航局", "Swissport", "dnata", "Swiss Transit Lab", "型式认证", "审批", "数据匿名化", "GDPR", "边缘场景", "edge cases", "司机短缺", "2030", "robotaxi", "Autonomy Insiders"];
+function wbEscape(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\\\$&');}
+function wbHighlight(){var bodies=document.querySelectorAll('.seg-body');
+  WB_KW.forEach(function(raw){var re=new RegExp('('+wbEscape(raw)+')','gi');
+    bodies.forEach(function(b){var w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT,null,false);
+      var nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+      nodes.forEach(function(tn){var s=tn.nodeValue;if(!re.test(s))return;re.lastIndex=0;var frag=document.createDocumentFragment();var last=0,m;
+        while((m=re.exec(s))){if(m.index>last)frag.appendChild(document.createTextNode(s.slice(last,m.index)));
+          var mk=document.createElement('mark');mk.className='kw';mk.textContent=m[0];frag.appendChild(mk);last=m.index+m[0].length;}
+        if(last<s.length)frag.appendChild(document.createTextNode(s.slice(last)));tn.parentNode.replaceChild(frag,tn);});});});}
+function wbToggleKw(){var b=document.body;var on=b.classList.toggle('no-kw');
+  document.querySelector('.kwbar .toggle').textContent=on?'显示高亮':'隐藏高亮';}
+function wbJumpKw(el){var k=el.textContent;wbHighlight();var marks=document.querySelectorAll('mark.kw');
+  for(var i=0;i<marks.length;i++){if(marks[i].textContent===k){marks[i].scrollIntoView({behavior:'smooth',block:'center'});break;}}
+  if(document.body.classList.contains('no-kw'))wbToggleKw();}
+wbHighlight();
+</script><script>
+function wbLang(l){document.body.classList.toggle('lang-zh',l==='zh');document.body.classList.toggle('lang-en',l==='en');
+  document.querySelectorAll('.seg-toggle .tbtn').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-lang')===l);});wbTCount();}
+function wbTFilter(){wbTCount();}
+function wbTCount(){var q=(document.getElementById('wbTSearch')?document.getElementById('wbTSearch').value:'').trim().toLowerCase();
+  var segs=document.querySelectorAll('.seg');var n=0;
+  segs.forEach(function(s){var txt=s.textContent.toLowerCase();var hit=!q||txt.indexOf(q)>=0;s.style.display=hit?'':'none';if(hit)n++;});
+  var c=document.getElementById('wbTCount');if(c)c.textContent=n+' / '+segs.length+' 段';}
+wbTCount();
+</script><script>
+function wbTocSpy(){var links=[].slice.call(document.querySelectorAll('nav.toc a'));if(!links.length)return;var map={};links.forEach(function(a){var h=(a.getAttribute('href')||'').replace(/^#/,'');if(h)map[h]=a;});var heads=[].slice.call(document.querySelectorAll('main.content h2[id],main.content h3[id]'));if(!heads.length)return;function upd(){var y=window.scrollY+150,cur=heads[0].id;for(var i=0;i<heads.length;i++){if(heads[i].offsetTop<=y)cur=heads[i].id;}links.forEach(function(a){a.classList.remove('active');});if(map[cur])map[cur].classList.add('active');}window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd,{passive:true});upd();}
+wbTocSpy();
+</script><div id='wbToast'></div></body></html>
